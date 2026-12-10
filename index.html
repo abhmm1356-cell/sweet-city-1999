@@ -105,12 +105,13 @@
     }
 
     /* منع تكبير متصفح Safari التلقائي عند لمس الحقول على الآيفون */
-    @media (max-width: 767px) {
-      input,
-      select,
-      textarea {
-        font-size: 16px !important;
-      }
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    input[type="date"] {
+      direction: ltr;
+      text-align: center;
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -313,16 +314,16 @@
   </div>
 
   <!-- الحاوية الرئيسية -->
-  <div class="max-w-xl mx-auto px-3 pt-3 space-y-3.5">
+  <div class="max-w-xl mx-auto px-3 pt-1.5 sm:pt-3 space-y-1.5 sm:space-y-3.5">
 
     <!-- 1. شريط اختيار الفرع العلوي + تثبيت التطبيق -->
-    <header class="space-y-2.5">
+    <header class="space-y-1.5 sm:space-y-2.5">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-full border border-[#d4af37]/70 bg-[#151515] flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_16px_rgba(212,175,55,0.22)]">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-[#d4af37]/70 bg-[#151515] flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_16px_rgba(212,175,55,0.22)]">
             <img src="./logo.png" alt="سويت سيتي 1999" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <span class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-[#231b0c] to-[#110e07]" aria-label="Sweet City 1999">
-              <svg viewBox="0 0 40 40" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 40 40" class="w-7 h-7 sm:w-8 sm:h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="20" cy="20" r="18" stroke="#d4af37" stroke-width="1.2" opacity="0.7"/>
                 <text x="20" y="19" text-anchor="middle" fill="#f3d266" font-family="Georgia, serif" font-weight="700" font-size="11">SC</text>
                 <text x="20" y="29" text-anchor="middle" fill="#d4af37" font-family="Arial, sans-serif" font-weight="700" font-size="7.5">1999</text>
@@ -330,34 +331,34 @@
             </span>
           </div>
           <div class="min-w-0">
-            <div class="font-en text-xs sm:text-sm font-bold tracking-widest gold-text-grad truncate">SWEET CITY 1999</div>
-            <p class="text-[11px] text-stone-300 font-bold truncate">مخبز وحلواني سويت سيتي — العاشر من رمضان</p>
+            <div class="font-en text-[11px] sm:text-sm font-bold tracking-widest gold-text-grad truncate">SWEET CITY 1999</div>
+            <p class="text-[10px] sm:text-[11px] text-stone-300 font-bold truncate">مخبز وحلواني سويت سيتي — العاشر من رمضان</p>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden min-h-[38px] px-2.5 py-1.5 rounded-xl bg-[#1d180e] hover:bg-[#2a2213] border border-[#d4af37]/50 text-[#f3d266] text-[11px] font-black cursor-pointer transition active:scale-95">
+          <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden min-h-[34px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl bg-[#1d180e] hover:bg-[#2a2213] border border-[#d4af37]/50 text-[#f3d266] text-[10.5px] sm:text-[11px] font-black cursor-pointer transition active:scale-95">
             📲 تثبيت
           </button>
-          <button type="button" onclick="toggleBranchesDrawer()" aria-expanded="false" id="btnToggleBranchesDrawer" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-[#151515] hover:bg-[#1f1c16] border border-[#d4af37]/30 text-[#f3d266] text-[10.5px] font-black cursor-pointer transition">
+          <button type="button" onclick="toggleBranchesDrawer()" aria-expanded="false" id="btnToggleBranchesDrawer" class="min-h-[34px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl bg-[#151515] hover:bg-[#1f1c16] border border-[#d4af37]/30 text-[#f3d266] text-[10px] sm:text-[10.5px] font-black cursor-pointer transition">
             📍 فروعنا والدفع الإلكتروني
           </button>
         </div>
       </div>
 
       <!-- أزرار التبديل بين الفروع الثلاثة -->
-      <nav aria-label="اختر الفرع" class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#12110e] border border-white/10">
-        <button type="button" id="branchBtn_b26" onclick="switchBranch('b26')" class="min-h-[42px] px-2 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer flex flex-col items-center justify-center leading-tight">
+      <nav aria-label="اختر الفرع" class="grid grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-2xl bg-[#12110e] border border-white/10">
+        <button type="button" id="branchBtn_b26" onclick="switchBranch('b26')" class="min-h-[36px] sm:min-h-[42px] px-2 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-black transition cursor-pointer flex flex-col items-center justify-center leading-tight">
           <span>فرع الـ 26</span>
-          <span class="text-[9px] font-bold opacity-80">الرئيسي</span>
+          <span class="text-[8.5px] sm:text-[9px] font-bold opacity-80">الرئيسي</span>
         </button>
-        <button type="button" id="branchBtn_b18" onclick="switchBranch('b18')" class="min-h-[42px] px-2 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer flex flex-col items-center justify-center leading-tight">
+        <button type="button" id="branchBtn_b18" onclick="switchBranch('b18')" class="min-h-[36px] sm:min-h-[42px] px-2 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-black transition cursor-pointer flex flex-col items-center justify-center leading-tight">
           <span>فرع 18</span>
-          <span class="text-[9px] font-bold opacity-80">مخبوزات وكافيه</span>
+          <span class="text-[8.5px] sm:text-[9px] font-bold opacity-80">مخبوزات وكافيه</span>
         </button>
-        <button type="button" id="branchBtn_b31" onclick="switchBranch('b31')" class="min-h-[42px] px-2 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer flex flex-col items-center justify-center leading-tight">
+        <button type="button" id="branchBtn_b31" onclick="switchBranch('b31')" class="min-h-[36px] sm:min-h-[42px] px-2 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-black transition cursor-pointer flex flex-col items-center justify-center leading-tight">
           <span>فرع الـ 31</span>
-          <span class="text-[9px] font-bold opacity-80">سنتر 31</span>
+          <span class="text-[8.5px] sm:text-[9px] font-bold opacity-80">سنتر 31</span>
         </button>
       </nav>
 
@@ -374,33 +375,33 @@
     <!-- ====================================================================== -->
     <!-- القسم الأول: المنيو والمخبوزات (Menu View) -->
     <!-- ====================================================================== -->
-    <main id="menuViewContainer" class="space-y-4">
+    <main id="menuViewContainer" class="space-y-2 sm:space-y-4">
 
       <!-- بطاقة الترحيب السينمائية (Hero Card) -->
-      <section class="relative rounded-3xl overflow-hidden card-surface card-gold-border shadow-[0_18px_45px_rgba(0,0,0,0.75)]">
-        <div onclick="openHeroLightbox()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openHeroLightbox()" aria-label="عرض صورة الفرع بالحجم الكامل" class="relative h-44 sm:h-52 w-full bg-[#12100b] cursor-pointer group overflow-hidden">
-          <img id="heroBranchImg" src="./branch-26.jpg" alt="واجهة سويت سيتي 1999" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none';document.getElementById('heroBranchFallback').classList.remove('hidden');" />
-          <div id="heroBranchFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1f190e] via-[#12100c] to-[#0a0a0a] p-4 text-center">
-            <span class="font-en text-2xl font-bold gold-text-grad tracking-widest">SWEET CITY</span>
-            <span class="text-[11px] text-stone-300 font-bold mt-1">BAKERY • PASTRY • CAFE • SINCE 1999</span>
+      <section class="relative rounded-2xl sm:rounded-3xl overflow-hidden card-surface card-gold-border shadow-[0_14px_34px_rgba(0,0,0,0.75)]">
+        <div onclick="openHeroLightbox()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openHeroLightbox()" aria-label="عرض صورة الفرع بالحجم الكامل" class="relative h-[86px] sm:h-52 w-full bg-[#12100b] cursor-pointer group overflow-hidden">
+          <img id="heroBranchImg" src="./branch-26.jpg" alt="واجهة سويت سيتي 1999" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null; this.src='./branch-26.jpg';" />
+          <div id="heroBranchFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1f190e] via-[#12100c] to-[#0a0a0a] p-2 sm:p-4 text-center">
+            <span class="font-en text-lg sm:text-2xl font-bold gold-text-grad tracking-widest">SWEET CITY</span>
+            <span class="text-[10px] sm:text-[11px] text-stone-300 font-bold mt-0.5 sm:mt-1">BAKERY • PASTRY • CAFE • SINCE 1999</span>
           </div>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/45 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent"></div>
 
           <!-- شارة الفرع والحالة على الصورة -->
-          <div class="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
-            <span id="heroBranchBadge" class="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#d4af37]/50 text-[10px] font-black text-[#f3d266]">
+          <div class="absolute top-1.5 sm:top-3 right-2 sm:right-3 left-2 sm:left-3 flex items-center justify-between gap-2">
+            <span id="heroBranchBadge" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#d4af37]/50 text-[9.5px] sm:text-[10px] font-black text-[#f3d266]">
               فرع الـ 26 • منذ 1999
             </span>
-            <span class="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-bold text-stone-200 flex items-center gap-1">
+            <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[9.5px] sm:text-[10px] font-bold text-stone-200 flex items-center gap-1">
               🔍 <span>تكبير</span>
             </span>
           </div>
 
-          <div class="absolute bottom-3 right-3.5 left-3.5 space-y-1">
-            <h1 id="heroBranchTitle" class="text-base sm:text-lg font-black text-white leading-snug drop-shadow">
+          <div class="absolute bottom-1.5 sm:bottom-3 right-2.5 sm:right-3.5 left-2.5 sm:left-3.5 space-y-0.5 sm:space-y-1">
+            <h1 id="heroBranchTitle" class="text-[13px] sm:text-lg font-black text-white leading-snug drop-shadow truncate">
               مخبز وحلواني سويت سيتي — فرع الـ 26
             </h1>
-            <p id="heroBranchAddress" class="text-[11px] text-stone-300 font-semibold flex items-center gap-1.5">
+            <p id="heroBranchAddress" class="text-[10px] sm:text-[11px] text-stone-300 font-semibold flex items-center gap-1">
               <span>📍</span>
               <span class="truncate">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</span>
             </p>
@@ -408,9 +409,9 @@
         </div>
 
         <!-- شريط حالة المطبخ وعدد الأصناف -->
-        <div class="px-3.5 py-2.5 bg-[#12100c] border-t border-white/10 flex items-center justify-between gap-2 text-[11px]">
-          <div class="flex items-center gap-2 min-w-0">
-            <span id="heroKitchenDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_#34d399]"></span>
+        <div class="px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 bg-[#12100c] border-t border-white/10 flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
+          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <span id="heroKitchenDot" class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_#34d399]"></span>
             <span id="heroKitchenText" class="font-bold text-emerald-300 truncate">متاح للتحضير الفوري - مفتوح الآن</span>
           </div>
           <span class="px-2 py-0.5 rounded-lg bg-[#1d1911] border border-[#d4af37]/30 text-[#f3d266] font-black tabular-nums shrink-0">
@@ -420,9 +421,9 @@
       </section>
 
       <!-- صف الإجراءات السريعة: شيف سويت سيتي + طلباتي -->
-      <section class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="openChefModal()" class="min-h-[56px] px-2.5 py-1.5 rounded-2xl gold-grad font-black text-xs shadow-[0_8px_22px_rgba(212,175,55,0.28)] flex items-center justify-center gap-2 cursor-pointer transition active:scale-[0.98]">
-          <span class="relative shrink-0 w-[44px] h-[44px]">
+      <section class="grid grid-cols-2 gap-1.5 sm:gap-2">
+        <button type="button" onclick="openChefModal()" class="min-h-[42px] sm:min-h-[56px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-2xl gold-grad font-black text-[11px] sm:text-xs shadow-[0_8px_22px_rgba(212,175,55,0.28)] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer transition active:scale-[0.98]">
+          <span class="relative shrink-0 w-[32px] h-[32px] sm:w-[44px] sm:h-[44px]">
             <span class="w-full h-full rounded-full border-2 border-[#D4AF37] bg-[#0F0F0F] flex items-center justify-center overflow-hidden shadow-[0_0_14px_rgba(212,175,55,0.55)] ring-2 ring-[#0F0F0F]/55" aria-hidden="true">
               <svg viewBox="0 0 128 128" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -507,51 +508,51 @@
           </span>
           <span class="leading-tight">اسأل شيف سويت سيتي</span>
         </button>
-        <button type="button" onclick="openOrdersModal()" class="min-h-[48px] px-3 py-2.5 rounded-2xl card-surface card-gold-border hover:border-[#d4af37] text-[#f3d266] font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition active:scale-[0.98]">
-          <span class="text-base">🛒</span>
+        <button type="button" onclick="openOrdersModal()" class="min-h-[42px] sm:min-h-[48px] px-2.5 sm:px-3 py-1.5 sm:py-2.5 rounded-2xl card-surface card-gold-border hover:border-[#d4af37] text-[#f3d266] font-black text-[11px] sm:text-xs flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer transition active:scale-[0.98]">
+          <span class="text-sm sm:text-base">🛒</span>
           <span>طلباتي</span>
           <span id="pastOrdersBadge" class="px-1.5 py-0.5 rounded-full bg-[#2b2210] border border-[#d4af37]/40 text-[10px] tabular-nums">0</span>
         </button>
       </section>
 
       <!-- صف الروابط الاجتماعية والموقع -->
-      <section class="grid grid-cols-5 gap-1.5 text-center">
-        <a id="socialMapLink" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%85%D8%AC%D8%A7%D9%88%D8%B1%D8%A9+26+%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1+%D9%85%D9%86+%D8%B1%D9%85%D8%B6%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" class="min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1.5 transition">
-          <span class="text-sm">🗺️</span>
-          <span class="text-[9.5px] font-bold text-stone-300">الموقع</span>
+      <section class="grid grid-cols-5 gap-1 sm:gap-1.5 text-center">
+        <a id="socialMapLink" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%85%D8%AC%D8%A7%D9%88%D8%B1%D8%A9+26+%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1+%D9%85%D9%86+%D8%B1%D9%85%D8%B6%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" class="min-h-[36px] sm:min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1 sm:py-1.5 transition">
+          <span class="text-xs sm:text-sm">🗺️</span>
+          <span class="text-[9px] sm:text-[9.5px] font-bold text-stone-300">الموقع</span>
         </a>
-        <a id="socialFbLink" href="https://www.facebook.com/share/1c9jj4wD3R/" target="_blank" rel="noopener noreferrer" class="min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1.5 transition">
-          <span class="text-sm">📘</span>
-          <span class="text-[9.5px] font-bold text-stone-300">فيسبوك</span>
+        <a id="socialFbLink" href="https://www.facebook.com/share/1c9jj4wD3R/" target="_blank" rel="noopener noreferrer" class="min-h-[36px] sm:min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1 sm:py-1.5 transition">
+          <span class="text-xs sm:text-sm">📘</span>
+          <span class="text-[9px] sm:text-[9.5px] font-bold text-stone-300">فيسبوك</span>
         </a>
-        <a id="socialIgLink" href="https://www.instagram.com/sweetcity_18?obrf=dnFuNGdlZXF1Ymhy" target="_blank" rel="noopener noreferrer" class="min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1.5 transition">
-          <span class="text-sm">📸</span>
-          <span class="text-[9.5px] font-bold text-stone-300">إنستجرام</span>
+        <a id="socialIgLink" href="https://www.instagram.com/sweetcity_18?obrf=dnFuNGdlZXF1Ymhy" target="_blank" rel="noopener noreferrer" class="min-h-[36px] sm:min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1 sm:py-1.5 transition">
+          <span class="text-xs sm:text-sm">📸</span>
+          <span class="text-[9px] sm:text-[9.5px] font-bold text-stone-300">إنستجرام</span>
         </a>
-        <a id="socialTtLink" href="https://www.tiktok.com/@sweetcity_18" target="_blank" rel="noopener noreferrer" class="min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1.5 transition">
-          <span class="text-sm">🎵</span>
-          <span class="text-[9.5px] font-bold text-stone-300">تيك توك</span>
+        <a id="socialTtLink" href="https://www.tiktok.com/@sweetcity_18" target="_blank" rel="noopener noreferrer" class="min-h-[36px] sm:min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1 sm:py-1.5 transition">
+          <span class="text-xs sm:text-sm">🎵</span>
+          <span class="text-[9px] sm:text-[9.5px] font-bold text-stone-300">تيك توك</span>
         </a>
-        <button type="button" onclick="shareStoreMenu()" class="min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1.5 cursor-pointer transition">
-          <span class="text-sm">📤</span>
-          <span class="text-[9.5px] font-bold text-stone-300">مشاركة</span>
+        <button type="button" onclick="shareStoreMenu()" class="min-h-[36px] sm:min-h-[44px] rounded-xl card-surface hover:border-[#d4af37]/50 flex flex-col items-center justify-center gap-0.5 py-1 sm:py-1.5 cursor-pointer transition">
+          <span class="text-xs sm:text-sm">📤</span>
+          <span class="text-[9px] sm:text-[9.5px] font-bold text-stone-300">مشاركة</span>
         </button>
       </section>
 
       <!-- شريط البحث الذكي + شريط الأقسام المثبت عند التمرير -->
-      <div class="sticky top-0 z-20 -mx-3 px-3 py-2.5 bg-[#0a0a0a]/92 backdrop-blur-md border-b border-white/10 space-y-2">
+      <div class="sticky top-0 z-20 -mx-3 px-3 py-1.5 sm:py-2.5 bg-[#0F0F0F]/92 backdrop-blur-md border-b border-white/10 space-y-1.5 sm:space-y-2">
         <div class="relative flex items-center">
           <span class="absolute right-3.5 text-stone-400 pointer-events-none">🔍</span>
-          <input id="searchInput" type="search" oninput="handleSearchInput(this.value)" placeholder="ابحث عن تورتة، جاتوه، بيتي فور، كرواسون، قهوة..." aria-label="البحث في المنيو" class="w-full min-h-[44px] pr-10 pl-9 py-2 rounded-2xl bg-[#151515] border border-white/10 focus:border-[#d4af37] text-sm text-white placeholder:text-stone-500 outline-none transition" />
+          <input id="searchInput" type="search" oninput="handleSearchInput(this.value)" placeholder="ابحث عن تورتة، جاتوه، بيتي فور، كرواسون، قهوة..." aria-label="البحث في المنيو" class="w-full min-h-[38px] sm:min-h-[44px] pr-10 pl-9 py-1.5 sm:py-2 rounded-2xl bg-[#151515] border border-white/10 focus:border-[#d4af37] text-sm text-white placeholder:text-stone-500 outline-none transition" />
           <button type="button" id="clearSearchBtn" onclick="clearSearchQuery()" aria-label="مسح البحث" class="hidden absolute left-2.5 w-7 h-7 rounded-full bg-white/10 text-stone-300 text-xs font-bold flex items-center justify-center cursor-pointer">×</button>
         </div>
 
         <!-- شريط الأقسام الأفقي مع عداد الأصناف -->
-        <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 scroll-mt-2"></div>
       </div>
 
       <!-- شريط «🔥 عروض وبوكسات اليوم» الأفقي -->
-      <section id="dailyDealsSection" class="space-y-2">
+      <section id="dailyDealsSection" class="space-y-1.5 sm:space-y-2">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-black text-[#f3d266] flex items-center gap-1.5">
             <span>🔥</span>
@@ -703,10 +704,10 @@
           <input id="studioGreetingInput" type="text" maxlength="45" oninput="updateStudioPersonalization()" placeholder="مثال: Happy Birthday Adam 💛" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#0d0d0d] border border-white/15 focus:border-[#d4af37] text-xs text-white outline-none" />
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label for="studioDateInput" class="block text-[11px] font-bold text-stone-300 mb-1">📅 تاريخ التسليم</label>
-            <input id="studioDateInput" type="date" dir="ltr" onchange="updateStudioPersonalization()" class="w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-[#0d0d0d] border border-white/15 focus:border-[#d4af37] text-xs text-white text-left outline-none" />
+            <input id="studioDateInput" type="date" dir="ltr" onchange="updateStudioPersonalization()" class="w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-[#0d0d0d] border border-white/15 focus:border-[#d4af37] text-xs text-white text-center outline-none" />
           </div>
           <div>
             <label for="studioTimeInput" class="block text-[11px] font-bold text-stone-300 mb-1">⏰ ساعة الاستلام</label>
@@ -773,7 +774,7 @@
 
   <nav aria-label="التنقل الرئيسي" class="fixed bottom-0 inset-x-0 z-30 bg-[#0d0c09]/95 backdrop-blur-lg border-t border-[#d4af37]/30 px-3 pt-2" style="padding-bottom: calc(8px + var(--safe-bottom));">
     <div class="max-w-xl mx-auto grid grid-cols-2 gap-2">
-      <button type="button" id="dockBtnMenu" onclick="switchMainView('menu')" class="min-h-[46px] rounded-2xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition">
+      <button type="button" id="dockBtnMenu" onclick="switchMainView('menu', true)" class="min-h-[46px] rounded-2xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition">
         <span>🥐</span>
         <span>المنيو / المخبوزات</span>
       </button>
@@ -1110,7 +1111,7 @@
         <button type="button" onclick="closeHeroLightbox()" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold cursor-pointer">×</button>
       </div>
       <div class="rounded-2xl overflow-hidden bg-[#12100b] border border-white/10 min-h-[220px] flex items-center justify-center">
-        <img id="lbBranchImg" src="./branch-26.jpg" alt="فرع سويت سيتي" class="w-full max-h-[55dvh] object-cover" onerror="this.style.display='none';document.getElementById('lbFallback').classList.remove('hidden');" />
+        <img id="lbBranchImg" src="./branch-26.jpg" alt="فرع سويت سيتي" class="w-full max-h-[55dvh] object-cover" onerror="this.onerror=null; this.src='./branch-26.jpg';" />
         <div id="lbFallback" class="hidden p-8 text-center space-y-1">
           <div class="font-en text-2xl font-bold gold-text-grad">SWEET CITY 1999</div>
           <div class="text-xs text-stone-300">العاشر من رمضان</div>
@@ -1178,6 +1179,21 @@
       "شاي ومشروبات وإضافات"
     ];
 
+    const BRANCH_IMAGES_MAP = {
+      "Branch_26": "./branch-26.jpg",
+      "Branch_18": "./branch-18.jpg",
+      "Branch_31": "./branch-31.jpg"
+    };
+
+    function getBranchImage(branchId) {
+      const key = String(branchId || "").trim();
+      if (BRANCH_IMAGES_MAP[key]) return BRANCH_IMAGES_MAP[key];
+      if (key === "b26") return BRANCH_IMAGES_MAP["Branch_26"];
+      if (key === "b18") return BRANCH_IMAGES_MAP["Branch_18"];
+      if (key === "b31") return BRANCH_IMAGES_MAP["Branch_31"];
+      return "./branch-26.jpg";
+    }
+
     const BRANCHES = {
       b26: {
         id: "b26",
@@ -1221,9 +1237,9 @@
         phones: "01070822875 / 01125853075",
         primaryPhone: "01070822875",
         whatsapp: "201070822875",
-        cash: "01070822875",
-        instapay: "01090000421",
-        instapayComplaintsWa: "201090000421",
+        cash: "01040224226",
+        instapay: "01060809671",
+        instapayComplaintsWa: "",
         hasDrinks: false,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("سنتر مجاورة 31 العاشر من رمضان")
       }
@@ -1821,9 +1837,18 @@
             LIVE_OFFERS = parsed.offers;
           }
         }
-        const savedCart = JSON.parse(safeStorageGet(CART_KEY, "[]"));
-        if (Array.isArray(savedCart)) cart = savedCart;
-      } catch (e) {}
+        const rawCartStr = safeStorageGet(CART_KEY, "");
+        if (rawCartStr) {
+          const savedCart = JSON.parse(rawCartStr);
+          cart = Array.isArray(savedCart)
+            ? savedCart.filter(c => c && typeof c === "object" && String(c.name || "").trim() && Number(c.qty) > 0 && Number(c.price) >= 0)
+            : [];
+        } else {
+          cart = [];
+        }
+      } catch (e) {
+        cart = [];
+      }
       isMenuLoading = RAW.length === 0;
     }
 
@@ -2217,6 +2242,28 @@
       });
 
       // البطاقة الترحيبية
+      const mappedBranchImg = getBranchImage(branch.sheetBranchId || branch.id);
+      const customBranchImg = String(branch.image || branch.imageUrl || branch.ImageURL || "").trim();
+      const resolvedBranchImg = customBranchImg ? resolveImageUrl(customBranchImg) : "";
+      const nextBranchImgSrc = (resolvedBranchImg && !(resolvedBranchImg === "./branch-26.jpg" && mappedBranchImg !== "./branch-26.jpg"))
+        ? resolvedBranchImg
+        : mappedBranchImg;
+
+      const heroImgEl = document.getElementById("heroBranchImg");
+      const heroFbEl = document.getElementById("heroBranchFallback");
+      if (heroImgEl) {
+        if (heroImgEl.getAttribute("src") !== nextBranchImgSrc) {
+          heroImgEl.style.display = "";
+          heroFbEl?.classList.add("hidden");
+          heroImgEl.onerror = function () {
+            this.onerror = null;
+            this.src = "./branch-26.jpg";
+          };
+          heroImgEl.src = nextBranchImgSrc;
+        }
+        heroImgEl.alt = normalizeStoreBrandText(branch.name);
+      }
+
       const badgeEl = document.getElementById("heroBranchBadge");
       const titleEl = document.getElementById("heroBranchTitle");
       const addrEl = document.getElementById("heroBranchAddress");
@@ -2321,13 +2368,14 @@
       const lbC = document.getElementById("lbCallBtn");
       const lbM = document.getElementById("lbMapBtn");
       if (lbImg) {
-        const customBranchImg = String(branch.image || branch.imageUrl || branch.ImageURL || "").trim();
-        const resolvedImg = customBranchImg ? resolveImageUrl(customBranchImg) : "";
-        const nextSrc = resolvedImg || "./branch-26.jpg";
-        if (lbImg.getAttribute("src") !== nextSrc) {
+        if (lbImg.getAttribute("src") !== nextBranchImgSrc) {
           lbImg.style.display = "";
           lbFb?.classList.add("hidden");
-          lbImg.src = nextSrc;
+          lbImg.onerror = function () {
+            this.onerror = null;
+            this.src = "./branch-26.jpg";
+          };
+          lbImg.src = nextBranchImgSrc;
         }
         lbImg.alt = normalizeStoreBrandText(branch.name);
       }
@@ -2394,7 +2442,7 @@
         const active = cat === activeCategory;
         const count = (isMenuLoading && RAW.length === 0) ? "..." : getCategoryCount(cat);
         return `
-          <button type="button" onclick="selectCategory('${escapeAttr(cat)}')" class="shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer flex items-center gap-1.5 ${
+          <button type="button" onclick="selectCategory('${escapeAttr(cat)}')" class="shrink-0 min-h-[32px] sm:min-h-[36px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer flex items-center gap-1.5 ${
             active
               ? "gold-grad shadow-md"
               : "bg-[#151515] text-stone-300 border border-white/10 hover:border-[#d4af37]/45"
@@ -2699,7 +2747,7 @@
     // =========================================================================
     // 8. استوديو التورت الملكي (Unified Royal Cake Studio + Pure CSS 3D Preview)
     // =========================================================================
-    function switchMainView(view) {
+    function switchMainView(view, scrollToCategories) {
       activeMainView = view === "studio" ? "studio" : "menu";
       const menuEl = document.getElementById("menuViewContainer");
       const studioEl = document.getElementById("cakeStudioViewContainer");
@@ -2716,6 +2764,16 @@
       if (btnStudio) {
         btnStudio.className = "min-h-[46px] rounded-2xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition " +
           (activeMainView === "studio" ? "gold-grad shadow-md" : "bg-[#151515] text-stone-300 border border-white/10");
+      }
+
+      if (activeMainView === "menu" && scrollToCategories) {
+        const catBar = document.getElementById("categoryBar");
+        if (catBar && typeof catBar.scrollIntoView === "function") {
+          requestAnimationFrame(() => {
+            catBar.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          return;
+        }
       }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3304,12 +3362,14 @@
       const bar = document.getElementById("floatingCartBar");
       const cntEl = document.getElementById("floatingCartCount");
       const totEl = document.getElementById("floatingCartTotal");
-      const totalCount = cart.reduce((s, c) => s + Number(c.qty || 1), 0);
+      const totalCount = Array.isArray(cart)
+        ? cart.reduce((s, c) => s + Math.max(0, Number(c && c.qty ? c.qty : 0)), 0)
+        : 0;
       const subtotal = getCartSubtotal();
 
       if (cntEl) cntEl.textContent = totalCount;
       if (totEl) totEl.textContent = subtotal;
-      bar?.classList.toggle("hidden", totalCount === 0);
+      bar?.classList.toggle("hidden", totalCount <= 0);
     }
 
     function openCartModal() {
@@ -3728,7 +3788,7 @@
         showErr("⚠️ يرجى إدخال رقم موبايل مصري صحيح مكون من 11 رقم (010/011/012/015)");
         return;
       }
-      if (deliveryMethod === "delivery" && (zoneText.length + addr.length) < 4) {
+      if (deliveryMethod === "delivery" && (zoneText.length < 2 || (zoneText.length + addr.length) < 4)) {
         showErr("⚠️ يرجى كتابة منطقة وعنوان التوصيل بالتفصيل");
         return;
       }
@@ -3950,12 +4010,17 @@
     }
 
     // =========================================================================
-    // 10. شيف سويت سيتي المصري الذكي (0ms + Web Speech API + Zero-Error Math)
+    // 10. شيف سويت سيتي المصري الذكي (0ms + Server chefSpeak Audio + Fallback)
     // =========================================================================
     let chefVoiceEnabled = safeStorageGet("sc_chef_voice", "1") !== "0";
     let chefSpeechUnlocked = false;
     let chefVoicesCache = [];
     let chefMessages = [];
+    const chefAudioPlayer = new Audio();
+    chefAudioPlayer.preload = "auto";
+    let activeChefAudioUrl = null;
+    let chefSpeechRequestSeq = 0;
+    let chefSpeechAbortController = null;
 
     function refreshChefVoices() {
       try {
@@ -3985,8 +4050,66 @@
       );
     }
 
+    function cleanupActiveChefAudioUrl() {
+      if (activeChefAudioUrl) {
+        try {
+          URL.revokeObjectURL(activeChefAudioUrl);
+        } catch (e) {}
+        activeChefAudioUrl = null;
+      }
+    }
+
+    function ensureChefVoiceStatusBar() {
+      let bar = document.getElementById("chefVoiceStatusBar");
+      if (bar) return bar;
+      const resultsEl = document.getElementById("chefResultsList");
+      if (!resultsEl || !resultsEl.parentNode) return null;
+      bar = document.createElement("div");
+      bar.id = "chefVoiceStatusBar";
+      bar.className = "hidden flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#18130a] border border-[#d4af37]/40 text-[11px] font-bold text-[#f3d266] shrink-0";
+      bar.innerHTML = `
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="chefVoiceStatusDot" class="w-2 h-2 rounded-full bg-[#d4af37] animate-pulse shrink-0"></span>
+          <span id="chefVoiceStatusText" class="truncate"></span>
+        </div>
+        <button type="button" onclick="stopChefSpeech()" class="px-2.5 py-0.5 rounded-lg bg-red-950/70 border border-red-500/40 text-red-200 text-[10px] font-black shrink-0 cursor-pointer hover:bg-red-900/80">
+          ⏹️ إيقاف
+        </button>
+      `;
+      resultsEl.parentNode.insertBefore(bar, resultsEl);
+      return bar;
+    }
+
+    function setChefVoiceStatus(mode) {
+      const bar = ensureChefVoiceStatusBar();
+      if (!bar) return;
+      const txtEl = document.getElementById("chefVoiceStatusText");
+      const dotEl = document.getElementById("chefVoiceStatusDot");
+      if (mode === "loading") {
+        if (txtEl) txtEl.textContent = "جاري تحضير صوت الشيف...";
+        if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
+        bar.classList.remove("hidden");
+      } else if (mode === "playing") {
+        if (txtEl) txtEl.textContent = "الشيف يتحدث الآن";
+        if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0";
+        bar.classList.remove("hidden");
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
     function unlockChefSpeech() {
-      if (chefSpeechUnlocked || !("speechSynthesis" in window)) return;
+      try {
+        if (chefAudioPlayer.paused) {
+          chefAudioPlayer.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+          chefAudioPlayer.play().catch(() => {});
+        }
+      } catch (e) {}
+
+      if (chefSpeechUnlocked || !("speechSynthesis" in window)) {
+        chefSpeechUnlocked = true;
+        return;
+      }
       chefSpeechUnlocked = true;
       try {
         refreshChefVoices();
@@ -3998,9 +4121,119 @@
     }
 
     function stopChefSpeech() {
+      chefSpeechRequestSeq += 1;
+      if (chefSpeechAbortController) {
+        try {
+          chefSpeechAbortController.abort();
+        } catch (e) {}
+        chefSpeechAbortController = null;
+      }
+      try {
+        chefAudioPlayer.onended = null;
+        chefAudioPlayer.onerror = null;
+        chefAudioPlayer.pause();
+        chefAudioPlayer.currentTime = 0;
+      } catch (e) {}
+      cleanupActiveChefAudioUrl();
       try {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       } catch (e) {}
+      setChefVoiceStatus("idle");
+    }
+
+    function buildPlayableAudioUrl(base64Data, mimeType) {
+      const cleanB64 = String(base64Data || "")
+        .replace(/^data:[^;]+;base64,/i, "")
+        .replace(/\s+/g, "");
+      if (!cleanB64) return "";
+
+      const binaryStr = atob(cleanB64);
+      const len = binaryStr.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryStr.charCodeAt(i);
+      }
+
+      cleanupActiveChefAudioUrl();
+
+      const rawMime = String(mimeType || "").trim();
+      const lowerMime = rawMime.toLowerCase();
+      const baseMime = lowerMime.split(";")[0].trim();
+
+      if (
+        baseMime === "audio/wav" ||
+        baseMime === "audio/x-wav" ||
+        baseMime === "audio/mpeg" ||
+        baseMime === "audio/mp3" ||
+        baseMime === "audio/ogg"
+      ) {
+        const directBlob = new Blob([bytes], { type: baseMime });
+        activeChefAudioUrl = URL.createObjectURL(directBlob);
+        return activeChefAudioUrl;
+      }
+
+      // صيغة PCM خام (audio/L16 أو pcm) — إضافة ترويسة RIFF/WAV قياسية (44 بايت، 16-bit Mono)
+      const rateMatch = lowerMime.match(/rate=(\d+)/i);
+      const sampleRate = rateMatch && Number(rateMatch[1]) > 0 ? Number(rateMatch[1]) : 24000;
+      const numChannels = 1;
+      const bitsPerSample = 16;
+      const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+      const blockAlign = numChannels * (bitsPerSample / 8);
+      const dataSize = bytes.byteLength;
+
+      const wavBuffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(wavBuffer);
+
+      // RIFF chunk descriptor
+      view.setUint32(0, 0x52494646, false); // "RIFF"
+      view.setUint32(4, 36 + dataSize, true);
+      view.setUint32(8, 0x57415645, false); // "WAVE"
+      // fmt sub-chunk
+      view.setUint32(12, 0x666d7420, false); // "fmt "
+      view.setUint32(16, 16, true); // Subchunk1Size (16 for PCM)
+      view.setUint16(20, 1, true); // AudioFormat (1 = PCM)
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, byteRate, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, bitsPerSample, true);
+      // data sub-chunk
+      view.setUint32(36, 0x64617461, false); // "data"
+      view.setUint32(40, dataSize, true);
+
+      new Uint8Array(wavBuffer, 44).set(bytes);
+      const wavBlob = new Blob([wavBuffer], { type: "audio/wav" });
+      activeChefAudioUrl = URL.createObjectURL(wavBlob);
+      return activeChefAudioUrl;
+    }
+
+    function speakChefFallbackSynthesis(text, reqId) {
+      if (reqId !== chefSpeechRequestSeq || !("speechSynthesis" in window) || !text) {
+        if (reqId === chefSpeechRequestSeq) setChefVoiceStatus("idle");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ar-EG";
+        utter.rate = 1.08;
+        utter.pitch = 1.05;
+        const voice = pickArabicVoice();
+        if (voice) utter.voice = voice;
+        utter.onstart = () => {
+          if (reqId === chefSpeechRequestSeq) setChefVoiceStatus("playing");
+        };
+        utter.onend = () => {
+          if (reqId === chefSpeechRequestSeq) setChefVoiceStatus("idle");
+        };
+        utter.onerror = () => {
+          if (reqId === chefSpeechRequestSeq) setChefVoiceStatus("idle");
+        };
+        setChefVoiceStatus("playing");
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (reqId === chefSpeechRequestSeq) setChefVoiceStatus("idle");
+      }
     }
 
     function cleanSpeechText(raw) {
@@ -4013,20 +4246,84 @@
         .trim();
     }
 
-    function speakChefText(rawText, forceSpeak) {
-      if ((!chefVoiceEnabled && !forceSpeak) || !("speechSynthesis" in window)) return;
-      const text = cleanSpeechText(rawText);
-      if (!text) return;
+    async function speakChefText(rawText, forceSpeak) {
+      if (!chefVoiceEnabled && !forceSpeak) return;
+      const cleanMessageText = cleanSpeechText(rawText);
+      if (!cleanMessageText) return;
+
+      const isSilentUnlockPlaying = String(chefAudioPlayer.src || "").startsWith("data:audio/wav");
+      if (isSilentUnlockPlaying) {
+        chefSpeechRequestSeq += 1;
+        if (chefSpeechAbortController) {
+          try { chefSpeechAbortController.abort(); } catch (e) {}
+          chefSpeechAbortController = null;
+        }
+        cleanupActiveChefAudioUrl();
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+      } else {
+        stopChefSpeech();
+      }
+      const reqId = ++chefSpeechRequestSeq;
+      setChefVoiceStatus("loading");
+
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      chefSpeechAbortController = controller;
+
       try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "ar-EG";
-        utter.rate = 1.08;
-        utter.pitch = 1.05;
-        const voice = pickArabicVoice();
-        if (voice) utter.voice = voice;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "chefSpeak", text: cleanMessageText }),
+          redirect: "follow",
+          signal: controller ? controller.signal : undefined
+        });
+
+        if (reqId !== chefSpeechRequestSeq) return;
+        if (!res.ok) throw new Error("chefSpeak HTTP " + res.status);
+
+        const data = await res.json();
+        if (reqId !== chefSpeechRequestSeq) return;
+
+        const audioBase64 = String(
+          data?.audioBase64 || data?.audio || data?.data?.audioBase64 || data?.data?.audio || ""
+        ).trim();
+        const mimeType = String(
+          data?.mimeType || data?.mime || data?.data?.mimeType || data?.data?.mime || "audio/L16;rate=24000"
+        ).trim();
+
+        if (!audioBase64) throw new Error("Empty chefSpeak audio payload");
+
+        const playableUrl = buildPlayableAudioUrl(audioBase64, mimeType);
+        if (!playableUrl || reqId !== chefSpeechRequestSeq) throw new Error("Invalid audio URL");
+
+        chefAudioPlayer.onended = () => {
+          cleanupActiveChefAudioUrl();
+          if (reqId === chefSpeechRequestSeq) setChefVoiceStatus("idle");
+        };
+        chefAudioPlayer.onerror = () => {
+          cleanupActiveChefAudioUrl();
+          if (reqId === chefSpeechRequestSeq) {
+            speakChefFallbackSynthesis(cleanMessageText, reqId);
+          }
+        };
+
+        chefAudioPlayer.src = playableUrl;
+        setChefVoiceStatus("playing");
+        await chefAudioPlayer.play();
+      } catch (err) {
+        if (reqId !== chefSpeechRequestSeq) return;
+        if (err && err.name === "AbortError") {
+          setChefVoiceStatus("idle");
+          return;
+        }
+        speakChefFallbackSynthesis(cleanMessageText, reqId);
+      } finally {
+        if (chefSpeechAbortController === controller) {
+          chefSpeechAbortController = null;
+        }
+      }
     }
 
     function updateChefVoiceButton() {
@@ -4040,22 +4337,24 @@
     }
 
     function toggleChefVoice() {
-      unlockChefSpeech();
       chefVoiceEnabled = !chefVoiceEnabled;
       safeStorageSet("sc_chef_voice", chefVoiceEnabled ? "1" : "0");
       updateChefVoiceButton();
       if (!chefVoiceEnabled) {
         stopChefSpeech();
       } else {
+        stopChefSpeech();
+        unlockChefSpeech();
         const lastChef = [...chefMessages].reverse().find(m => m.role === "chef");
         if (lastChef) speakChefText(lastChef.speechText || lastChef.greeting, true);
       }
     }
 
     function replayChefMessage(msgIdx) {
-      unlockChefSpeech();
       const msg = chefMessages[msgIdx];
       if (!msg) return;
+      stopChefSpeech();
+      unlockChefSpeech();
       speakChefText(msg.speechText || msg.greeting, true);
     }
 
@@ -4443,8 +4742,8 @@
     }
 
     function submitChefPrompt(promptText, forcedIntent) {
-      unlockChefSpeech();
       stopChefSpeech();
+      unlockChefSpeech();
       const text = String(promptText || "").trim();
       if (!text && !forcedIntent) return;
       if (text) {
@@ -4627,9 +4926,27 @@
           h.includes("aistudio.google.com") ||
           h.endsWith(".run.app");
         if (!isPreviewHost) {
-          navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+          let isSwRefreshing = false;
+          navigator.serviceWorker.addEventListener("controllerchange", () => {
+            if (isSwRefreshing) return;
+            isSwRefreshing = true;
+            window.location.reload();
+          });
+          navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+            .then((reg) => {
+              if (reg && typeof reg.update === "function") {
+                reg.update().catch(() => {});
+              }
+            })
+            .catch(() => {});
         }
       }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          syncFromCloud(false);
+        }
+      });
     }
 
     async function triggerPwaInstall() {

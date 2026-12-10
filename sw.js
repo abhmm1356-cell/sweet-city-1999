@@ -1,15 +1,25 @@
-const CACHE_NAME = 'sweet-city-1999-vfinal';
+const CACHE_NAME = 'sweet-city-1999-vfinal-5';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './logo.png',
-  './branch-26.jpg'
+  './branch-26.jpg',
+  './branch-18.jpg',
+  './branch-31.jpg',
+  './logo.png'
+];
+const CACHE_FIRST_ASSETS = [
+  'branch-26.jpg',
+  'branch-18.jpg',
+  'branch-31.jpg',
+  'logo.png'
 ];
 
-function isNetworkOnlyHostname(hostname) {
-  const host = String(hostname || "").toLowerCase();
+function isNetworkOnlyUrl(url) {
+  const href = String(url.href || "").toLowerCase();
+  const host = String(url.hostname || "").toLowerCase();
   return (
+    href.includes("script.google.com") ||
     host === "script.google.com" ||
     host.endsWith(".script.google.com") ||
     host === "script.googleusercontent.com" ||
@@ -18,6 +28,7 @@ function isNetworkOnlyHostname(hostname) {
 }
 
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return Promise.allSettled(
@@ -25,7 +36,6 @@ self.addEventListener("install", (event) => {
       );
     })
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -45,6 +55,9 @@ self.addEventListener("fetch", (event) => {
   if (!request || request.method !== "GET") {
     return;
   }
+  if (request.cache === "only-if-cached" && request.mode !== "same-origin") {
+    return;
+  }
 
   let url;
   try {
@@ -53,16 +66,75 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-Only strictly for Google Apps Script APIs (never poison cache with stale prices/branch states)
-  if (isNetworkOnlyHostname(url.hostname)) {
+  // تمرير أي طلب يخص script.google.com للشبكة مباشرة بدون كاش
+  if (isNetworkOnlyUrl(url)) {
     return;
   }
 
-  // Only handle http/https same-origin local site assets with Network-First
   if (url.origin !== self.location.origin) {
     return;
   }
 
+  const pathname = String(url.pathname || "");
+  const isPageRequest =
+    request.mode === "navigate" ||
+    pathname.endsWith("/") ||
+    pathname.endsWith("/index.html") ||
+    pathname === "index.html";
+
+  // Network-First مع تجاوز كاش GitHub Pages المؤقت للصفحات
+  if (isPageRequest) {
+    event.respondWith(
+      fetch(event.request, { cache: "no-store" })
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok && networkResponse.type === "basic") {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(request, responseClone).catch(() => {});
+            });
+          }
+          return networkResponse;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request);
+          if (cached) {
+            return cached;
+          }
+          const fallbackPage = await caches.match("./index.html");
+          if (fallbackPage) {
+            return fallbackPage;
+          }
+          throw new Error("Network and cache unavailable");
+        })
+    );
+    return;
+  }
+
+  // Cache-First لصور الفروع والشعار للفتح الفوري
+  const isCacheFirstAsset = CACHE_FIRST_ASSETS.some(
+    (name) => pathname.endsWith("/" + name) || pathname === name
+  );
+  if (isCacheFirstAsset) {
+    event.respondWith(
+      caches.match(request).then((cachedResponse) => {
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+        return fetch(request).then((networkResponse) => {
+          if (networkResponse && networkResponse.ok && networkResponse.type === "basic") {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(request, responseClone).catch(() => {});
+            });
+          }
+          return networkResponse;
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-First لباقي الملفات المحلية الثابتة مثل manifest.json
   event.respondWith(
     fetch(request)
       .then((networkResponse) => {
@@ -78,12 +150,6 @@ self.addEventListener("fetch", (event) => {
         const cached = await caches.match(request);
         if (cached) {
           return cached;
-        }
-        if (request.mode === "navigate") {
-          const fallbackPage = await caches.match("./index.html");
-          if (fallbackPage) {
-            return fallbackPage;
-          }
         }
         throw new Error("Network and cache unavailable");
       })
