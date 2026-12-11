@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sweet-city-1999-vfinal-5';
+const CACHE_NAME = 'sweet-city-1999-vfinal-6';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -76,6 +76,9 @@ self.addEventListener("fetch", (event) => {
   }
 
   const pathname = String(url.pathname || "");
+  if (pathname.endsWith("/admin-sc99.html") || pathname === "admin-sc99.html" || pathname.endsWith("/admin.html") || pathname === "admin.html") {
+    return;
+  }
   const isPageRequest =
     request.mode === "navigate" ||
     pathname.endsWith("/") ||
