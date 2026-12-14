@@ -1,28 +1,28 @@
 {
   "id": "./",
-  "name": "مخبز وحلواني سويت سيتي 1999",
-  "short_name": "مخبز وحلواني سويت سيتي",
-  "description": "المنيو الرقمي واستوديو التورت الملكي لمخبز وحلواني سويت سيتي 1999 — العاشر من رمضان",
-  "start_url": "./index.html",
+  "name": "حلواني ومخبز سويت سيتي 1999",
+  "short_name": "SWEET CITY 1999",
+  "description": "المنيو الرقمي الرسمي لحلواني ومخبز سويت سيتي 1999 — العاشر من رمضان",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "dir": "rtl",
-  "lang": "ar",
+  "orientation": "portrait-primary",
   "background_color": "#0F0F0F",
-  "theme_color": "#0F0F0F",
+  "theme_color": "#D4AF37",
   "icons": [
     {
       "src": "./logo.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "./logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
