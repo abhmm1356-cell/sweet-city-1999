@@ -116,15 +116,12 @@
       background-color: #151515;
     }
     .sc-hero-cover-wrap > img#uiHeaderBranchImg {
-      position: absolute;
-      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center center;
       display: block !important;
       opacity: 1 !important;
-      z-index: 1;
       cursor: pointer;
     }
     .sc-hero-scrim {
@@ -155,12 +152,12 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
-      background-color: rgba(15, 15, 15, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background-color: rgba(15, 15, 15, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #f3e4b2;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       line-height: 1.15;
       cursor: pointer;
@@ -178,18 +175,13 @@
     }
     .sc-hero-gold-title {
       color: #f3d266;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98), 0 0 2px rgba(0, 0, 0, 0.95);
-    }
-    .sc-cinematic-hero h1,
-    .sc-cinematic-hero p,
-    .sc-cinematic-hero span {
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.96), 0 0 2px rgba(0, 0, 0, 0.92);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
     #uiAddress {
-      font-size: 10px !important;
-      line-height: 1.25 !important;
-      margin-top: 0 !important;
-      color: #f5f0e6;
+      font-size: 11px;
+      line-height: 1.45;
+      margin-top: 0;
+      color: #e7e5e4;
     }
     #scLogoBtn {
       width: 38px !important;
@@ -1189,20 +1181,16 @@
     }
   </style>
   <script>
-    const BRANCH_HERO_PRIMARY_MAP = {
-      b26: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=5',
-      b18: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-18.jpg?v=5',
-      b31: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-31.jpg?v=5'
-    };
     const BRANCH_HERO_RELATIVE_MAP = {
-      b26: './branch-26.jpg?v=5',
-      b18: './branch-18.jpg?v=5',
-      b31: './branch-31.jpg?v=5'
+      b26: './branch-26.jpg',
+      b18: './branch-18.jpg',
+      b31: './branch-31.jpg'
     };
+    const BRANCH_HERO_PRIMARY_MAP = BRANCH_HERO_RELATIVE_MAP;
     const BRANCH_GITHUB_FALLBACK_MAP = {
-      b26: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg?v=5',
-      b18: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-18.jpg?v=5',
-      b31: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-31.jpg?v=5'
+      b26: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg',
+      b18: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-18.jpg',
+      b31: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-31.jpg'
     };
     window.BRANCH_HERO_PRIMARY_MAP = BRANCH_HERO_PRIMARY_MAP;
     window.BRANCH_HERO_RELATIVE_MAP = BRANCH_HERO_RELATIVE_MAP;
@@ -1234,23 +1222,24 @@
     function handleBranchHeroImgError(imgEl) {
       if (!imgEl) return;
       const activeKey = resolveEarlyBranchKey(window.CURRENT_BRANCH);
+      imgEl.alt = '';
       imgEl.classList.remove('hidden');
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
       imgEl.style.objectPosition = 'center center';
       if (!imgEl.dataset.fbStep) {
-        imgEl.dataset.fbStep = 'rel';
-        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg?v=5';
-        return;
-      }
-      if (imgEl.dataset.fbStep === 'rel') {
         imgEl.dataset.fbStep = 'raw';
         imgEl.src = BRANCH_GITHUB_FALLBACK_MAP[activeKey] || BRANCH_GITHUB_FALLBACK_MAP.b26;
         return;
       }
       if (imgEl.dataset.fbStep === 'raw' && activeKey !== 'b26') {
         imgEl.dataset.fbStep = 'rel26';
-        imgEl.src = './branch-26.jpg?v=5';
+        imgEl.src = BRANCH_HERO_RELATIVE_MAP.b26;
+        return;
+      }
+      if (imgEl.dataset.fbStep === 'rel26') {
+        imgEl.dataset.fbStep = 'raw26';
+        imgEl.src = BRANCH_GITHUB_FALLBACK_MAP.b26;
         return;
       }
       imgEl.onerror = null;
@@ -1260,23 +1249,24 @@
     function handleLightboxImgError(imgEl) {
       if (!imgEl) return;
       const activeKey = resolveEarlyBranchKey(window.CURRENT_BRANCH);
+      imgEl.alt = '';
       imgEl.classList.remove('hidden');
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
       imgEl.style.objectPosition = 'center center';
       if (!imgEl.dataset.fbStep) {
-        imgEl.dataset.fbStep = 'rel';
-        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg?v=5';
-        return;
-      }
-      if (imgEl.dataset.fbStep === 'rel') {
         imgEl.dataset.fbStep = 'raw';
         imgEl.src = BRANCH_GITHUB_FALLBACK_MAP[activeKey] || BRANCH_GITHUB_FALLBACK_MAP.b26;
         return;
       }
       if (imgEl.dataset.fbStep === 'raw' && activeKey !== 'b26') {
         imgEl.dataset.fbStep = 'rel26';
-        imgEl.src = './branch-26.jpg?v=5';
+        imgEl.src = BRANCH_HERO_RELATIVE_MAP.b26;
+        return;
+      }
+      if (imgEl.dataset.fbStep === 'rel26') {
+        imgEl.dataset.fbStep = 'raw26';
+        imgEl.src = BRANCH_GITHUB_FALLBACK_MAP.b26;
         return;
       }
       imgEl.onerror = null;
@@ -1297,48 +1287,46 @@
   <!-- الرأس والواجهة الرئيسية للمنيو بمقاسات مدمجة متناسقة لإظهار الأصناف فوراً -->
   <div class="max-w-lg mx-auto px-2.5 pt-1">
     <header class="card-surface relative">
-      <!-- 1. الواجهة السينمائية المدمجة (Compact Cinematic Header — ارتفاع h-24 مباشر فوق صورة الفرع) -->
+      <!-- 1. صورة الغلاف النقية + قسم بيانات المتجر أسفلها بدون أي تداخل -->
       <div class="sc-cinematic-hero">
-        <div class="sc-hero-cover-wrap h-24">
-          <img id="uiHeaderBranchImg" src="https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=5" alt="حلواني ومخبز سويت سيتي — فرع الـ 26 (العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19)" class="block w-full h-full object-cover opacity-100 cursor-pointer" style="object-position: center center;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
+        <div class="sc-hero-cover-wrap h-36 sm:h-48 overflow-hidden relative">
+          <img id="uiHeaderBranchImg" src="./branch-26.jpg" alt="" class="block w-full h-full object-cover opacity-100 cursor-pointer" style="object-position: center center;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
           <div class="sc-hero-scrim bg-gradient-to-t from-[#0F0F0F] via-[#0F0F0F]/30 to-transparent"></div>
+          <div class="relative z-10 h-full p-2.5 flex items-start justify-end pointer-events-none">
+            <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="pointer-events-auto sc-hero-zoom-btn">
+              <span>🔍</span>
+              <span>تكبير</span>
+            </button>
+          </div>
+        </div>
 
-          <!-- المحتوى المضغوط مباشرة فوق صورة الغلاف بدون بطاقة سوداء معتمة -->
-          <div class="relative z-10 h-full px-2.5 py-1.5 flex flex-col justify-between gap-0.5 pointer-events-none">
-            <div class="flex items-start justify-between gap-2 min-w-0">
-              <div class="flex items-center gap-2 min-w-0 flex-1">
-                <button type="button" id="scLogoBtn" title="شعار سويت سيتي 1999" class="pointer-events-auto w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-[#d4af37]/80 bg-[#151515] flex flex-col items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95 overflow-hidden relative">
-                  <img id="uiHeaderLogoImg" src="./logo.png" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
-                  <div id="uiHeaderLogoFallback" class="hidden flex-col items-center justify-center">
-                    <span class="font-en text-xs font-black text-[#d4af37] leading-none tracking-wider">SC</span>
-                    <span class="text-[7px] font-bold text-[#f5f0e6] mt-0.5 tracking-widest">1999</span>
-                  </div>
-                </button>
-                <div class="min-w-0 flex-1 text-right">
-                  <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0 min-w-0">
-                    <h1 class="text-[14.5px] sm:text-[18px] font-black sc-hero-gold-title leading-tight whitespace-nowrap truncate max-w-full">حلواني ومخبز سويت سيتي</h1>
-                    <span id="uiHeaderBranchBadge" class="text-[10px] sm:text-xs font-bold text-[#ffe58f] whitespace-nowrap">فرع الـ 26 • منذ 1999</span>
-                  </div>
-                  <p class="mt-0.5 flex flex-wrap items-center gap-x-1 gap-y-0 text-[10px] sm:text-[11px] font-bold text-white leading-tight">
-                    <span id="uiOpenStatus" class="text-emerald-300 font-bold whitespace-nowrap">🟢 متاح للتحضير</span>
-                    <span class="text-stone-300">•</span>
-                    <span class="text-[#ffe28a] font-extrabold">⭐ 4.9</span>
-                    <span class="text-stone-300">•</span>
-                    <span class="text-white whitespace-nowrap"><span id="uiTotalItemsCount" class="font-black text-white">0</span> صنف طازج</span>
-                  </p>
-                </div>
+        <div class="mt-3 px-3 pb-3 flex flex-col gap-1.5 bg-[#0F0F0F]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" id="scLogoBtn" title="شعار سويت سيتي 1999" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#d4af37]/80 bg-[#151515] flex flex-col items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95 overflow-hidden relative">
+              <img id="uiHeaderLogoImg" src="./logo.png" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
+              <div id="uiHeaderLogoFallback" class="hidden flex-col items-center justify-center">
+                <span class="font-en text-xs font-black text-[#d4af37] leading-none tracking-wider">SC</span>
+                <span class="text-[7px] font-bold text-[#f5f0e6] mt-0.5 tracking-widest">1999</span>
               </div>
-
-              <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="pointer-events-auto sc-hero-zoom-btn">
-                <span>🔍</span>
-                <span>تكبير</span>
-              </button>
+            </button>
+            <div class="min-w-0 flex-1 text-right">
+              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                <h1 class="text-[15px] sm:text-[18px] font-black sc-hero-gold-title leading-snug">حلواني ومخبز سويت سيتي</h1>
+                <span id="uiHeaderBranchBadge" class="text-[10.5px] sm:text-xs font-bold text-[#ffe58f] whitespace-nowrap">فرع الـ 26 • منذ 1999</span>
+              </div>
+              <p class="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] sm:text-[11px] font-bold text-white leading-snug">
+                <span id="uiOpenStatus" class="text-emerald-300 font-bold whitespace-nowrap">🟢 متاح للتحضير</span>
+                <span class="text-stone-400">•</span>
+                <span class="text-[#ffe28a] font-extrabold whitespace-nowrap">⭐ 4.9</span>
+                <span class="text-stone-400">•</span>
+                <span class="text-white whitespace-nowrap"><span id="uiTotalItemsCount" class="font-black text-white">0</span> صنف طازج</span>
+              </p>
             </div>
+          </div>
 
-            <div class="flex items-center gap-1 min-w-0">
-              <span class="text-[10px] leading-none shrink-0">📍</span>
-              <p id="uiAddress" class="font-bold text-white min-w-0 text-[10px] sm:text-[11px] leading-tight truncate">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</p>
-            </div>
+          <div class="flex items-start gap-1.5 min-w-0 pt-1 border-t border-white/10">
+            <span class="text-[11px] leading-snug shrink-0">📍</span>
+            <p id="uiAddress" class="font-bold text-stone-200 min-w-0 text-[11px] leading-snug">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</p>
           </div>
         </div>
       </div>
@@ -1615,326 +1603,6 @@
       <main id="productsGrid"></main>
       <div id="scInfiniteSentinel" style="height:1px;width:100%;"></div>
     </div>
-
-    <!-- قسم مصمم التورت المخصصة (Cake Designer Section) -->
-    <section id="cakeDesignerSection" class="hidden card-surface rounded-[22px] p-4 mt-3 border border-[#d4af37]/50 space-y-4">
-      <div class="text-center pb-3 border-b border-[#d4af37]/25 space-y-1">
-        <span class="inline-block px-3 py-0.5 rounded-full bg-[#262012] border border-[#d4af37]/40 text-[10px] font-black text-[#f3d266]">استوديو سويت سيتي الملكي</span>
-        <h2 class="text-lg sm:text-xl font-black text-[#e3b938]">🎂 صمّم تورتتك الخاصة</h2>
-        <p class="text-[11px] text-stone-300">اختر المقاس والنكهة والحشوات والإضافات وفق أسعار سويت سيتي الرسمية وأضفها للسلة فوراً</p>
-      </div>
-
-      <!-- 1. الحجم والمقاس (الأسعار الحقيقية من قائمة سويت سيتي) -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs sm:text-sm font-black text-[#f3d266]">1. الحجم والمقاس (التورت المستطيلة والمدورة)</h3>
-          <span class="text-[10px] text-stone-400">اختر مقاساً واحداً *</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2 text-[11px]">
-          <label for="cakeSize_20x20" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_20x20" type="radio" name="cakeSize" value="تورتة 20/20" data-name="تورتة 20/20" data-price="300" checked class="accent-[#e3b938]" />
-              <span>تورتة 20/20</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">300 ج.م</span>
-          </label>
-          <label for="cakeSize_25x25" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_25x25" type="radio" name="cakeSize" value="تورتة 25/25" data-name="تورتة 25/25" data-price="400" class="accent-[#e3b938]" />
-              <span>تورتة 25/25</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">400 ج.م</span>
-          </label>
-          <label for="cakeSize_30x30" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_30x30" type="radio" name="cakeSize" value="تورتة 30/30" data-name="تورتة 30/30" data-price="600" class="accent-[#e3b938]" />
-              <span>تورتة 30/30</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">600 ج.م</span>
-          </label>
-          <label for="cakeSize_40x30" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_40x30" type="radio" name="cakeSize" value="تورتة 40/30" data-name="تورتة 40/30" data-price="750" class="accent-[#e3b938]" />
-              <span>تورتة 40/30</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">750 ج.م</span>
-          </label>
-          <label for="cakeSize_40x40" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_40x40" type="radio" name="cakeSize" value="تورتة 40/40" data-name="تورتة 40/40" data-price="1000" class="accent-[#e3b938]" />
-              <span>تورتة 40/40</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">1000 ج.م</span>
-          </label>
-          <label for="cakeSize_60x40" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_60x40" type="radio" name="cakeSize" value="تورتة 60/40" data-name="تورتة 60/40" data-price="1300" class="accent-[#e3b938]" />
-              <span>تورتة 60/40</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">1300 ج.م</span>
-          </label>
-          <label for="cakeSize_r22" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_r22" type="radio" name="cakeSize" value="تورتة مدورة مقاس 22" data-name="تورتة مدورة مقاس 22" data-price="350" class="accent-[#e3b938]" />
-              <span>مدورة مقاس 22</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">350 ج.م</span>
-          </label>
-          <label for="cakeSize_r24" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_r24" type="radio" name="cakeSize" value="تورتة مدورة مقاس 24" data-name="تورتة مدورة مقاس 24" data-price="400" class="accent-[#e3b938]" />
-              <span>مدورة مقاس 24</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">400 ج.م</span>
-          </label>
-          <label for="cakeSize_r26" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_r26" type="radio" name="cakeSize" value="تورتة مدورة مقاس 26" data-name="تورتة مدورة مقاس 26" data-price="450" class="accent-[#e3b938]" />
-              <span>مدورة مقاس 26</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">450 ج.م</span>
-          </label>
-          <label for="cakeSize_r28" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_r28" type="radio" name="cakeSize" value="تورتة مدورة مقاس 28" data-name="تورتة مدورة مقاس 28" data-price="500" class="accent-[#e3b938]" />
-              <span>مدورة مقاس 28</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">500 ج.م</span>
-          </label>
-          <label for="cakeSize_r30" class="col-span-2 flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer hover:border-[#e3b938]">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeSize_r30" type="radio" name="cakeSize" value="تورتة مدورة مقاس 30" data-name="تورتة مدورة مقاس 30" data-price="550" class="accent-[#e3b938]" />
-              <span>تورتة مدورة مقاس 30</span>
-            </span>
-            <span class="font-black text-[#f3d266] shrink-0">550 ج.م</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- 2. الشكل الهندسي -->
-      <div class="space-y-2">
-        <h3 class="text-xs sm:text-sm font-black text-[#f3d266]">2. الشكل الهندسي</h3>
-        <div class="grid grid-cols-3 gap-2 text-[11px]">
-          <label for="cakeShape_round" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1 font-bold text-white">
-              <input id="cakeShape_round" type="radio" name="cakeShape" value="دائري" data-name="دائري" data-price="0" checked class="accent-[#e3b938]" />
-              <span>دائري</span>
-            </span>
-            <span class="text-[10px] text-stone-400">مشمول</span>
-          </label>
-          <label for="cakeShape_square" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1 font-bold text-white">
-              <input id="cakeShape_square" type="radio" name="cakeShape" value="مربع / مستطيل" data-name="مربع / مستطيل" data-price="0" class="accent-[#e3b938]" />
-              <span>مربع / مستطيل</span>
-            </span>
-            <span class="text-[10px] text-stone-400">مشمول</span>
-          </label>
-          <label for="cakeShape_heart" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1 font-bold text-white">
-              <input id="cakeShape_heart" type="radio" name="cakeShape" value="قلب" data-name="قلب" data-price="50" class="accent-[#e3b938]" />
-              <span>قلب ♥</span>
-            </span>
-            <span class="text-[10px] font-bold text-[#f3d266]">+50 ج.م</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- 3. نكهة الكيك الداخلي (السبونج) -->
-      <div class="space-y-2">
-        <h3 class="text-xs sm:text-sm font-black text-[#f3d266]">3. نكهة الكيك الداخلي (السبونج)</h3>
-        <div class="grid grid-cols-2 gap-2 text-[11px]">
-          <label for="cakeFlavor_vanilla" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFlavor_vanilla" type="radio" name="cakeFlavor" value="فانيليا" data-name="فانيليا" data-price="0" checked class="accent-[#e3b938]" />
-              <span>فانيليا</span>
-            </span>
-            <span class="text-[10px] text-stone-400">مشمول</span>
-          </label>
-          <label for="cakeFlavor_choc" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFlavor_choc" type="radio" name="cakeFlavor" value="شوكولاتة فادج" data-name="شوكولاتة فادج" data-price="40" class="accent-[#e3b938]" />
-              <span>شوكولاتة فادج</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+40 ج.م</span>
-          </label>
-          <label for="cakeFlavor_redvelvet" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFlavor_redvelvet" type="radio" name="cakeFlavor" value="ريد فيلفيت" data-name="ريد فيلفيت" data-price="60" class="accent-[#e3b938]" />
-              <span>ريد فيلفيت</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+60 ج.م</span>
-          </label>
-          <label for="cakeFlavor_half" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFlavor_half" type="radio" name="cakeFlavor" value="نصفين (فانيليا وشوكولاتة)" data-name="نصفين (فانيليا وشوكولاتة)" data-price="50" class="accent-[#e3b938]" />
-              <span>نصفين</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+50 ج.م</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- 4. الحشوات الداخلية (متعددة الاختيار) -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs sm:text-sm font-black text-[#f3d266]">4. الحشوات الداخلية</h3>
-          <span class="text-[10px] text-stone-400">متعددة الاختيار</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2 text-[11px]">
-          <label for="cakeFilling_chantilly" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFilling_chantilly" type="checkbox" name="cakeFilling" value="كريمة شانتيه" data-name="كريمة شانتيه" data-price="0" checked class="accent-[#e3b938]" />
-              <span>كريمة شانتيه</span>
-            </span>
-            <span class="text-[10px] text-stone-400">مشمول</span>
-          </label>
-          <label for="cakeFilling_crunchy" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFilling_crunchy" type="checkbox" name="cakeFilling" value="كرانشي نوتيلا" data-name="كرانشي نوتيلا" data-price="70" class="accent-[#e3b938]" />
-              <span>كرانشي نوتيلا</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+70 ج.م</span>
-          </label>
-          <label for="cakeFilling_lotus" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFilling_lotus" type="checkbox" name="cakeFilling" value="لوتس كراميل" data-name="لوتس كراميل" data-price="75" class="accent-[#e3b938]" />
-              <span>لوتس كراميل</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+75 ج.م</span>
-          </label>
-          <label for="cakeFilling_pistachio" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFilling_pistachio" type="checkbox" name="cakeFilling" value="كريمة بستاشيو" data-name="كريمة بستاشيو" data-price="120" class="accent-[#e3b938]" />
-              <span>كريمة بستاشيو</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+120 ج.م</span>
-          </label>
-          <label for="cakeFilling_fruits" class="col-span-2 flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFilling_fruits" type="checkbox" name="cakeFilling" value="قطع فواكه طازجة" data-name="قطع فواكه طازجة" data-price="65" class="accent-[#e3b938]" />
-              <span>قطع فواكه طازجة</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+65 ج.م</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- 5. التغليف الخارجي -->
-      <div class="space-y-2">
-        <h3 class="text-xs sm:text-sm font-black text-[#f3d266]">5. التغليف الخارجي والصوص</h3>
-        <div class="grid grid-cols-2 gap-2 text-[11px]">
-          <label for="cakeFrosting_white" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFrosting_white" type="radio" name="cakeFrosting" value="أبيض ملكي" data-name="أبيض ملكي" data-price="0" checked class="accent-[#e3b938]" />
-              <span>أبيض ملكي</span>
-            </span>
-            <span class="text-[10px] text-stone-400">مشمول</span>
-          </label>
-          <label for="cakeFrosting_choc" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFrosting_choc" type="radio" name="cakeFrosting" value="شوكولاتة بلجيكي + دريب" data-name="شوكولاتة بلجيكي + دريب" data-price="45" class="accent-[#e3b938]" />
-              <span>شوكولاتة + دريب</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+45 ج.م</span>
-          </label>
-          <label for="cakeFrosting_lotus" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFrosting_lotus" type="radio" name="cakeFrosting" value="لوتس كراميل مملح" data-name="لوتس كراميل مملح" data-price="45" class="accent-[#e3b938]" />
-              <span>لوتس كراميل</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+45 ج.م</span>
-          </label>
-          <label for="cakeFrosting_pistachio" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeFrosting_pistachio" type="radio" name="cakeFrosting" value="بستاشيو فستقي" data-name="بستاشيو فستقي" data-price="60" class="accent-[#e3b938]" />
-              <span>بستاشيو فستقي</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+60 ج.م</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- 6. الإضافات والزينة -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs sm:text-sm font-black text-[#f3d266]">6. الإضافات والزينة</h3>
-          <span class="text-[10px] text-stone-400">اختياري</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2 text-[11px]">
-          <label for="cakeAddon_strawberry" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeAddon_strawberry" type="checkbox" name="cakeAddon" value="فراولة طازجة" data-name="فراولة طازجة" data-price="60" class="accent-[#e3b938]" />
-              <span>فراولة طازجة</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+60 ج.م</span>
-          </label>
-          <label for="cakeAddon_ferrero" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeAddon_ferrero" type="checkbox" name="cakeAddon" value="كرات شوكولاتة ذهبية" data-name="كرات شوكولاتة ذهبية" data-price="75" class="accent-[#e3b938]" />
-              <span>شوكولاتة ذهبية</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+75 ج.م</span>
-          </label>
-          <label for="cakeAddon_nuts" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeAddon_nuts" type="checkbox" name="cakeAddon" value="مكسرات وفستق محمص" data-name="مكسرات وفستق محمص" data-price="80" class="accent-[#e3b938]" />
-              <span>مكسرات وفستق</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+80 ج.م</span>
-          </label>
-          <label for="cakeAddon_topper" class="flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeAddon_topper" type="checkbox" name="cakeAddon" value="توبر ذهبي فاخر" data-name="توبر ذهبي فاخر" data-price="55" class="accent-[#e3b938]" />
-              <span>توبر ذهبي</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+55 ج.م</span>
-          </label>
-          <label for="cakeAddon_candle" class="col-span-2 flex items-center justify-between gap-1.5 p-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 cursor-pointer">
-            <span class="flex items-center gap-1.5 font-bold text-white">
-              <input id="cakeAddon_candle" type="checkbox" name="cakeAddon" value="شمع أرقام ذهبي" data-name="شمع أرقام ذهبي" data-price="35" class="accent-[#e3b938]" />
-              <span>شمع أرقام ذهبي</span>
-            </span>
-            <span class="font-bold text-[#f3d266]">+35 ج.م</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- 7. التاريخ والعبارة ورفع صورة نموذجية -->
-      <div class="space-y-2.5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div>
-            <label for="cakeEventDate" class="block text-[11px] font-bold text-[#f3d266] mb-1">تاريخ الاستلام</label>
-            <input id="cakeEventDate" type="date" name="eventDate" class="w-full py-2 px-3 rounded-xl bg-[#110f0a] border border-[#d4af37]/40 text-xs text-white outline-none focus:border-[#e3b938]" />
-          </div>
-          <div>
-            <label for="cakeGreeting" class="block text-[11px] font-bold text-[#f3d266] mb-1">عبارة التهنئة على التورتة</label>
-            <input id="cakeGreeting" type="text" name="cakeGreeting" maxlength="45" placeholder="مثال: كل سنة وأنت طيب" class="w-full py-2 px-3 rounded-xl bg-[#110f0a] border border-[#d4af37]/40 text-xs text-white outline-none focus:border-[#e3b938]" />
-          </div>
-        </div>
-
-        <div id="customCakeUploadContainer" class="p-3 rounded-xl bg-[#110f0a] border border-dashed border-[#d4af37]/50 space-y-2">
-          <label for="customCakePhotoInput" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#262012] hover:bg-[#332b18] border border-[#d4af37]/50 text-[#f3d266] text-xs font-black cursor-pointer transition">
-            <span>📷</span>
-            <span>رفع صورة للتصميم المطلوب (للمعاينة)</span>
-            <input id="customCakePhotoInput" type="file" name="cakePhoto" accept="image/*" class="hidden" />
-          </label>
-          <div id="customCakePhotoPreviewWrapper" class="hidden rounded-xl overflow-hidden border border-[#d4af37]/40">
-            <img id="customCakePhotoPreview" src="" alt="معاينة التورتة" class="w-full max-h-48 object-cover" />
-          </div>
-          <div id="customCakePhotoNotice"></div>
-        </div>
-      </div>
-
-      <div class="p-3 rounded-2xl bg-[#110f0a] border border-[#d4af37]/55 flex items-center justify-between gap-2 shadow-inner">
-        <span class="text-xs sm:text-sm font-black text-[#f3d266]">إجمالي التورتة المخصصة الآن:</span>
-        <span id="cakeLivePriceValue" class="text-base sm:text-lg font-black text-[#e3b938]">300 ج.م</span>
-      </div>
-
-      <button type="button" id="addCustomCakeToCartBtn" data-action="add-custom-cake" class="w-full py-3 px-4 rounded-xl gold-grad text-[#100c04] font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(212,175,55,0.38)] flex items-center justify-center gap-2 cursor-pointer transition active:scale-[0.98]">
-        <span>🎂</span>
-        <span>أضف التورتة للسلة — 300 ج.م</span>
-      </button>
-    </section>
 
     <footer class="mt-8 pt-5 pb-6 border-t border-[#d4af37]/25 text-center text-[11px] sm:text-xs text-stone-300 space-y-2">
       <div id="scCafeBranchNotice" class="mx-auto max-w-md px-3.5 py-2.5 rounded-xl bg-[#17130b] border border-[#d4af37]/45 text-[#f5df9c] font-bold text-[11px] leading-relaxed flex flex-col sm:flex-row items-center justify-center gap-2">
@@ -2413,6 +2081,17 @@
             <textarea id="rcsChefNotes" rows="2" maxlength="200" oninput="updateRoyalStudioPersonalFields()" placeholder="مثال: ألوان التزيين ذهبي وأسود، سكر خفيف، إضافة شموع..." class="w-full py-2 px-3 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/40 focus:border-[#f3d266] text-xs text-white outline-none"></textarea>
           </div>
 
+          <!-- رفع صورة للتصميم المطلوب (بدون وسوم img فارغة نهائياً عند التهيئة) -->
+          <div id="customCakeUploadContainer" class="p-3 rounded-xl bg-[#0d0d0d] border border-dashed border-[#d4af37]/45 space-y-2">
+            <label for="customCakePhotoInput" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#262012] hover:bg-[#332b18] border border-[#d4af37]/50 text-[#f3d266] text-xs font-black cursor-pointer transition">
+              <span>📷</span>
+              <span>رفع صورة للتصميم المطلوب (اختياري للمعاينة)</span>
+              <input id="customCakePhotoInput" type="file" name="cakePhoto" accept="image/*" class="hidden" />
+            </label>
+            <div id="customCakePhotoPreviewWrapper" class="hidden rounded-xl overflow-hidden border border-[#d4af37]/40"></div>
+            <div id="customCakePhotoNotice"></div>
+          </div>
+
           <!-- ملخص المواصفات النهائي -->
           <div class="p-3 rounded-2xl bg-[#0d0d0d]/95 border border-[#d4af37]/45 space-y-1.5">
             <div class="text-xs font-black text-[#f3d266] pb-1 border-b border-[#d4af37]/20">👑 ملخص تورتتك الملكية</div>
@@ -2535,7 +2214,7 @@
       </div>
 
       <div class="relative w-full rounded-2xl overflow-hidden border border-[#d4af37]/50 bg-[#110e09] min-h-[220px] max-h-[52vh] flex items-center justify-center">
-        <img id="lbBranchImg" src="https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=5" alt="صورة الفرع" class="block w-full max-h-[52vh] object-cover opacity-100 transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
+        <img id="lbBranchImg" src="./branch-26.jpg" alt="" class="block w-full max-h-[52vh] object-cover opacity-100 transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
       </div>
 
       <div class="p-3 rounded-2xl bg-[#14110b] border border-[#d4af37]/45 space-y-2 text-right">
@@ -2707,7 +2386,7 @@
         cash: '01070822845',
         InstaPay: '01090000421',
         instapay: '01090000421',
-        image: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=5',
+        image: './branch-26.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+مجاورة+26+أمام+مفارق+المجاورة+19',
         imagePosition: 'center center',
         HasDrinks: false,
@@ -2734,7 +2413,7 @@
         cash: '01040224226',
         InstaPay: '01060809671',
         instapay: '01060809671',
-        image: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-18.jpg?v=5',
+        image: './branch-18.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+18+مول+تن+بوينت',
         imagePosition: 'center center',
         HasDrinks: true,
@@ -2761,7 +2440,7 @@
         cash: '01040224226',
         InstaPay: '01090000421',
         instapay: '01090000421',
-        image: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-31.jpg?v=5',
+        image: './branch-31.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+31+سنتر+المجاورة',
         imagePosition: 'center center',
         HasDrinks: false,
@@ -3285,9 +2964,9 @@
 
     function getBranchCoverImagePath(branchProfile) {
       const k = resolveBranchKey(branchProfile ? (branchProfile.key || branchProfile.id || window.CURRENT_BRANCH) : window.CURRENT_BRANCH);
-      if (k === 'b18') return BRANCH_HERO_PRIMARY_MAP.b18;
-      if (k === 'b31') return BRANCH_HERO_PRIMARY_MAP.b31;
-      return BRANCH_HERO_PRIMARY_MAP.b26;
+      if (k === 'b18') return BRANCH_HERO_RELATIVE_MAP.b18;
+      if (k === 'b31') return BRANCH_HERO_RELATIVE_MAP.b31;
+      return BRANCH_HERO_RELATIVE_MAP.b26;
     }
 
     function updateBranchHeroImage(branchProfile, animateFade) {
@@ -3296,24 +2975,23 @@
 
       const targetSrc = getBranchCoverImagePath(branchProfile);
       const targetPos = branchProfile.imagePosition || 'center center';
-      const targetAlt = `سويت سيتي - ${branchProfile.name} (${branchProfile.address})`;
 
       imgEl.classList.remove('hidden');
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
+      imgEl.alt = '';
 
       const currentAttr = imgEl.getAttribute('src') || '';
       if (currentAttr === targetSrc) {
         imgEl.style.objectPosition = targetPos;
-        imgEl.alt = targetAlt;
         return;
       }
 
       clearTimeout(branchHeroFadeTimer);
       delete imgEl.dataset.fbStep;
       imgEl.style.objectPosition = targetPos;
-      imgEl.alt = targetAlt;
       imgEl.onload = () => {
+        imgEl.alt = '';
         imgEl.classList.remove('hidden');
         imgEl.style.display = 'block';
         imgEl.style.opacity = '1';
@@ -3346,11 +3024,11 @@
 
       if (imgEl) {
         delete imgEl.dataset.fbStep;
+        imgEl.alt = '';
         imgEl.classList.remove('hidden');
         imgEl.style.display = 'block';
         imgEl.style.opacity = '1';
         imgEl.style.objectPosition = branch.imagePosition || 'center center';
-        imgEl.alt = `سويت سيتي - ${branch.name}`;
         imgEl.onerror = function () { handleLightboxImgError(this); };
         imgEl.src = getBranchCoverImagePath(branch);
       }
@@ -6256,6 +5934,9 @@
         // 1) فتح واتساب فوراً في كسر من الثانية (0ms) قبل أي طلب سيرفر
         launchWhatsAppInstant(waUrl);
 
+        const redeemedPoints = Math.max(0, Math.floor(Number(loyaltyInfo && loyaltyInfo.redeemPoints) || 0));
+        const loyaltyDiscount = Math.max(0, Number(loyaltyInfo && loyaltyInfo.redeemDiscount) || 0);
+
         const orderPayload = {
           id: newOrderId,
           orderId: newOrderId,
@@ -6265,6 +5946,7 @@
           time: orderTimeStr,
           customerName: name,
           phone: phone,
+          customerPhone: phone,
           deliveryType: deliveryMethod,
           paymentMethod: paymentMethod,
           status: 'Preparing',
@@ -6276,6 +5958,9 @@
           subtotal: subtotal,
           deliveryFee: deliveryFee,
           discount: totalDiscount,
+          redeemedPoints: redeemedPoints,
+          loyaltyDiscount: loyaltyDiscount,
+          earnedPoints: 0,
           total: total,
           whatsappThankYouLink: waUrl,
           thankYouMessage: waUrl,
@@ -6304,27 +5989,33 @@
         if (tyWaBtn) tyWaBtn.href = waUrl;
         document.getElementById('thankYouModal')?.classList.remove('hidden');
 
-        // 2) إرسال الطلب ونقاط الولاء للسيرفر في الخلفية بدون انتظار عبر fetch(..., { keepalive: true })
+        // 2) إرسال الطلب للسيرفر في الخلفية بدون إضافة نقاط تلقائية من واجهة العميل
         sendKeepaliveServerPost({ action: 'newOrder', order: orderPayload }).then(res => {
           if (res && res.ok === true && !res.error && aiNoteBox) {
             aiNoteBox.textContent = `شكراً جزيلاً لك يا ${name} 🌹 على طلبك من مخبز سويت سيتي 1999! تم تسجيل طلبك رقم #${newOrderId} في النظام بنجاح وإرسال الفاتورة عبر واتساب. ✨🥐🎂`;
           }
         });
 
-        if (loyaltyInfo.redeemPoints > 0) {
-          deductRedeemedPointsOnServer(phone, loyaltyInfo.redeemPoints);
+        // خصم النقاط المستبدلة فقط بعد 800ms مع earnedPoints: 0؛ وعند redeemedPoints === 0 لا يتم استدعاء registerOrderLoyalty نهائياً
+        if (redeemedPoints > 0) {
           LOYALTY_STATE.points = loyaltyInfo.remainingPoints;
+          const loyaltyOrderTotal = Math.max(0, Number((subtotal - totalDiscount).toFixed(2))) || total;
+          setTimeout(() => {
+            registerLoyaltyAfterOrder({
+              phone: phone,
+              customerPhone: phone,
+              customerName: name,
+              branchId: activeSheetBranchId,
+              preferredBranch: activeSheetBranchId,
+              orderId: newOrderId,
+              orderTotal: loyaltyOrderTotal,
+              redeemedPoints: redeemedPoints,
+              loyaltyDiscount: loyaltyDiscount,
+              earnedPoints: 0,
+              promoCode: appliedPromoCode || ''
+            });
+          }, 800);
         }
-        registerLoyaltyAfterOrder({
-          phone: phone,
-          customerName: name,
-          branchId: activeSheetBranchId,
-          preferredBranch: activeSheetBranchId,
-          orderTotal: Math.max(0, Number((subtotal - totalDiscount).toFixed(2))) || total,
-          redeemedPoints: 0,
-          skipRedeemDeduct: true,
-          promoCode: appliedPromoCode || ''
-        });
 
         cart = [];
         APPLIED_PROMO = null;
@@ -7701,31 +7392,6 @@
         .trim();
     }
 
-    function syncCakeDesignerPricesFromRaw() {
-      const section = document.getElementById('cakeDesignerSection');
-      if (!section || !Array.isArray(RAW) || RAW.length === 0) return;
-      const radios = section.querySelectorAll('input[name="cakeSize"]');
-      radios.forEach(radio => {
-        const targetName = normalizeCakeKey(radio.getAttribute('data-name') || radio.value || '');
-        if (!targetName) return;
-        const matched = RAW.find(item => item && normalizeCakeKey(item.name) === targetName);
-        if (matched && Number(matched.price) > 0) {
-          const livePrice = Number(matched.price);
-          radio.setAttribute('data-price', String(livePrice));
-          const label = radio.closest('label') || (radio.id ? section.querySelector(`label[for="${radio.id}"]`) : null);
-          if (label) {
-            const priceSpan = label.querySelector('span.shrink-0');
-            if (priceSpan) {
-              priceSpan.textContent = `${livePrice} ج.م`;
-            }
-          }
-        }
-      });
-      if (typeof window.updateCakeLivePrice === 'function') {
-        window.updateCakeLivePrice();
-      }
-    }
-
     // ============================================================================
     // 5. محرك استوديو التورت الملكي التفاعلي (4 خطوات + تسعير تلقائي + دمج السلة)
     // ============================================================================
@@ -8152,6 +7818,12 @@
         return e ? e.label : '';
       }).filter(Boolean);
 
+      const uploadedUrl = String(window.__scUploadedCustomCakeUrl || '').trim();
+      const hasLocalPreview = Boolean(window.__scCustomCakePreviewDataUrl);
+      const photoMarker = uploadedUrl
+        ? `صورة التصميم المرفوعة: ${uploadedUrl}`
+        : (hasLocalPreview ? 'مرفق صورة نموذج ستُرسل واتساب' : '');
+
       const cakeId = 'CUSTOM_CAKE_ROYAL_' + Date.now();
       const cakeTitle = `🎂 تورتة ملكية مخصصة (${sh.label} - ${sz.label})`;
       const specsParts = [
@@ -8162,7 +7834,8 @@
         extraNames.length ? `إضافات: ${extraNames.join(' + ')}` : '',
         RCS_STATE.inscription.trim() ? `الكتابة: "${RCS_STATE.inscription.trim()}"` : '',
         `الاستلام: ${RCS_STATE.pickupDate || 'بالتنسيق'} (${RCS_STATE.pickupTime})`,
-        RCS_STATE.chefNotes.trim() ? `ملاحظات الشيف: ${RCS_STATE.chefNotes.trim()}` : ''
+        RCS_STATE.chefNotes.trim() ? `ملاحظات الشيف: ${RCS_STATE.chefNotes.trim()}` : '',
+        photoMarker
       ].filter(Boolean);
 
       cart.push({
@@ -8170,6 +7843,7 @@
         itemId: cakeId,
         name: cakeTitle,
         customDetails: specsParts.join(' | '),
+        customImageUrl: /^https?:\/\//i.test(uploadedUrl) ? uploadedUrl : '',
         unitType: 'piece',
         unitMode: 'piece',
         weightFactor: 1,
@@ -8178,6 +7852,10 @@
         unitPrice: total,
         qty: 1
       });
+
+      if (typeof window.clearCustomCakePhotoPreview === 'function') {
+        window.clearCustomCakePhotoPreview();
+      }
 
       updateCartBadge(true);
       persistCartToStorage();
@@ -8195,7 +7873,6 @@
       renderZonesDropdown();
       renderCategories();
       renderProducts(preserveRenderedCount);
-      syncCakeDesignerPricesFromRaw();
       syncRoyalStudioPricesFromRaw();
     }
 
@@ -8339,67 +8016,12 @@
   </script>
   <script>
     /**
-     * Sweet City 1999 — Cake Designer <-> Main Menu Cart Bridge (Vanilla JS)
-     * Zero Backend / Apps Script Changes
+     * Sweet City 1999 — Royal Cake Studio Image Upload & Cart Storage Bridge
      */
     (function initCakeDesignerCartBridge() {
       const CART_STORAGE_KEY = 'sc26_cart';
       let localCakePreviewBase64 = '';
       let localCakePreviewName = '';
-
-      const SELECTORS = {
-        designerRoot: '#cakeDesignerSection, #customCakeModal, .cake-designer-container',
-        submitBtn: '#addCustomCakeToCartBtn, [data-action="add-custom-cake"]',
-        sizeChecked: 'input[name="cakeSize"]:checked, input[name="size"]:checked, #cakeSizeSelect',
-        shapeChecked: 'input[name="cakeShape"]:checked, input[name="shape"]:checked, #cakeShapeSelect',
-        spongeChecked: 'input[name="cakeFlavor"]:checked, input[name="cakeSponge"]:checked, input[name="sponge"]:checked, #cakeSpongeSelect',
-        frostingChecked: 'input[name="cakeFrosting"]:checked, input[name="frosting"]:checked, #cakeFrostingSelect',
-        fillingsChecked: 'input[name="cakeFilling"]:checked, input[name="filling"]:checked, input[name="fillings"]:checked',
-        addonsChecked: 'input[name="cakeAddon"]:checked, input[name="addon"]:checked, input[name="addons"]:checked',
-        dateInput: '#cakeEventDate, #eventDateInput, input[name="eventDate"]',
-        greetingInput: '#cakeGreeting, #greetingInput, input[name="cakeGreeting"]',
-        photoInput: '#customCakePhotoInput, input[name="cakePhoto"][type="file"]',
-        photoPreviewImg: '#customCakePhotoPreview, #mainCakePhoto',
-        photoPreviewWrap: '#customCakePhotoPreviewWrapper, #photoPreviewContainer',
-        photoNoticeHost: '#customCakePhotoNotice, #customCakeUploadContainer'
-      };
-
-      function parseSafePrice(val) {
-        if (typeof val === 'number') return Number.isFinite(val) && val >= 0 ? val : 0;
-        const arabicNums = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' };
-        const normalized = String(val || '')
-          .replace(/[٠-٩]/g, d => arabicNums[d] || d)
-          .replace(/[,،]/g, '')
-          .replace(/[^\d.]/g, '');
-        const n = parseFloat(normalized);
-        return Number.isFinite(n) && n >= 0 ? n : 0;
-      }
-
-      function cleanInputText(str) {
-        if (typeof window.sanitizeText === 'function') return window.sanitizeText(str);
-        return String(str || '').replace(/[<>]/g, '').replace(/^[=+\-@]+/, '').trim();
-      }
-
-      function readOptionInfo(el) {
-        if (!el) return { label: '', price: 0 };
-        if (el.tagName === 'SELECT') {
-          const opt = el.options[el.selectedIndex];
-          if (!opt) return { label: '', price: 0 };
-          return {
-            label: cleanInputText(opt.getAttribute('data-name') || opt.getAttribute('data-title') || opt.textContent || opt.value),
-            price: parseSafePrice(opt.getAttribute('data-price') || opt.dataset.price || 0)
-          };
-        }
-        const labelEl = el.id ? document.querySelector(`label[for="${el.id}"]`) : null;
-        const label = cleanInputText(
-          el.getAttribute('data-name') ||
-          el.getAttribute('data-title') ||
-          (labelEl ? labelEl.textContent : '') ||
-          el.value
-        );
-        const price = parseSafePrice(el.getAttribute('data-price') || el.dataset.price || 0);
-        return { label, price };
-      }
 
       function syncCartToLocalStorage() {
         try {
@@ -8430,145 +8052,34 @@
         } catch (e) {}
       }
 
-      function handleCustomCakeOrder() {
-        let sizeName = 'غير محدد';
-        let shapeName = 'دائري';
-        let spongeName = 'فانيليا';
-        let frostingName = 'أبيض ملكي';
-        let fillingsNames = [];
-        let totalPrice = 0;
-        let eventDate = '';
-        let greetingText = '';
-
-        if (typeof window.calculatePricing === 'function' && typeof window.state === 'object') {
-          const pricing = window.calculatePricing();
-          sizeName = cleanInputText(pricing.size?.title || 'غير محدد');
-          shapeName = cleanInputText(pricing.shape?.title || 'دائري');
-          spongeName = cleanInputText(pricing.sponge?.title || 'فانيليا');
-          frostingName = cleanInputText(pricing.frosting?.title || 'أبيض ملكي');
-          fillingsNames = (pricing.fillings || []).map(f => cleanInputText(f.title)).filter(Boolean);
-          totalPrice = parseSafePrice(pricing.total);
-          eventDate = cleanInputText(window.state.eventDate || '');
-          greetingText = cleanInputText(window.state.greeting || '');
+      function renderCustomCakePreviewImage(customCakeImage, previewAlt) {
+        const previewWrap = document.getElementById('customCakePhotoPreviewWrapper');
+        if (!previewWrap) return;
+        previewWrap.innerHTML = '';
+        if (Boolean(customCakeImage)) {
+          const imgEl = document.createElement('img');
+          imgEl.id = 'customCakePhotoPreview';
+          imgEl.src = customCakeImage;
+          imgEl.alt = previewAlt || 'معاينة التورتة';
+          imgEl.className = 'w-full max-h-48 object-cover block';
+          previewWrap.appendChild(imgEl);
+          previewWrap.classList.remove('hidden');
         } else {
-          const sizeEl = document.querySelector(SELECTORS.sizeChecked);
-          const shapeEl = document.querySelector(SELECTORS.shapeChecked);
-          const spongeEl = document.querySelector(SELECTORS.spongeChecked);
-          const frostingEl = document.querySelector(SELECTORS.frostingChecked);
-
-          const sizeInfo = readOptionInfo(sizeEl);
-          const shapeInfo = readOptionInfo(shapeEl);
-          const spongeInfo = readOptionInfo(spongeEl);
-          const frostingInfo = readOptionInfo(frostingEl);
-
-          if (!sizeInfo.label || sizeInfo.price <= 0) {
-            if (typeof showToast === 'function') {
-              showToast('⚠️ يرجى اختيار الحجم والأدوار للتورتة أولاً', true);
-            }
-            return false;
-          }
-
-          sizeName = sizeInfo.label;
-          shapeName = shapeInfo.label || 'دائري';
-          spongeName = spongeInfo.label || 'فانيليا';
-          frostingName = frostingInfo.label || 'أبيض ملكي';
-
-          totalPrice += sizeInfo.price + shapeInfo.price + spongeInfo.price + frostingInfo.price;
-
-          const checkedFillings = document.querySelectorAll(SELECTORS.fillingsChecked);
-          checkedFillings.forEach(el => {
-            const info = readOptionInfo(el);
-            if (info.label) fillingsNames.push(info.label);
-            totalPrice += info.price;
-          });
-
-          const checkedAddons = document.querySelectorAll(SELECTORS.addonsChecked);
-          const addonLabels = [];
-          checkedAddons.forEach(el => {
-            const info = readOptionInfo(el);
-            if (info.label) addonLabels.push(info.label);
-            totalPrice += info.price;
-          });
-
-          const dateEl = document.querySelector(SELECTORS.dateInput);
-          const greetingEl = document.querySelector(SELECTORS.greetingInput);
-          eventDate = cleanInputText(dateEl ? dateEl.value : '');
-          greetingText = cleanInputText(greetingEl ? greetingEl.value : '');
-
-          if (addonLabels.length > 0) {
-            frostingName = `${frostingName} (إضافات: ${addonLabels.join('، ')})`;
-          }
+          previewWrap.classList.add('hidden');
         }
+      }
 
-        const finalTotal = Number(totalPrice.toFixed(2));
-        const fillingsFormatted = fillingsNames.length > 0 ? fillingsNames.join('، ') : 'بدون إضافات حشو';
-        const dateFormatted = eventDate || 'يُحدد بالتنسيق';
-        const greetingFormatted = greetingText || 'بدون عبارة';
-        const uploadedUrl = String(window.__scUploadedCustomCakeUrl || '').trim();
-        const photoMarker = uploadedUrl
-          ? ` [صورة التصميم المرفوعة: ${uploadedUrl}]`
-          : (localCakePreviewBase64 ? ' [مرفق صورة نموذج ستُرسل واتساب]' : '');
-
-        const formattedProductDescription =
-          `تورتة عمولة: ${sizeName} - الشكل: ${shapeName} - الكيك: ${spongeName} - الحشوات: ${fillingsFormatted} - التغليف: ${frostingName} - تاريخ الاستلام: ${dateFormatted} - العبارة: ${greetingFormatted}${photoMarker}`;
-
-        injectCustomCakeIntoCart(formattedProductDescription, finalTotal, uploadedUrl);
+      function clearCustomCakePhotoPreview() {
         localCakePreviewBase64 = '';
         localCakePreviewName = '';
+        window.__scCustomCakePreviewDataUrl = '';
         window.__scUploadedCustomCakeUrl = '';
-        const photoInputEl = document.querySelector(SELECTORS.photoInput);
-        if (photoInputEl) photoInputEl.value = '';
-        const previewWrapEl = document.querySelector(SELECTORS.photoPreviewWrap);
-        if (previewWrapEl) previewWrapEl.classList.add('hidden');
-        const previewImgEl = document.querySelector(SELECTORS.photoPreviewImg);
-        if (previewImgEl) {
-          previewImgEl.removeAttribute('src');
-          previewImgEl.classList.add('hidden');
-        }
-        return true;
+        const photoInput = document.getElementById('customCakePhotoInput');
+        if (photoInput) photoInput.value = '';
+        renderCustomCakePreviewImage('', '');
+        ensurePhotoWhatsAppNotice();
       }
-
-      function injectCustomCakeIntoCart(productDescription, finalPrice, customImageUrl) {
-        const safePrice = parseSafePrice(finalPrice);
-        const uniqueKey = 'CUSTOM_CAKE_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-        const cleanUrl = /^https?:\/\//i.test(String(customImageUrl || '').trim()) ? String(customImageUrl).trim() : '';
-
-        if (typeof cart !== 'undefined' && Array.isArray(cart)) {
-          cart.push({
-            key: uniqueKey,
-            itemId: uniqueKey,
-            name: productDescription,
-            customImageUrl: cleanUrl,
-            unitType: 'piece',
-            unitMode: 'piece',
-            weightFactor: 1,
-            weightLabel: 'قطعة',
-            baseKiloPrice: safePrice,
-            unitPrice: safePrice,
-            qty: 1
-          });
-        } else if (typeof window.addToCart === 'function') {
-          window.addToCart({
-            id: uniqueKey,
-            name: productDescription,
-            customImageUrl: cleanUrl,
-            price: safePrice,
-            unitType: 'piece',
-            qty: 1
-          });
-        }
-
-        if (typeof updateCartBadge === 'function') updateCartBadge();
-        if (typeof persistCartToStorage === 'function') persistCartToStorage();
-        else syncCartToLocalStorage();
-        if (typeof renderCart === 'function') renderCart();
-        if (typeof showToast === 'function') {
-          showToast('🎂 تمت إضافة التورتة المصممة إلى السلة بنجاح!', false);
-        }
-        if (typeof openCartModal === 'function') {
-          openCartModal();
-        }
-      }
+      window.clearCustomCakePhotoPreview = clearCustomCakePhotoPreview;
 
       function compressCustomCakeImage(file) {
         return new Promise((resolve, reject) => {
@@ -8620,7 +8131,7 @@
       }
 
       function ensurePhotoWhatsAppNotice(customHtmlText) {
-        const photoInput = document.querySelector(SELECTORS.photoInput);
+        const photoInput = document.getElementById('customCakePhotoInput');
         if (!photoInput) return;
 
         let noticeEl = document.getElementById('cakePhotoWhatsappNotice');
@@ -8628,14 +8139,14 @@
           noticeEl = document.createElement('p');
           noticeEl.id = 'cakePhotoWhatsappNotice';
           noticeEl.className = 'mt-2 px-3 py-2 rounded-xl bg-[#1a1510] border border-[#d4af37]/40 text-[#f3d266] text-[11px] font-bold leading-relaxed';
-          const host = document.querySelector(SELECTORS.photoNoticeHost) || photoInput.parentElement;
+          const host = document.getElementById('customCakePhotoNotice') || document.getElementById('customCakeUploadContainer') || photoInput.parentElement;
           if (host) host.appendChild(noticeEl);
         }
         noticeEl.textContent = customHtmlText || '📸 سيتم ضغط الصورة تلقائياً (< 150KB) وإرفاقها بطلبك وتأكيدها عبر الواتساب.';
       }
 
       function bindCustomPhotoPreview() {
-        const photoInput = document.querySelector(SELECTORS.photoInput);
+        const photoInput = document.getElementById('customCakePhotoInput');
         if (!photoInput || photoInput.dataset.bridgeBound === '1') return;
         photoInput.dataset.bridgeBound = '1';
 
@@ -8643,7 +8154,10 @@
 
         photoInput.addEventListener('change', async function (e) {
           const file = e.target.files && e.target.files[0];
-          if (!file) return;
+          if (!file) {
+            clearCustomCakePhotoPreview();
+            return;
+          }
 
           if (!file.type || !file.type.startsWith('image/')) {
             if (typeof showToast === 'function') showToast('⚠️ يرجى اختيار ملف صورة صالح', true);
@@ -8658,17 +8172,9 @@
             const compressed = await compressCustomCakeImage(file);
             localCakePreviewBase64 = compressed.dataUrl;
             localCakePreviewName = file.name || `custom_cake_${Date.now()}.jpg`;
+            window.__scCustomCakePreviewDataUrl = localCakePreviewBase64;
 
-            const previewImg = document.querySelector(SELECTORS.photoPreviewImg);
-            const previewWrap = document.querySelector(SELECTORS.photoPreviewWrap);
-            if (previewImg) {
-              previewImg.src = localCakePreviewBase64;
-              previewImg.alt = localCakePreviewName;
-              previewImg.classList.remove('hidden');
-            }
-            if (previewWrap) {
-              previewWrap.classList.remove('hidden');
-            }
+            renderCustomCakePreviewImage(localCakePreviewBase64, localCakePreviewName);
 
             const sizeSummary = `قبل الضغط: ${compressed.origKB} KB ← بعد الضغط: ${compressed.newKB} KB (${compressed.width}×${compressed.height})`;
             const apiUrl = typeof getCloudApiUrl === 'function' ? getCloudApiUrl() : '';
@@ -8701,42 +8207,12 @@
               showToast(`📷 تم ضغط الصورة (${compressed.newKB} KB) للمعاينة بنجاح`, false);
             }
           } catch (err) {
+            clearCustomCakePhotoPreview();
             ensurePhotoWhatsAppNotice('⚠️ تعذّر ضغط الصورة، يرجى اختيار صورة أخرى.');
             if (typeof showToast === 'function') showToast(err.message || '⚠️ تعذّر قراءة الصورة', true);
           }
         });
       }
-
-      function updateCakeLivePrice() {
-        let totalPrice = 0;
-        const sizeInfo = readOptionInfo(document.querySelector(SELECTORS.sizeChecked));
-        const shapeInfo = readOptionInfo(document.querySelector(SELECTORS.shapeChecked));
-        const spongeInfo = readOptionInfo(document.querySelector(SELECTORS.spongeChecked));
-        const frostingInfo = readOptionInfo(document.querySelector(SELECTORS.frostingChecked));
-
-        totalPrice += sizeInfo.price + shapeInfo.price + spongeInfo.price + frostingInfo.price;
-
-        document.querySelectorAll(SELECTORS.fillingsChecked).forEach(el => {
-          totalPrice += readOptionInfo(el).price;
-        });
-
-        document.querySelectorAll(SELECTORS.addonsChecked).forEach(el => {
-          totalPrice += readOptionInfo(el).price;
-        });
-
-        const finalTotal = Number(totalPrice.toFixed(2));
-        const liveValEl = document.getElementById('cakeLivePriceValue');
-        if (liveValEl) {
-          liveValEl.textContent = `${finalTotal} ج.م`;
-        }
-        const submitBtn = document.querySelector(SELECTORS.submitBtn);
-        if (submitBtn) {
-          submitBtn.innerHTML = `<span>🎂</span><span>أضف التورتة للسلة — ${finalTotal} ج.م</span>`;
-        }
-        return finalTotal;
-      }
-
-      window.updateCakeLivePrice = updateCakeLivePrice;
 
       const origChangeCartQty = window.changeCartQty;
       if (typeof origChangeCartQty === 'function') {
@@ -8759,60 +8235,9 @@
         };
       }
 
-      window.addCustomCakeToCart = handleCustomCakeOrder;
-
       document.addEventListener('DOMContentLoaded', function () {
         restoreCartFromLocalStorage();
         bindCustomPhotoPreview();
-
-        const eventDateEl = document.getElementById('cakeEventDate');
-        if (eventDateEl) {
-          const now = new Date();
-          const yyyy = now.getFullYear();
-          const mm = String(now.getMonth() + 1).padStart(2, '0');
-          const dd = String(now.getDate()).padStart(2, '0');
-          eventDateEl.setAttribute('min', `${yyyy}-${mm}-${dd}`);
-        }
-
-        function syncShapeWithCakeSize() {
-          const selectedSize = document.querySelector('#cakeDesignerSection input[name="cakeSize"]:checked');
-          const heartRadio = document.getElementById('cakeShape_heart');
-          if (!selectedSize || (heartRadio && heartRadio.checked)) return;
-          const sizeText = (selectedSize.getAttribute('data-name') || selectedSize.value || '').trim();
-          const squareRadio = document.getElementById('cakeShape_square');
-          const roundRadio = document.getElementById('cakeShape_round');
-          if (sizeText.includes('/') && squareRadio) {
-            squareRadio.checked = true;
-          } else if (sizeText.includes('مدورة') && roundRadio) {
-            roundRadio.checked = true;
-          }
-        }
-
-        const cakeSection = document.getElementById('cakeDesignerSection');
-        if (cakeSection && cakeSection.dataset.livePriceBound !== '1') {
-          cakeSection.dataset.livePriceBound = '1';
-          cakeSection.addEventListener('change', function (e) {
-            if (e && e.target && e.target.name === 'cakeSize') {
-              syncShapeWithCakeSize();
-            }
-            updateCakeLivePrice();
-          });
-        }
-
-        if (typeof window.syncCakeDesignerPricesFromRaw === 'function') {
-          window.syncCakeDesignerPricesFromRaw();
-        }
-        syncShapeWithCakeSize();
-        updateCakeLivePrice();
-
-        const submitBtn = document.querySelector(SELECTORS.submitBtn);
-        if (submitBtn && submitBtn.dataset.bridgeBound !== '1') {
-          submitBtn.dataset.bridgeBound = '1';
-          submitBtn.addEventListener('click', function (e) {
-            e.preventDefault();
-            handleCustomCakeOrder();
-          });
-        }
       });
     })();
   </script>
@@ -8824,7 +8249,6 @@
       window.switchMainTab = function (tabName, skipScroll) {
         const isCakeTab = tabName === 'cake';
         const menuPanel = document.getElementById('menuTabPanel');
-        const cakeSection = document.getElementById('cakeDesignerSection');
         const searchWrap = document.getElementById('menuSearchWrap');
         const categoriesBar = document.getElementById('categoriesBar');
         const btnMenu = document.getElementById('tabBtnMenu');
@@ -8848,10 +8272,6 @@
           categoriesBar.classList.remove('hidden');
           categoriesBar.style.display = 'flex';
         }
-        if (cakeSection) {
-          cakeSection.classList.add('hidden');
-          cakeSection.style.display = 'none';
-        }
 
         if (btnMenu) {
           btnMenu.className = MENU_BTN_CLS;
@@ -8870,16 +8290,14 @@
       };
 
       function syncTabFromHash() {
-        if (window.location.hash === '#cakeDesignerSection') {
+        if (window.location.hash === '#royalCakeStudioModal' || window.location.hash === '#cake') {
           window.switchMainTab('cake', true);
         }
       }
 
       document.addEventListener('DOMContentLoaded', function () {
         window.switchMainTab('menu', true);
-        if (window.location.hash === '#cakeDesignerSection') {
-          window.switchMainTab('cake', true);
-        }
+        syncTabFromHash();
       });
 
       window.addEventListener('hashchange', syncTabFromHash);
