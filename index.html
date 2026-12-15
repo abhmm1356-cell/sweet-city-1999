@@ -458,31 +458,35 @@
       padding: 1px 1px 3px;
     }
     .sc-spotlight-card {
-      flex: 0 0 138px;
+      flex: 0 0 156px;
       scroll-snap-align: start;
-      background-color: #151515;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 6px;
+      background: linear-gradient(155deg, #1f190d 0%, #14110b 58%, #0f0f0f 100%);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 15px;
+      padding: 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 4px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
     }
     .sc-spotlight-thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      border-radius: 10px;
+      border-radius: 11px;
       overflow: hidden;
-      background-color: #1d1d1d;
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.26) 0%, rgba(28, 22, 11, 0.94) 68%, #0f0f0f 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
     }
     .sc-spotlight-thumb img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      z-index: 2;
     }
 
     /* =====================================================================
@@ -492,6 +496,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+      align-items: stretch;
       margin-top: 0 !important;
       padding-top: 0 !important;
       padding-bottom: 140px !important;
@@ -504,6 +509,7 @@
       border-radius: 16px;
       padding: 8px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+      height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -513,7 +519,7 @@
     .sc-boutique-card:hover {
       border-color: rgba(212, 175, 55, 0.35);
     }
-    #productsGrid > .sc-boutique-card > .sc-card-img-wrap {
+    #productsGrid .sc-boutique-card .sc-card-img-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -522,7 +528,7 @@
       display: block;
       border-radius: 12px;
     }
-    #productsGrid > .sc-boutique-card > .sc-card-img-wrap img {
+    #productsGrid .sc-boutique-card .sc-card-img-wrap img {
       position: absolute;
       inset: 0;
       width: 100% !important;
@@ -552,67 +558,14 @@
       margin-top: 2px;
     }
     .sc-weight-row {
-      display: grid;
-      grid-template-columns: 0.72fr 0.72fr 0.85fr 1.35fr;
-      gap: 3px;
       margin-top: 7px;
     }
     .sc-weight-chip {
-      padding: 3px 2px;
-      border-radius: 8px;
-      font-size: 9.5px;
-      font-weight: 800;
-      text-align: center;
-      background-color: #1e1e1e;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #cfcac0;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
       font-variant-numeric: tabular-nums;
-    }
-    .sc-weight-chip.sc-weight-more-chip {
-      font-size: 9px;
-      letter-spacing: -0.01em;
-      background-color: #1a160c;
-      border-color: rgba(212, 175, 55, 0.34);
-      color: #e9d28a;
+      white-space: nowrap;
     }
     .sc-weight-chip.active {
-      background-color: rgba(212, 175, 55, 0.2);
-      color: #f3d266;
-      border-color: rgba(212, 175, 55, 0.65);
-      font-weight: 900;
-    }
-    .sc-other-weights-drawer {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px;
-      margin-top: 5px;
-      padding: 4px;
-      border-radius: 9px;
-      background-color: #12100b;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-    .sc-other-weight-btn {
-      padding: 4px 3px;
-      border-radius: 7px;
-      background-color: #1c1810;
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      color: #f5ebd1;
-      font-size: 9px;
-      font-weight: 800;
-      line-height: 1.25;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-variant-numeric: tabular-nums;
-    }
-    .sc-other-weight-btn:hover,
-    .sc-other-weight-btn.active {
-      background-color: rgba(212, 175, 55, 0.22);
-      border-color: rgba(212, 175, 55, 0.72);
-      color: #ffe28a;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.34);
     }
     .sc-card-bottom-row {
       margin-top: 8px;
@@ -629,78 +582,6 @@
       text-align: right;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
-    }
-    .sc-compact-add-btn {
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 9px;
-      background-color: #d4af37;
-      color: #0a0a0a;
-      border: none;
-      font-size: 11px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.14s ease, filter 0.15s ease;
-    }
-    .sc-compact-add-btn:hover:not(:disabled) {
-      filter: brightness(1.08);
-    }
-    .sc-compact-add-btn:active:not(:disabled) {
-      transform: scale(0.94);
-    }
-    .sc-compact-add-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .sc-compact-stepper {
-      height: 30px;
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 2px;
-      border-radius: 9px;
-      background-color: #1f1b10;
-      border: 1px solid rgba(212, 175, 55, 0.65);
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .sc-compact-stepper button {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 900;
-      line-height: 1;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.12s ease;
-    }
-    .sc-compact-stepper button:active {
-      transform: scale(0.9);
-    }
-    .sc-compact-stepper .sc-step-plus {
-      background-color: #d4af37;
-      color: #0a0a0a;
-    }
-    .sc-compact-stepper .sc-step-minus {
-      background-color: #292418;
-      color: #f3d266;
-    }
-    .sc-compact-stepper .sc-step-val {
-      min-width: 18px;
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 900;
-      color: #ffffff;
     }
     #productsGrid > .sc-boutique-card [id^="prodFallback_"] { width: 100%; height: 100%; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -1740,11 +1621,11 @@
   <!-- شريط التنقل السفلي الثابت (Rock-Solid Fixed Bottom Dock) -->
   <nav id="scSpaTabsBar" aria-label="أقسام التطبيق الرئيسية">
     <div class="max-w-lg mx-auto grid grid-cols-2 gap-2">
-      <button type="button" id="tabBtnMenu" data-tab="menu" aria-selected="true" onclick="switchMainTab('menu')" class="py-2.5 px-3 rounded-[14px] bg-[#181818] text-[#f7e7b8] border border-[#d4af37]/45 hover:border-[#f3d266] font-extrabold text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
+      <button type="button" id="tabBtnMenu" data-tab="menu" aria-selected="true" onclick="switchMainTab('menu')" class="py-2.5 px-3 rounded-[14px] bg-[#D4AF37] text-[#0F0F0F] font-bold shadow-lg border border-[#D4AF37] text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
         <span class="text-sm leading-none">🥐</span>
         <span>المنيو / المخبوزات</span>
       </button>
-      <button type="button" id="tabBtnCake" data-tab="cake" aria-selected="false" onclick="openRoyalCakeStudio()" class="sc-royal-studio-btn py-2.5 px-3 rounded-[14px] text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
+      <button type="button" id="tabBtnCake" data-tab="cake" aria-selected="false" onclick="switchMainTab('cake')" class="py-2.5 px-3 rounded-[14px] bg-[#141414] text-[#D4AF37] border border-[#D4AF37]/40 hover:border-[#D4AF37] font-bold text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
         <span class="text-sm leading-none">🎂</span>
         <span>استوديو التورت الملكي</span>
       </button>
@@ -2808,12 +2689,11 @@
     let activeCategory = 'الكل';
     let searchQuery = '';
     let selectedWeights = {};
-    let openWeightMenus = {};
     const SC_EXTRA_WEIGHT_OPTIONS = [
-      { weight: 0.75, label: 'كيلو إلا ربع (0.75)', shortLabel: '0.75 ك' },
-      { weight: 1.25, label: 'كيلو وربع (1.25)', shortLabel: '1.25 ك' },
-      { weight: 1.5, label: 'كيلو ونص (1.5)', shortLabel: '1.5 ك' },
-      { weight: 2, label: '2 كيلو', shortLabel: '2 ك' }
+      { weight: 0.75, label: '750 جرام (كيلو إلا ربع)' },
+      { weight: 1.25, label: '1.25 كيلو (كيلو وربع)' },
+      { weight: 1.5, label: '1.5 كيلو (كيلو ونص)' },
+      { weight: 2, label: '2 كيلو' }
     ];
     let cart = [];
     let deliveryMethod = 'delivery';
@@ -4031,7 +3911,9 @@
     }
 
     function formatQuantityArabic(w, mode) {
-      const cleanW = Math.max(0, Math.round((Number(w) || 0) * 100) / 100);
+      const cleanW = mode === 'weight'
+        ? Math.max(0, Math.round((Number(w) || 0) * 1000) / 1000)
+        : Math.max(0, Math.round((Number(w) || 0) * 100) / 100);
       if (mode === 'cup') {
         const count = Math.max(0, Math.round(cleanW));
         if (count === 0) return '0 (اختر عدد الأكواب)';
@@ -4058,16 +3940,17 @@
       }
       if (cleanW === 0) return '0 (اختر الوزن بالكيلو)';
       const kilos = Math.floor(cleanW);
-      const rem = Math.round((cleanW - kilos) * 100) / 100;
+      const rem = Math.round((cleanW - kilos) * 1000) / 1000;
       if (kilos === 0) {
         if (rem === 0.25) return 'ربع كيلو (0.25 كجم)';
         if (rem === 0.5) return 'نص كيلو (0.5 كجم)';
-        if (rem === 0.75) return 'كيلو إلا ربع (0.75 كجم)';
-        return cleanW + ' كجم';
+        if (rem === 0.75) return '750 جرام (كيلو إلا ربع)';
+        const grams = Math.round(cleanW * 1000);
+        return grams + ' جرام (' + cleanW + ' كجم)';
       }
       if (rem === 0) return kilos + ' كيلو (' + cleanW + ' كجم)';
-      if (rem === 0.25) return (kilos === 1 ? 'كيلو' : kilos + ' كيلو') + ' وربع (' + cleanW + ' كجم)';
-      if (rem === 0.5) return (kilos === 1 ? 'كيلو' : kilos + ' كيلو') + ' ونص (' + cleanW + ' كجم)';
+      if (rem === 0.25) return (kilos === 1 ? '1.25 كيلو (كيلو وربع)' : kilos + ' كيلو وربع (' + cleanW + ' كجم)');
+      if (rem === 0.5) return (kilos === 1 ? '1.5 كيلو (كيلو ونص)' : kilos + ' كيلو ونص (' + cleanW + ' كجم)');
       if (rem === 0.75) return (kilos + 1) + ' كيلو إلا ربع (' + cleanW + ' كجم)';
       return cleanW + ' كجم';
     }
@@ -4188,31 +4071,17 @@
     }
 
     function selectCardWeight(itemId, weight) {
-      selectedWeights[itemId] = Math.max(0.25, Math.round((Number(weight) || 0.25) * 100) / 100);
-      openWeightMenus[itemId] = false;
+      selectedWeights[itemId] = Math.max(0.05, Math.round((Number(weight) || 0.25) * 1000) / 1000);
       updateSingleProductCard(itemId);
       updateSpotlightCardControl(itemId);
     }
     window.selectCardWeight = selectCardWeight;
 
-    function toggleOtherWeightsMenu(itemId) {
-      openWeightMenus[itemId] = !openWeightMenus[itemId];
-      updateSingleProductCard(itemId);
-    }
-    window.toggleOtherWeightsMenu = toggleOtherWeightsMenu;
-
-    function selectAndAddOtherWeight(itemId, weight) {
-      const item = RAW.find(i => i.id === itemId);
-      if (!item || !isItemAvailable(item)) return;
-      const cleanW = Math.max(0.25, Math.round((Number(weight) || 0.25) * 100) / 100);
-      selectedWeights[itemId] = cleanW;
-      openWeightMenus[itemId] = false;
-      cardStepCartQty(itemId, 1);
-      if (typeof showToast === 'function') {
-        showToast(`✅ تمت إضافة ${formatQuantityArabic(cleanW, 'weight')} — ${item.name}`, false);
-      }
-    }
-    window.selectAndAddOtherWeight = selectAndAddOtherWeight;
+    const SC_WEIGHT_PILLS = [
+      { factor: 0.25, label: 'ربع' },
+      { factor: 0.5, label: 'نص' },
+      { factor: 1, label: 'كيلو' }
+    ];
 
     function cardStepCartQty(itemId, delta) {
       const item = RAW.find(i => i.id === itemId);
@@ -4226,7 +4095,7 @@
           cart[idx].qty += delta;
         } else if (mode === 'weight') {
           const w = getCardActiveWeight(item);
-          const exactPrice = Number((item.price * w).toFixed(2));
+          const exactPrice = Math.round((Number(item.price) || 0) * w);
           cart.push({
             key,
             itemId: item.id,
@@ -4265,65 +4134,52 @@
     }
     window.cardStepCartQty = cardStepCartQty;
 
-    function buildCardActionControlHtml(item, unavailable) {
+    function buildCardActionControlHtml(item, unavailable, compactSpotlight) {
+      const sizeCls = compactSpotlight ? 'w-[78px] h-9' : 'w-[90px] h-10';
       if (unavailable) {
-        return `<button type="button" disabled class="sc-compact-add-btn">نفد</button>`;
+        return `<button type="button" disabled class="${sizeCls} rounded-xl bg-[#2a2a2a] text-stone-400 text-xs font-black flex items-center justify-center opacity-50 cursor-not-allowed shrink-0">نفد</button>`;
       }
       const qtyInCart = getItemCartQtyForCard(item);
       if (qtyInCart > 0) {
         return `
-          <div class="sc-compact-stepper">
-            <button type="button" aria-label="زيادة الكمية" onclick="cardStepCartQty(${item.id}, 1)" class="sc-step-plus">+</button>
-            <span class="sc-step-val">${qtyInCart}</span>
-            <button type="button" aria-label="إنقاص الكمية" onclick="cardStepCartQty(${item.id}, -1)" class="sc-step-minus">−</button>
+          <div class="${compactSpotlight ? 'w-[78px] h-9' : 'w-[90px] h-10'} grid grid-cols-3 items-center bg-[#1A1A1A] border border-[#D4AF37] rounded-xl overflow-hidden shrink-0" style="font-variant-numeric:tabular-nums;">
+            <button type="button" aria-label="إنقاص الكمية" onclick="cardStepCartQty(${item.id}, -1)" class="h-full flex items-center justify-center text-sm font-black text-[#D4AF37] hover:bg-[#D4AF37]/15 cursor-pointer transition active:scale-90">−</button>
+            <span class="h-full flex items-center justify-center text-xs font-black text-[#D4AF37] select-none">${qtyInCart}</span>
+            <button type="button" aria-label="زيادة الكمية" onclick="cardStepCartQty(${item.id}, 1)" class="h-full flex items-center justify-center text-sm font-black bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 cursor-pointer transition active:scale-90">+</button>
           </div>
         `;
       }
-      return `<button type="button" onclick="cardStepCartQty(${item.id}, 1)" class="sc-compact-add-btn">+ أضف</button>`;
+      return `<button type="button" onclick="cardStepCartQty(${item.id}, 1)" class="${sizeCls} rounded-xl bg-[#D4AF37] text-[#0F0F0F] text-xs font-black flex items-center justify-center gap-0.5 hover:brightness-110 cursor-pointer transition active:scale-95 shrink-0">+ أضف</button>`;
     }
 
     function buildProductControlsInnerHtml(item, unavailable) {
       const mode = getItemUnitMode(item);
       const isWeight = mode === 'weight';
       const activeW = isWeight ? getCardActiveWeight(item) : 1;
-      const displayPrice = isWeight ? Number((item.price * activeW).toFixed(2)) : item.price;
+      const displayPrice = isWeight ? Math.round((Number(item.price) || 0) * activeW) : item.price;
       const hasDiscount = Number(item.oldPrice) > Number(item.price) && Number(item.oldPrice) > 0;
-      const displayOldPrice = isWeight ? Number((Number(item.oldPrice) * activeW).toFixed(2)) : item.oldPrice;
+      const displayOldPrice = isWeight ? Math.round((Number(item.oldPrice) || 0) * activeW) : item.oldPrice;
+
+      const weightPillsHtml = isWeight ? `
+        <div class="sc-weight-row grid grid-cols-3 gap-1.5 w-full" aria-label="اختيار الوزن">
+          ${SC_WEIGHT_PILLS.map(pill => {
+            const isSelected = Math.abs(activeW - pill.factor) < 0.001;
+            const cls = isSelected
+              ? 'sc-weight-chip active h-9 rounded-xl text-xs font-bold bg-[#D4AF37] text-[#0F0F0F] border border-[#D4AF37] flex items-center justify-center cursor-pointer transition active:scale-95'
+              : 'sc-weight-chip h-9 rounded-xl text-xs font-bold bg-[#1e1e1e] text-[#cfcac0] border border-white/10 hover:border-[#D4AF37]/50 flex items-center justify-center cursor-pointer transition active:scale-95';
+            return `<button type="button" ${unavailable ? 'disabled' : `onclick="selectCardWeight(${item.id}, ${pill.factor})"`} class="${cls}">${pill.label}</button>`;
+          }).join('')}
+        </div>
+      ` : '';
 
       return `
-        ${isWeight ? (() => {
-          const matchedExtra = SC_EXTRA_WEIGHT_OPTIONS.find(opt => Math.abs(activeW - opt.weight) < 0.001);
-          const isExtraDrawerOpen = Boolean(openWeightMenus[item.id]) && !unavailable;
-          const moreChipLabel = matchedExtra ? `${matchedExtra.shortLabel} ${isExtraDrawerOpen ? '▴' : '▾'}` : `أوزان أخرى ${isExtraDrawerOpen ? '▴' : '▾'}`;
-          return `
-          <div class="sc-weight-row">
-            <button type="button" ${unavailable ? 'disabled' : `onclick="selectCardWeight(${item.id}, 0.25)"`} class="sc-weight-chip ${Math.abs(activeW - 0.25) < 0.001 ? 'active' : ''}">ربع</button>
-            <button type="button" ${unavailable ? 'disabled' : `onclick="selectCardWeight(${item.id}, 0.5)"`} class="sc-weight-chip ${Math.abs(activeW - 0.5) < 0.001 ? 'active' : ''}">نص</button>
-            <button type="button" ${unavailable ? 'disabled' : `onclick="selectCardWeight(${item.id}, 1)"`} class="sc-weight-chip ${Math.abs(activeW - 1) < 0.001 ? 'active' : ''}">كيلو</button>
-            <button type="button" ${unavailable ? 'disabled' : `onclick="toggleOtherWeightsMenu(${item.id})"`} aria-expanded="${isExtraDrawerOpen ? 'true' : 'false'}" class="sc-weight-chip sc-weight-more-chip ${(matchedExtra || isExtraDrawerOpen) ? 'active' : ''}">${moreChipLabel}</button>
-          </div>
-          ${isExtraDrawerOpen ? `
-            <div class="sc-other-weights-drawer" role="group" aria-label="أوزان أخرى سريعة">
-              ${SC_EXTRA_WEIGHT_OPTIONS.map(opt => {
-                const optPrice = Number((item.price * opt.weight).toFixed(2));
-                const isOptActive = Math.abs(activeW - opt.weight) < 0.001;
-                return `
-                  <button type="button" onclick="selectAndAddOtherWeight(${item.id}, ${opt.weight})" class="sc-other-weight-btn ${isOptActive ? 'active' : ''}">
-                    <span class="block truncate">${opt.label}</span>
-                    <span class="block text-[9px] text-[#f3d266] font-black mt-0.5">${optPrice} ج +</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          ` : ''}
-          `;
-        })() : ''}
+        ${weightPillsHtml}
         <div class="sc-card-bottom-row">
           <div class="sc-card-price-block">
             ${hasDiscount ? `<del class="block text-[9.5px] text-stone-500 font-bold leading-none mb-0.5">${displayOldPrice} ج.م</del>` : ''}
             <span class="text-[13px] font-black text-[#e5c158] leading-none">${displayPrice} <span class="text-[10px] font-extrabold">ج.م</span></span>
           </div>
-          ${buildCardActionControlHtml(item, unavailable)}
+          ${buildCardActionControlHtml(item, unavailable, false)}
         </div>
       `;
     }
@@ -4362,25 +4218,27 @@
       const safeImgPrimary = escapeHtml(resolvedImg.primary);
 
       return `
-        <article id="productCard_${item.id}" class="sc-boutique-card relative ${unavailable ? 'opacity-60 grayscale' : ''}">
-          <div class="sc-card-img-wrap">
-            ${promoBadgeHtml}
-            <button type="button" onclick="shareProductWhatsApp(${item.id})" aria-label="مشاركة ${safeName}" title="مشاركة الصنف" class="sc-card-share-btn">
-              <span>📤</span>
-            </button>
-            ${safeImgPrimary ? `<img src="${eagerLoad ? safeImgPrimary : SC_BLANK_IMG}" data-src="${safeImgPrimary}" data-unloaded="${eagerLoad ? '0' : '1'}" width="300" height="300" loading="lazy" decoding="async" data-item-id="${item.id}" data-try-idx="0" alt="${safeName}" onerror="handleProductImgError(this)" />` : ''}
-            <div id="prodFallback_${item.id}" class="flex flex-col items-center justify-center" style="${safeImgPrimary ? 'display:none;' : 'display:flex;'}">
-              <div class="text-3xl mb-1">${safeEmoji}</div>
-              <span class="font-en text-[10px] tracking-[0.16em] text-[#d4af37] font-bold">SWEET CITY</span>
+        <article id="productCard_${item.id}" class="sc-boutique-card h-full flex flex-col justify-between relative ${unavailable ? 'opacity-60 grayscale' : ''}">
+          <div class="min-w-0">
+            <div class="sc-card-img-wrap">
+              ${promoBadgeHtml}
+              <button type="button" onclick="shareProductWhatsApp(${item.id})" aria-label="مشاركة ${safeName}" title="مشاركة الصنف" class="sc-card-share-btn">
+                <span>📤</span>
+              </button>
+              ${safeImgPrimary ? `<img src="${eagerLoad ? safeImgPrimary : SC_BLANK_IMG}" data-src="${safeImgPrimary}" data-unloaded="${eagerLoad ? '0' : '1'}" width="300" height="300" loading="lazy" decoding="async" data-item-id="${item.id}" data-try-idx="0" alt="${safeName}" onerror="handleProductImgError(this)" />` : ''}
+              <div id="prodFallback_${item.id}" class="flex flex-col items-center justify-center" style="${safeImgPrimary ? 'display:none;' : 'display:flex;'}">
+                <div class="text-3xl mb-1">${safeEmoji}</div>
+                <span class="font-en text-[10px] tracking-[0.16em] text-[#d4af37] font-bold">SWEET CITY</span>
+              </div>
+            </div>
+
+            <div class="mt-2 text-right min-w-0">
+              <h3 class="sc-card-title">${safeName}</h3>
+              <p class="sc-card-desc">${safeDesc}</p>
             </div>
           </div>
 
-          <div class="mt-2 text-right min-w-0">
-            <h3 class="sc-card-title">${safeName}</h3>
-            <p class="sc-card-desc">${safeDesc}</p>
-          </div>
-
-          <div data-role="card-action-capsule">
+          <div data-role="card-action-capsule" class="mt-auto">
             ${buildProductControlsInnerHtml(item, unavailable)}
           </div>
         </article>
@@ -4405,6 +4263,21 @@
       return picks;
     }
 
+    function getSpotlightPriceHtml(item) {
+      const mode = getItemUnitMode(item);
+      const activeW = mode === 'weight' ? getCardActiveWeight(item) : 1;
+      const priceDisplay = mode === 'weight' ? Math.round((Number(item.price) || 0) * activeW) : item.price;
+      const hasDiscount = Number(item.oldPrice) > Number(item.price) && Number(item.oldPrice) > 0;
+      const oldPriceDisplay = mode === 'weight' ? Math.round((Number(item.oldPrice) || 0) * activeW) : item.oldPrice;
+
+      return `
+        <div class="text-right min-w-0 leading-tight" style="font-variant-numeric:tabular-nums;">
+          ${hasDiscount ? `<del class="block text-[9.5px] text-stone-400 font-bold leading-none mb-0.5">${oldPriceDisplay} ج.م</del>` : ''}
+          <span class="text-[12.5px] font-black text-[#D4AF37] leading-none">${priceDisplay} <span class="text-[9.5px] font-extrabold">ج.م</span></span>
+        </div>
+      `;
+    }
+
     function renderSpotlightCarousel() {
       const sec = document.getElementById('scSpotlightSection');
       const track = document.getElementById('scSpotlightTrack');
@@ -4417,7 +4290,7 @@
       sec.style.display = 'block';
       const sig = items.map(i => {
         const mode = getItemUnitMode(i);
-        const priceDisplay = mode === 'weight' ? Number((i.price * getCardActiveWeight(i)).toFixed(2)) : i.price;
+        const priceDisplay = mode === 'weight' ? Math.round((Number(i.price) || 0) * getCardActiveWeight(i)) : i.price;
         return `${i.id}:${priceDisplay}:${i.oldPrice || 0}:${i.img || ''}:${isItemAvailable(i) ? 1 : 0}`;
       }).join('|');
       if (track.dataset.spotlightSig === sig && track.children.length === items.length) {
@@ -4434,23 +4307,27 @@
         const discountPct = hasDiscount ? Math.round(((Number(item.oldPrice) - Number(item.price)) / Number(item.oldPrice)) * 100) : 0;
         const isBox = getItemUnitMode(item) === 'box' || String(item.category || '').includes('عروض');
         const tagText = hasDiscount ? `خصم ${discountPct}%` : (isBox ? 'بوكس مميز' : 'الأكثر طلباً');
-        const mode = getItemUnitMode(item);
-        const priceDisplay = mode === 'weight' ? Number((item.price * getCardActiveWeight(item)).toFixed(2)) : item.price;
+        const fallbackLabel = hasDiscount ? 'عرض خاص' : (isBox ? 'بوكس سويت سيتي' : 'طازج يومياً');
 
         return `
           <div class="sc-spotlight-card">
-            <div class="sc-spotlight-thumb">
-              <span style="position:absolute;top:6px;right:6px;z-index:5;pointer-events:none;" class="px-1.5 py-0.5 rounded-md bg-[#d4af37] text-[#0a0a0a] text-[9px] font-black">${tagText}</span>
-              ${safeImg ? `<img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
-              <div class="w-full h-full flex items-center justify-center text-3xl" style="${safeImg ? 'display:none;' : 'display:flex;'}">${safeEmoji}</div>
+            <div class="space-y-1.5 min-w-0">
+              <div class="sc-spotlight-thumb">
+                <span style="position:absolute;top:6px;right:6px;z-index:5;pointer-events:none;" class="px-1.5 py-0.5 rounded-md bg-[#D4AF37] text-[#0F0F0F] text-[9px] font-black shadow-sm">${tagText}</span>
+                <div class="w-full h-full flex flex-col items-center justify-center gap-0.5 px-2 text-center" style="position:relative;z-index:1;">
+                  <span class="text-3xl leading-none drop-shadow-[0_3px_10px_rgba(212,175,55,0.4)]">${safeEmoji}</span>
+                  <span class="text-[9px] font-black text-[#f3d266]/90 tracking-wide">${fallbackLabel}</span>
+                </div>
+                ${safeImg ? `<img src="${safeImg}" alt="${safeName}" loading="eager" decoding="async" style="opacity:0;transition:opacity 0.2s ease;" onload="this.style.opacity='1';" onerror="this.remove();" />` : ''}
+              </div>
+              <div class="text-right min-w-0">
+                <div class="text-[11.5px] font-black text-white leading-snug line-clamp-2 min-h-[2.4em]">${safeName}</div>
+                <div class="text-[9.5px] text-stone-400 truncate mt-0.5">${escapeHtml(item.category || '')}</div>
+              </div>
             </div>
-            <div class="text-right min-w-0">
-              <div class="text-[12px] font-extrabold text-white truncate">${safeName}</div>
-              <div class="text-[10px] text-stone-400 truncate mt-0.5">${escapeHtml(item.category || '')}</div>
-            </div>
-            <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-white/5" id="spotlightCtrl_${item.id}">
-              <span class="text-[12.5px] font-black text-[#e5c158] shrink-0" style="font-variant-numeric:tabular-nums;">${priceDisplay} <span class="text-[9.5px]">ج.م</span></span>
-              ${buildCardActionControlHtml(item, false)}
+            <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-[#D4AF37]/20" id="spotlightCtrl_${item.id}">
+              ${getSpotlightPriceHtml(item)}
+              ${buildCardActionControlHtml(item, false, true)}
             </div>
           </div>
         `;
@@ -4461,9 +4338,7 @@
       const ctrl = document.getElementById('spotlightCtrl_' + itemId);
       const item = RAW.find(i => i.id === itemId);
       if (!ctrl || !item) return;
-      const mode = getItemUnitMode(item);
-      const priceDisplay = mode === 'weight' ? Number((item.price * getCardActiveWeight(item)).toFixed(2)) : item.price;
-      ctrl.innerHTML = `<span class="text-[12.5px] font-black text-[#e5c158] shrink-0" style="font-variant-numeric:tabular-nums;">${priceDisplay} <span class="text-[9.5px]">ج.م</span></span>${buildCardActionControlHtml(item, !isItemAvailable(item))}`;
+      ctrl.innerHTML = `${getSpotlightPriceHtml(item)}${buildCardActionControlHtml(item, !isItemAvailable(item), true)}`;
     }
 
     function refreshAllVisibleCardControls() {
@@ -4521,8 +4396,14 @@
       if (!item || !cardEl) return;
       const capsuleEl = cardEl.querySelector('[data-role="card-action-capsule"]') || cardEl.children[2];
       if (!capsuleEl) return;
+      const prevRow = capsuleEl.querySelector('.sc-weight-row');
+      const prevScrollLeft = prevRow ? prevRow.scrollLeft : 0;
       const unavailable = !isItemAvailable(item);
       capsuleEl.innerHTML = buildProductControlsInnerHtml(item, unavailable);
+      const nextRow = capsuleEl.querySelector('.sc-weight-row');
+      if (nextRow && prevScrollLeft) {
+        nextRow.scrollLeft = prevScrollLeft;
+      }
     }
 
     const scSentinelObserver = (typeof IntersectionObserver !== 'undefined') ? new IntersectionObserver((entries) => {
@@ -7849,11 +7730,17 @@
       if (modal) modal.classList.remove('hidden');
       const bodyScroll = document.getElementById('rcsBodyScroll');
       if (bodyScroll) bodyScroll.scrollTop = 0;
+      if (typeof window.setActiveBottomTab === 'function') {
+        window.setActiveBottomTab('cake');
+      }
     }
 
     function closeRoyalCakeStudio() {
       const modal = document.getElementById('royalCakeStudioModal');
       if (modal) modal.classList.add('hidden');
+      if (typeof window.setActiveBottomTab === 'function') {
+        window.setActiveBottomTab('menu');
+      }
     }
 
     function royalStudioGoStep(stepNum) {
@@ -8335,22 +8222,52 @@
   </script>
   <script id="scSpaTabsScript">
     (function initSpaTabsNavigation() {
-      const MENU_BTN_CLS = 'py-2.5 px-3 rounded-xl bg-[#18140d]/95 text-[#f7e7b8] border border-[#d4af37]/55 hover:border-[#f3d266] font-extrabold text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]';
-      const ROYAL_CAKE_BTN_CLS = 'sc-royal-studio-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]';
+      const BASE_TAB_BTN_CLS = 'py-2.5 px-3 rounded-[14px] text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]';
+      const ACTIVE_TAB_CLS = BASE_TAB_BTN_CLS + ' bg-[#D4AF37] text-[#0F0F0F] font-bold shadow-lg border border-[#D4AF37]';
+      const INACTIVE_TAB_CLS = BASE_TAB_BTN_CLS + ' bg-[#141414] text-[#D4AF37] border border-[#D4AF37]/40 hover:border-[#D4AF37] font-bold';
+      let activeBottomTab = 'menu';
+
+      window.setActiveBottomTab = function (tabName) {
+        activeBottomTab = tabName === 'cake' ? 'cake' : 'menu';
+        const btnMenu = document.getElementById('tabBtnMenu');
+        const btnCake = document.getElementById('tabBtnCake');
+        if (btnMenu) {
+          btnMenu.className = activeBottomTab === 'menu' ? ACTIVE_TAB_CLS : INACTIVE_TAB_CLS;
+          btnMenu.setAttribute('aria-selected', activeBottomTab === 'menu' ? 'true' : 'false');
+        }
+        if (btnCake) {
+          btnCake.className = activeBottomTab === 'cake' ? ACTIVE_TAB_CLS : INACTIVE_TAB_CLS;
+          btnCake.setAttribute('aria-selected', activeBottomTab === 'cake' ? 'true' : 'false');
+        }
+      };
 
       window.switchMainTab = function (tabName, skipScroll) {
         const isCakeTab = tabName === 'cake';
         const menuPanel = document.getElementById('menuTabPanel');
         const searchWrap = document.getElementById('menuSearchWrap');
         const categoriesBar = document.getElementById('categoriesBar');
-        const btnMenu = document.getElementById('tabBtnMenu');
-        const btnCake = document.getElementById('tabBtnCake');
 
-        if (isCakeTab && typeof window.openRoyalCakeStudio === 'function') {
-          window.openRoyalCakeStudio();
-          if (btnCake) btnCake.className = ROYAL_CAKE_BTN_CLS;
+        if (isCakeTab) {
+          window.setActiveBottomTab('cake');
+          if (typeof window.openRoyalCakeStudio === 'function') {
+            window.openRoyalCakeStudio();
+          }
           return;
         }
+
+        // إغلاق تلقائي لأي مودال مفتوح عند العودة للمنيو / المخبوزات
+        if (!skipScroll) {
+          if (typeof window.closeRoyalCakeStudio === 'function') window.closeRoyalCakeStudio();
+          if (typeof window.closeCartModal === 'function') window.closeCartModal();
+          if (typeof window.closeAiModal === 'function') window.closeAiModal();
+          if (typeof window.closeOrdersModal === 'function') window.closeOrdersModal();
+          if (typeof window.closePromoOfferModal === 'function') window.closePromoOfferModal();
+          if (typeof window.closeThankYouModal === 'function') window.closeThankYouModal();
+          if (typeof window.closeBranchPhotoLightbox === 'function') window.closeBranchPhotoLightbox();
+          if (typeof window.scCloseIosInstallModal === 'function') window.scCloseIosInstallModal();
+        }
+
+        window.setActiveBottomTab('menu');
 
         if (menuPanel) {
           menuPanel.classList.remove('hidden');
@@ -8365,19 +8282,14 @@
           categoriesBar.style.display = 'flex';
         }
 
-        if (btnMenu) {
-          btnMenu.className = MENU_BTN_CLS;
-          btnMenu.setAttribute('aria-selected', 'true');
-        }
-        if (btnCake) {
-          btnCake.className = ROYAL_CAKE_BTN_CLS;
-          btnCake.setAttribute('aria-selected', 'false');
-        }
-
         if (!skipScroll) {
-          window.scrollTo(0, 0);
-          document.documentElement.scrollTop = 0;
-          document.body.scrollTop = 0;
+          const anchorEl = document.getElementById('menuSearchWrap') || document.getElementById('scStickyCatBar') || document.getElementById('menuTabPanel');
+          let targetTop = 0;
+          if (anchorEl) {
+            const rectTop = anchorEl.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+            targetTop = Math.max(0, Math.round(rectTop - 75));
+          }
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
         }
       };
 
