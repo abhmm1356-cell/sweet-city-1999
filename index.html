@@ -1181,22 +1181,26 @@
   </style>
   <script>
     const BRANCH_HERO_PRIMARY_MAP = {
-      b26: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=200',
-      b18: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-18.jpg?v=200',
-      b31: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-31.jpg?v=200'
+      b26: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg',
+      b18: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-18.jpg',
+      b31: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-31.jpg'
     };
     const BRANCH_HERO_RELATIVE_MAP = {
-      b26: './branch-26.jpg?v=200',
-      b18: './branch-18.jpg?v=200',
-      b31: './branch-31.jpg?v=200'
+      b26: './branch-26.jpg',
+      b18: './branch-18.jpg',
+      b31: './branch-31.jpg'
+    };
+    const BRANCH_HERO_MASTER_MAP = {
+      b26: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-26.jpg',
+      b18: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-18.jpg',
+      b31: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-31.jpg'
     };
     const BRANCH_GITHUB_FALLBACK_MAP = BRANCH_HERO_PRIMARY_MAP;
-    const BRANCH_HERO_DEFAULT_CLS = 'w-full h-full object-cover object-center opacity-100 block cursor-pointer';
-    const BRANCH_HERO_LOGO_FALLBACK_CLS = 'w-full h-full object-contain object-center p-6 bg-[#0F0F0F] border border-[#D4AF37] opacity-100 block cursor-pointer';
+    const BRANCH_HERO_DEFAULT_CLS = 'object-cover w-full h-full object-center opacity-100 block cursor-pointer';
     const BRANCH_LIGHTBOX_DEFAULT_CLS = 'w-full max-h-[52vh] object-cover object-center opacity-100 block transition-opacity duration-200';
-    const BRANCH_LIGHTBOX_LOGO_FALLBACK_CLS = 'w-full h-[220px] max-h-[52vh] object-contain p-6 bg-[#0F0F0F] border border-[#D4AF37] opacity-100 block transition-opacity duration-200';
     window.BRANCH_HERO_PRIMARY_MAP = BRANCH_HERO_PRIMARY_MAP;
     window.BRANCH_HERO_RELATIVE_MAP = BRANCH_HERO_RELATIVE_MAP;
+    window.BRANCH_HERO_MASTER_MAP = BRANCH_HERO_MASTER_MAP;
     window.BRANCH_GITHUB_FALLBACK_MAP = BRANCH_GITHUB_FALLBACK_MAP;
 
     function resolveEarlyBranchKey(branchVal) {
@@ -1228,18 +1232,17 @@
       imgEl.alt = '';
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
+      imgEl.className = BRANCH_HERO_DEFAULT_CLS;
+      imgEl.style.objectPosition = 'center center';
       if (!imgEl.dataset.fbStep) {
         imgEl.dataset.fbStep = 'rel';
-        imgEl.className = BRANCH_HERO_DEFAULT_CLS;
-        imgEl.style.objectPosition = 'center center';
-        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg?v=200';
+        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
         return;
       }
       if (imgEl.dataset.fbStep === 'rel') {
-        imgEl.dataset.fbStep = 'logo';
+        imgEl.dataset.fbStep = 'master';
         imgEl.onerror = null;
-        imgEl.className = BRANCH_HERO_LOGO_FALLBACK_CLS;
-        imgEl.src = './logo.png?v=200';
+        imgEl.src = BRANCH_HERO_MASTER_MAP[activeKey] || 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-26.jpg';
         return;
       }
       imgEl.onerror = null;
@@ -1252,18 +1255,17 @@
       imgEl.alt = '';
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
+      imgEl.className = BRANCH_LIGHTBOX_DEFAULT_CLS;
+      imgEl.style.objectPosition = 'center center';
       if (!imgEl.dataset.fbStep) {
         imgEl.dataset.fbStep = 'rel';
-        imgEl.className = BRANCH_LIGHTBOX_DEFAULT_CLS;
-        imgEl.style.objectPosition = 'center center';
-        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg?v=200';
+        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
         return;
       }
       if (imgEl.dataset.fbStep === 'rel') {
-        imgEl.dataset.fbStep = 'logo';
+        imgEl.dataset.fbStep = 'master';
         imgEl.onerror = null;
-        imgEl.className = BRANCH_LIGHTBOX_LOGO_FALLBACK_CLS;
-        imgEl.src = './logo.png?v=200';
+        imgEl.src = BRANCH_HERO_MASTER_MAP[activeKey] || 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-26.jpg';
         return;
       }
       imgEl.onerror = null;
@@ -1287,7 +1289,7 @@
       <!-- 1. صورة الغلاف النقية + قسم بيانات المتجر أسفلها بدون أي تداخل -->
       <div class="sc-cinematic-hero">
         <div class="sc-hero-cover-wrap h-36 sm:h-48 overflow-hidden relative bg-[#0F0F0F]">
-          <img id="uiHeaderBranchImg" src="https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=200" alt="" class="w-full h-full object-cover object-center opacity-100 block cursor-pointer" style="object-position: center center;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
+          <img id="uiHeaderBranchImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg" alt="" class="object-cover w-full h-full object-center opacity-100 block cursor-pointer" style="object-position: center center;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
           <div class="sc-hero-scrim bg-gradient-to-b from-[#0F0F0F]/20 via-[#0F0F0F]/45 to-[#0F0F0F]"></div>
           <div class="relative z-10 h-full p-2.5 flex items-start justify-end pointer-events-none">
             <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="pointer-events-auto sc-hero-zoom-btn">
@@ -2211,7 +2213,7 @@
       </div>
 
       <div class="relative w-full rounded-2xl overflow-hidden border border-[#d4af37]/50 bg-[#0F0F0F] min-h-[220px] max-h-[52vh] flex items-center justify-center">
-        <img id="lbBranchImg" src="https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=200" alt="" class="w-full max-h-[52vh] object-cover object-center opacity-100 block transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
+        <img id="lbBranchImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg" alt="" class="w-full max-h-[52vh] object-cover object-center opacity-100 block transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
       </div>
 
       <div class="p-3 rounded-2xl bg-[#14110b] border border-[#d4af37]/45 space-y-2 text-right">
@@ -2383,7 +2385,7 @@
         cash: '01070822845',
         InstaPay: '01090000421',
         instapay: '01090000421',
-        image: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=200',
+        image: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+مجاورة+26+أمام+مفارق+المجاورة+19',
         imagePosition: 'center center',
         HasDrinks: false,
@@ -2410,7 +2412,7 @@
         cash: '01040224226',
         InstaPay: '01060809671',
         instapay: '01060809671',
-        image: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-18.jpg?v=200',
+        image: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-18.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+18+مول+تن+بوينت',
         imagePosition: 'center center',
         HasDrinks: true,
@@ -2437,7 +2439,7 @@
         cash: '01040224226',
         InstaPay: '01090000421',
         instapay: '01090000421',
-        image: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-31.jpg?v=200',
+        image: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-31.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+31+سنتر+المجاورة',
         imagePosition: 'center center',
         HasDrinks: false,
