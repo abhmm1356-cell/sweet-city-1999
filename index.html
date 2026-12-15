@@ -4,6 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
+    window.__scDeferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      try {
+        e.preventDefault();
+        window.__scDeferredInstallPrompt = e;
+        var btn = document.getElementById('scPwaInstallBtn');
+        var isStandalone = (window.navigator && window.navigator.standalone === true) ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        if (btn && !isStandalone) {
+          btn.classList.remove('hidden');
+          btn.style.display = 'flex';
+        }
+      } catch (err) {}
+    });
+  </script>
+  <script>
     (function () {
       var SC_APP_VER = "200.0";
       try {
@@ -57,9 +73,9 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body, button, a, input, select, textarea { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-    input, textarea, select, #searchInput { font-size: 16px !important; }
+    input, textarea, select, #searchInput, #aiQuestionInput { font-size: 16px !important; }
     @media (max-width: 1024px), (pointer: coarse) {
-      input, textarea, select { font-size: 16px !important; }
+      input, textarea, select, #searchInput, #aiQuestionInput { font-size: 16px !important; }
     }
     button { user-select: none; -webkit-user-select: none; }
     html { background-color: #0a0a0a; overflow-x: hidden; max-width: 100%; }
@@ -125,7 +141,7 @@
       cursor: pointer;
     }
     .sc-hero-bottom-gradient {
-      background-image: linear-gradient(to top, #0F0F0F 0%, rgba(15, 15, 15, 0.92) 48%, rgba(15, 15, 15, 0) 100%);
+      background-image: linear-gradient(to top, rgba(15, 15, 15, 0.86) 0%, rgba(15, 15, 15, 0.42) 52%, rgba(15, 15, 15, 0) 100%);
     }
     .sc-header-photo-fallback {
       position: absolute;
@@ -537,8 +553,8 @@
     }
     .sc-weight-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: 0.72fr 0.72fr 0.85fr 1.35fr;
+      gap: 3px;
       margin-top: 7px;
     }
     .sc-weight-chip {
@@ -555,11 +571,48 @@
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
+    .sc-weight-chip.sc-weight-more-chip {
+      font-size: 9px;
+      letter-spacing: -0.01em;
+      background-color: #1a160c;
+      border-color: rgba(212, 175, 55, 0.34);
+      color: #e9d28a;
+    }
     .sc-weight-chip.active {
       background-color: rgba(212, 175, 55, 0.2);
       color: #f3d266;
       border-color: rgba(212, 175, 55, 0.65);
       font-weight: 900;
+    }
+    .sc-other-weights-drawer {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 5px;
+      padding: 4px;
+      border-radius: 9px;
+      background-color: #12100b;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .sc-other-weight-btn {
+      padding: 4px 3px;
+      border-radius: 7px;
+      background-color: #1c1810;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      color: #f5ebd1;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    .sc-other-weight-btn:hover,
+    .sc-other-weight-btn.active {
+      background-color: rgba(212, 175, 55, 0.22);
+      border-color: rgba(212, 175, 55, 0.72);
+      color: #ffe28a;
     }
     .sc-card-bottom-row {
       margin-top: 8px;
@@ -1194,6 +1247,8 @@
       b31: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-31.jpg'
     };
     const BRANCH_GITHUB_FALLBACK_MAP = BRANCH_HERO_PRIMARY_MAP;
+    const BRANCH_LOGO_PRIMARY_URL = 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png';
+    const BRANCH_LOGO_MASTER_URL = 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/logo.png';
     const BRANCH_HERO_POSITION_CLS_MAP = {
       b26: 'object-[center_28%]',
       b18: 'object-[center_45%]',
@@ -1229,10 +1284,16 @@
     function handleHeaderLogoError(imgEl) {
       if (!imgEl) return;
       if (!imgEl.dataset.fbStep) {
-        imgEl.dataset.fbStep = 'gh';
-        imgEl.src = 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png';
+        imgEl.dataset.fbStep = 'rel';
+        imgEl.src = './logo.png';
         return;
       }
+      if (imgEl.dataset.fbStep === 'rel') {
+        imgEl.dataset.fbStep = 'master';
+        imgEl.src = BRANCH_LOGO_MASTER_URL;
+        return;
+      }
+      imgEl.onerror = null;
       imgEl.style.display = 'none';
       const fb = document.getElementById('uiHeaderLogoFallback');
       if (fb) {
@@ -1248,20 +1309,31 @@
       imgEl.alt = '';
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
-      imgEl.className = getBranchHeroImgClass(activeKey);
-      imgEl.style.objectPosition = BRANCH_HERO_POSITION_CSS_MAP[activeKey] || 'center 28%';
       if (!imgEl.dataset.fbStep) {
         imgEl.dataset.fbStep = 'rel';
+        imgEl.className = getBranchHeroImgClass(activeKey);
+        imgEl.style.objectPosition = BRANCH_HERO_POSITION_CSS_MAP[activeKey] || 'center 28%';
         imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
         return;
       }
       if (imgEl.dataset.fbStep === 'rel') {
         imgEl.dataset.fbStep = 'master';
-        imgEl.onerror = null;
+        imgEl.className = getBranchHeroImgClass(activeKey);
+        imgEl.style.objectPosition = BRANCH_HERO_POSITION_CSS_MAP[activeKey] || 'center 28%';
         imgEl.src = BRANCH_HERO_MASTER_MAP[activeKey] || 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-26.jpg';
         return;
       }
+      if (imgEl.dataset.fbStep === 'master') {
+        imgEl.dataset.fbStep = 'logo';
+        imgEl.className = 'absolute inset-0 w-full h-full object-contain p-4 bg-[#14110b] opacity-100 block cursor-pointer';
+        imgEl.style.objectPosition = 'center center';
+        imgEl.src = BRANCH_LOGO_PRIMARY_URL;
+        return;
+      }
       imgEl.onerror = null;
+      imgEl.style.display = 'none';
+      const heroFb = document.getElementById('uiBranchHeroFallback');
+      if (heroFb) heroFb.classList.remove('hidden');
     }
     window.handleBranchHeroImgError = handleBranchHeroImgError;
 
@@ -1280,8 +1352,14 @@
       }
       if (imgEl.dataset.fbStep === 'rel') {
         imgEl.dataset.fbStep = 'master';
-        imgEl.onerror = null;
         imgEl.src = BRANCH_HERO_MASTER_MAP[activeKey] || 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-26.jpg';
+        return;
+      }
+      if (imgEl.dataset.fbStep === 'master') {
+        imgEl.dataset.fbStep = 'logo';
+        imgEl.onerror = null;
+        imgEl.className = 'w-full max-h-[52vh] p-6 object-contain object-center opacity-100 block';
+        imgEl.src = BRANCH_LOGO_PRIMARY_URL;
         return;
       }
       imgEl.onerror = null;
@@ -1304,9 +1382,13 @@
     <header class="card-surface relative">
       <!-- 1. صورة الغلاف الكاملة بملء العرض + تدرج سفلي محصور خلف الشعار وبيانات المتجر -->
       <div class="sc-cinematic-hero">
-        <div class="sc-hero-cover-wrap w-full h-72 sm:h-80 relative overflow-hidden bg-[#0F0F0F] flex flex-col justify-end">
+        <div class="sc-hero-cover-wrap w-full h-52 min-h-[210px] sm:h-56 relative overflow-hidden bg-[#0F0F0F] flex flex-col justify-end">
           <img id="uiHeaderBranchImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-[center_28%] opacity-100 block cursor-pointer" style="object-position: center 28%;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
-          <div class="sc-hero-bottom-gradient absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#0F0F0F] via-[#0F0F0F]/92 to-transparent pointer-events-none z-[2]"></div>
+          <div id="uiBranchHeroFallback" class="sc-header-photo-fallback hidden pointer-events-none">
+            <span class="font-en text-2xl font-black text-[#D4AF37] tracking-widest">SWEET CITY</span>
+            <span class="text-[11px] font-extrabold text-[#f5ebd1]">حلواني ومخبز سويت سيتي 1999</span>
+          </div>
+          <div class="sc-hero-bottom-gradient absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#0F0F0F]/85 via-[#0F0F0F]/45 to-transparent pointer-events-none z-[2]"></div>
           <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="sc-hero-zoom-btn absolute top-2.5 left-2.5 z-20">
             <span>🔍</span>
             <span>تكبير</span>
@@ -1315,7 +1397,7 @@
           <div class="relative z-10 px-3 pb-2.5 pt-2 flex flex-col gap-1 pointer-events-none">
             <div class="flex items-center gap-2.5 min-w-0">
               <button type="button" id="scLogoBtn" title="شعار سويت سيتي 1999" class="pointer-events-auto w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#D4AF37] bg-[#0F0F0F] flex flex-col items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95 overflow-hidden relative">
-                <img id="uiHeaderLogoImg" src="./logo.png?v=200" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
+                <img id="uiHeaderLogoImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
                 <div id="uiHeaderLogoFallback" class="hidden flex-col items-center justify-center">
                   <span class="font-en text-xs font-black text-[#D4AF37] leading-none tracking-wider">SC</span>
                   <span class="text-[7px] font-bold text-[#f5f0e6] mt-0.5 tracking-widest">1999</span>
@@ -1586,7 +1668,7 @@
             type="text"
             oninput="handleSearch(this.value)"
             placeholder="ابحث في الأصناف (كرواسون، باتيه، قهوة، كعك...)"
-            class="w-full py-1.5 pr-3.5 pl-14 rounded-xl bg-[#151515] border border-white/10 focus:border-[#d4af37]/70 text-xs text-white placeholder-stone-400 outline-none transition"
+            class="w-full py-1.5 pr-3.5 pl-14 rounded-xl bg-[#151515] border border-white/10 focus:border-[#d4af37]/70 text-[16px] text-white placeholder-stone-400 outline-none transition"
           />
           <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-9 top-1/2 -translate-y-1/2 text-stone-300 hover:text-white text-base font-bold px-1 cursor-pointer">×</button>
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm opacity-75">🔍</span>
@@ -1688,7 +1770,7 @@
   <!-- نافذة سلة الطلبات وتأكيد الفاتورة - هيكل مرن مع هيدر وفوتر ثابتين وتمرير سلس -->
   <div id="cartModal" onclick="if(event.target===this) closeCartModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-1.5 sm:p-3 overflow-y-auto">
     <div class="card-surface w-full max-w-md max-h-[92vh] max-h-[92dvh] rounded-[22px] p-2.5 sm:p-3.5 border-2 border-[#d4af37] flex flex-col gap-1.5 shadow-2xl">
-      <div class="shrink-0 space-y-1.5">
+      <div class="shrink-0">
         <div class="flex items-center justify-between pb-1.5 border-b border-[#d4af37]/25">
           <h2 class="text-sm sm:text-base font-black text-[#e3b938]">🛒 سلة الطلبات وتأكيد الفاتورة</h2>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -1696,19 +1778,16 @@
             <button type="button" onclick="closeCartModal()" class="w-7 h-7 rounded-full bg-[#1c1912] border border-[#d4af37]/30 text-stone-300 flex items-center justify-center text-sm font-bold cursor-pointer">×</button>
           </div>
         </div>
+      </div>
 
-        <div class="px-2.5 py-1.5 rounded-xl bg-[#1a1710] border border-[#d4af37]/30">
-          <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] font-black mb-1">
-            <span id="freeDelivText" class="text-white whitespace-normal leading-snug">🎁 أضف منتجات للحصول على توصيل مجاني!</span>
-            <span id="freeDelivPct" class="text-[#e3b938] shrink-0">0 ج.م</span>
-          </div>
-          <div class="w-full h-1.5 rounded-full bg-black overflow-hidden">
+      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-1.5 py-0.5">
+        <div class="relative overflow-hidden px-2.5 py-1.5 rounded-xl bg-[#1a1710] border border-[#d4af37]/30 flex items-center justify-between gap-2 text-[10px] font-black">
+          <span id="freeDelivText" class="text-white truncate flex-1 min-w-0 leading-tight">🎁 أضف منتجات للحصول على توصيل مجاني!</span>
+          <span id="freeDelivPct" class="text-[#e3b938] shrink-0 whitespace-nowrap">0 ج.م</span>
+          <div class="absolute bottom-0 inset-x-0 h-[2px] bg-black/70 overflow-hidden">
             <div id="freeDelivBar" class="h-full transition-all duration-300" style="width:0%; background: linear-gradient(90deg, #e3b938, #22c55e);"></div>
           </div>
         </div>
-      </div>
-
-      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-2 py-0.5">
         <div id="cartItemsContainer" class="space-y-1 max-h-[180px] overflow-y-auto no-scrollbar pr-0.5"></div>
 
         <!-- محرك زيادة المبيعات الذكي داخل السلة (Smart Cart Upsell) -->
@@ -1732,22 +1811,22 @@
 
           <div class="grid grid-cols-2 gap-1.5">
             <div class="min-w-0">
-              <input id="custName" type="text" oninput="clearCheckoutFieldError('custName')" placeholder="الاسم بالكامل *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/30 text-[11px] text-white outline-none focus:border-[#d4af37]" />
+              <input id="custName" type="text" oninput="clearCheckoutFieldError('custName')" placeholder="الاسم بالكامل *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/30 text-[16px] text-white outline-none focus:border-[#d4af37]" />
               <p id="errCustName" class="sc-field-err-msg hidden"></p>
             </div>
             <div class="min-w-0">
-              <input id="custPhone" type="tel" maxlength="20" dir="ltr" oninput="handleCustPhoneInput(this)" placeholder="الموبايل 01xxxxxxxxx *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/30 text-[11px] text-white text-left outline-none focus:border-[#d4af37]" />
+              <input id="custPhone" type="tel" maxlength="20" dir="ltr" oninput="handleCustPhoneInput(this)" placeholder="الموبايل 01xxxxxxxxx *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/30 text-[16px] text-white text-left outline-none focus:border-[#d4af37]" />
               <p id="errCustPhone" class="sc-field-err-msg hidden"></p>
             </div>
           </div>
 
           <div id="deliveryAddressSection" class="space-y-1.5">
-            <button type="button" onclick="detectGPS()" id="gpsBtn" aria-label="تحديد موقعي للدليفري (GPS)" class="w-full py-2 px-3 rounded-xl border border-dashed border-[#d4af37]/70 bg-[#272011] text-[#e3b938] text-[11px] font-black flex items-center justify-center gap-1.5 hover:bg-[#322915] transition cursor-pointer">
+            <button type="button" onclick="detectGPS()" id="gpsBtn" aria-label="تحديد موقعي للدليفري (GPS)" class="w-full py-1.5 px-3 rounded-xl border border-dashed border-[#d4af37]/70 bg-[#272011] text-[#e3b938] text-[11px] font-black flex items-center justify-center gap-1.5 hover:bg-[#322915] transition cursor-pointer">
               <span>📍</span>
               <span id="gpsBtnText" class="whitespace-normal">تحديد موقعي للدليفري (GPS)</span>
             </button>
             <div class="min-w-0">
-              <textarea id="custAddress" rows="2" oninput="clearCheckoutFieldError('custAddress')" placeholder="اكتب عنوانك بالتفصيل (الحي، المجاورة، الشارع، رقم العمارة، وعلامة مميزة) *" class="w-full py-2 px-3 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 text-[16px] leading-relaxed text-white outline-none focus:border-[#d4af37] resize-none"></textarea>
+              <textarea id="custAddress" rows="2" oninput="clearCheckoutFieldError('custAddress')" placeholder="اكتب عنوانك بالتفصيل (الحي، المجاورة، الشارع، رقم العمارة، وعلامة مميزة) *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 text-[16px] leading-snug text-white outline-none focus:border-[#d4af37] resize-none"></textarea>
               <p id="errCustAddress" class="sc-field-err-msg hidden"></p>
             </div>
           </div>
@@ -1758,7 +1837,7 @@
               <label for="custPickupTime" class="text-[10.5px] font-black text-emerald-300">🕒 وقت الاستلام المفضل من الفرع</label>
               <span class="text-[9.5px] font-bold text-[#f3d266]">رسوم التوصيل: 0 ج.م</span>
             </div>
-            <select id="custPickupTime" class="w-full py-1.5 px-2.5 rounded-xl bg-[#100e09] border border-[#d4af37]/40 text-[11px] font-bold text-white outline-none focus:border-[#d4af37]">
+            <select id="custPickupTime" class="w-full py-1.5 px-2.5 rounded-xl bg-[#100e09] border border-[#d4af37]/40 text-[16px] font-bold text-white outline-none focus:border-[#d4af37]">
               <option value="في أقرب وقت (خلال 20 دقيقة)">في أقرب وقت (خلال 20 دقيقة)</option>
               <option value="بعد 30 دقيقة">بعد 30 دقيقة</option>
               <option value="بعد ساعة">بعد ساعة</option>
@@ -1801,7 +1880,7 @@
           <!-- كود الخصم ونقاط الولاء (متصل فورياً بالسحابة) -->
           <div class="p-2 rounded-xl bg-[#181510] border border-[#d4af37]/30 space-y-2">
             <div class="flex items-center gap-1.5">
-              <input id="promoCodeInput" type="text" dir="ltr" maxlength="32" placeholder="كود الخصم (مثال: SWEET20)" class="flex-1 min-w-0 py-1.5 px-2.5 rounded-lg bg-[#110f0a] border border-[#d4af37]/30 text-[11px] text-white text-left uppercase outline-none focus:border-[#d4af37]" />
+              <input id="promoCodeInput" type="text" dir="ltr" maxlength="32" placeholder="كود الخصم (مثال: SWEET20)" class="flex-1 min-w-0 py-1.5 px-2.5 rounded-lg bg-[#110f0a] border border-[#d4af37]/30 text-[16px] text-white text-left uppercase outline-none focus:border-[#d4af37]" />
               <button type="button" id="applyPromoBtn" onclick="applyPromoCode()" class="px-3 py-1.5 rounded-lg bg-[#2b2210] hover:bg-[#3a2e16] border border-[#d4af37]/55 text-[#f3d266] text-[10px] font-black cursor-pointer transition shrink-0">🎁 تطبيق</button>
               <button type="button" id="clearPromoBtn" onclick="clearPromoCode()" class="hidden px-2 py-1.5 rounded-lg bg-red-950/60 border border-red-500/40 text-red-200 text-[10px] font-black cursor-pointer shrink-0">✕</button>
             </div>
@@ -1957,7 +2036,7 @@
 
       <div class="flex items-center gap-1.5 shrink-0 pt-1.5 border-t border-[#d4af37]/25">
         <button type="button" id="aiVoiceMicBtn" onclick="toggleAiVoiceInput()" title="تحدث بصوتك مع شيف سويت" class="w-10 h-10 rounded-xl bg-[#1c170d] hover:bg-[#2c2312] border border-[#d4af37]/50 text-[#f3d266] text-base flex items-center justify-center cursor-pointer shrink-0 transition active:scale-95">🎤</button>
-        <input id="aiQuestionInput" type="text" onkeydown="if(event.key==='Enter') sendAiPrompt()" placeholder="اكتب أو اتكلم بالمايك: معايا 200 جنيه، عزومة 10 أفراد..." class="flex-1 min-w-0 py-2.5 px-3 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/45 focus:border-[#f3d266] text-xs text-white outline-none" />
+        <input id="aiQuestionInput" type="text" onkeydown="if(event.key==='Enter') sendAiPrompt()" placeholder="اكتب أو اتكلم بالمايك: معايا 200 جنيه، عزومة 10 أفراد..." class="flex-1 min-w-0 py-2 px-3 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/45 focus:border-[#f3d266] text-[16px] text-white outline-none" />
         <button type="button" onclick="sendAiPrompt()" class="py-2.5 px-3.5 rounded-xl gold-grad text-black font-black text-xs cursor-pointer shrink-0 shadow-md active:scale-95 transition">إرسال</button>
       </div>
     </div>
@@ -2064,7 +2143,7 @@
         <div id="rcsStep4" class="rcs-step-pane hidden sc-studio-step-anim space-y-3.5">
           <div class="space-y-1.5">
             <label for="rcsInscription" class="block text-xs font-black text-[#f3d266]">✍️ العبارة المطلوبة على التورتة</label>
-            <input id="rcsInscription" type="text" maxlength="70" oninput="updateRoyalStudioPersonalFields()" placeholder="مثال: عيد ميلاد سعيد يا يوسف 💛" class="w-full py-2.5 px-3 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/45 focus:border-[#f3d266] text-xs text-white outline-none" />
+            <input id="rcsInscription" type="text" maxlength="70" oninput="updateRoyalStudioPersonalFields()" placeholder="مثال: عيد ميلاد سعيد يا يوسف 💛" class="w-full py-2 px-3 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/45 focus:border-[#f3d266] text-[16px] text-white outline-none" />
             <div id="rcsPlaquePreview" class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#1c160c] via-[#2b2211] to-[#1c160c] border border-[#d4af37]/50 text-center text-xs font-black text-[#f7df91]">
               ✨ معاينة الكتابة الذهبية على التورتة
             </div>
@@ -2073,11 +2152,11 @@
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label for="rcsPickupDate" class="block text-[11px] font-black text-[#f3d266] mb-1">📅 تاريخ الاستلام</label>
-              <input id="rcsPickupDate" type="date" dir="ltr" onchange="updateRoyalStudioPersonalFields()" class="w-full py-2 px-2.5 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/40 text-xs text-white text-left outline-none focus:border-[#f3d266]" />
+              <input id="rcsPickupDate" type="date" dir="ltr" onchange="updateRoyalStudioPersonalFields()" class="w-full py-2 px-2.5 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/40 text-[16px] text-white text-left outline-none focus:border-[#f3d266]" />
             </div>
             <div>
               <label for="rcsPickupTime" class="block text-[11px] font-black text-[#f3d266] mb-1">⏰ ساعة الاستلام</label>
-              <select id="rcsPickupTime" onchange="updateRoyalStudioPersonalFields()" class="w-full py-2 px-2.5 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/40 text-xs text-white outline-none focus:border-[#f3d266]">
+              <select id="rcsPickupTime" onchange="updateRoyalStudioPersonalFields()" class="w-full py-2 px-2.5 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/40 text-[16px] text-white outline-none focus:border-[#f3d266]">
                 <option value="في أقرب وقت ممكن">في أقرب وقت ممكن</option>
                 <option value="12:00 ظهراً">12:00 ظهراً</option>
                 <option value="02:00 عصراً">02:00 عصراً</option>
@@ -2091,7 +2170,7 @@
 
           <div>
             <label for="rcsChefNotes" class="block text-[11px] font-black text-[#f3d266] mb-1">👨‍🍳 ملاحظات خاصة للشيف (اختياري)</label>
-            <textarea id="rcsChefNotes" rows="2" maxlength="200" oninput="updateRoyalStudioPersonalFields()" placeholder="مثال: ألوان التزيين ذهبي وأسود، سكر خفيف، إضافة شموع..." class="w-full py-2 px-3 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/40 focus:border-[#f3d266] text-xs text-white outline-none"></textarea>
+            <textarea id="rcsChefNotes" rows="2" maxlength="200" oninput="updateRoyalStudioPersonalFields()" placeholder="مثال: ألوان التزيين ذهبي وأسود، سكر خفيف، إضافة شموع..." class="w-full py-2 px-3 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/40 focus:border-[#f3d266] text-[16px] text-white outline-none"></textarea>
           </div>
 
           <!-- رفع صورة للتصميم المطلوب (بدون وسوم img فارغة نهائياً عند التهيئة) -->
@@ -2164,7 +2243,7 @@
       <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#d4af37]/30">
         <div class="flex items-center gap-2">
           <div class="w-9 h-9 rounded-full border border-[#d4af37] bg-[#14110b] flex items-center justify-center overflow-hidden shrink-0">
-            <img src="./logo.png" alt="سويت سيتي" onerror="if(!this.dataset.fbStep){this.dataset.fbStep='gh';this.src='https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png';return;}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+            <img src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png" alt="سويت سيتي" onerror="if(!this.dataset.fbStep){this.dataset.fbStep='rel';this.src='./logo.png';return;}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
             <span class="hidden w-full h-full items-center justify-center font-en text-xs font-black text-[#d4af37]">SC</span>
           </div>
           <div>
@@ -2320,7 +2399,7 @@
       promoPopupEnabled: true,
       webhookUrl: API_URL || SCRIPT_URL,
       sheetId: "",
-      logoUrl: "./logo.png",
+      logoUrl: "https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png",
       deliveryZones: [
         { id: "zone-26", name: "نطاق مجاورة 26 والمجاورات (26 إلى 30)", fee: 15 },
         { id: "zone-14-25", name: "المجاورات القريبة (14 إلى 25)", fee: 15 },
@@ -2729,6 +2808,13 @@
     let activeCategory = 'الكل';
     let searchQuery = '';
     let selectedWeights = {};
+    let openWeightMenus = {};
+    const SC_EXTRA_WEIGHT_OPTIONS = [
+      { weight: 0.75, label: 'كيلو إلا ربع (0.75)', shortLabel: '0.75 ك' },
+      { weight: 1.25, label: 'كيلو وربع (1.25)', shortLabel: '1.25 ك' },
+      { weight: 1.5, label: 'كيلو ونص (1.5)', shortLabel: '1.5 ك' },
+      { weight: 2, label: '2 كيلو', shortLabel: '2 ك' }
+    ];
     let cart = [];
     let deliveryMethod = 'delivery';
     let paymentMethod = 'cash';
@@ -3006,6 +3092,8 @@
 
       clearTimeout(branchHeroFadeTimer);
       delete imgEl.dataset.fbStep;
+      const heroFb = document.getElementById('uiBranchHeroFallback');
+      if (heroFb) heroFb.classList.add('hidden');
       imgEl.style.objectPosition = targetPos;
       imgEl.onload = () => {
         imgEl.alt = '';
@@ -4101,10 +4189,30 @@
 
     function selectCardWeight(itemId, weight) {
       selectedWeights[itemId] = Math.max(0.25, Math.round((Number(weight) || 0.25) * 100) / 100);
+      openWeightMenus[itemId] = false;
       updateSingleProductCard(itemId);
       updateSpotlightCardControl(itemId);
     }
     window.selectCardWeight = selectCardWeight;
+
+    function toggleOtherWeightsMenu(itemId) {
+      openWeightMenus[itemId] = !openWeightMenus[itemId];
+      updateSingleProductCard(itemId);
+    }
+    window.toggleOtherWeightsMenu = toggleOtherWeightsMenu;
+
+    function selectAndAddOtherWeight(itemId, weight) {
+      const item = RAW.find(i => i.id === itemId);
+      if (!item || !isItemAvailable(item)) return;
+      const cleanW = Math.max(0.25, Math.round((Number(weight) || 0.25) * 100) / 100);
+      selectedWeights[itemId] = cleanW;
+      openWeightMenus[itemId] = false;
+      cardStepCartQty(itemId, 1);
+      if (typeof showToast === 'function') {
+        showToast(`✅ تمت إضافة ${formatQuantityArabic(cleanW, 'weight')} — ${item.name}`, false);
+      }
+    }
+    window.selectAndAddOtherWeight = selectAndAddOtherWeight;
 
     function cardStepCartQty(itemId, delta) {
       const item = RAW.find(i => i.id === itemId);
@@ -4183,13 +4291,33 @@
       const displayOldPrice = isWeight ? Number((Number(item.oldPrice) * activeW).toFixed(2)) : item.oldPrice;
 
       return `
-        ${isWeight ? `
+        ${isWeight ? (() => {
+          const matchedExtra = SC_EXTRA_WEIGHT_OPTIONS.find(opt => Math.abs(activeW - opt.weight) < 0.001);
+          const isExtraDrawerOpen = Boolean(openWeightMenus[item.id]) && !unavailable;
+          const moreChipLabel = matchedExtra ? `${matchedExtra.shortLabel} ${isExtraDrawerOpen ? '▴' : '▾'}` : `أوزان أخرى ${isExtraDrawerOpen ? '▴' : '▾'}`;
+          return `
           <div class="sc-weight-row">
             <button type="button" ${unavailable ? 'disabled' : `onclick="selectCardWeight(${item.id}, 0.25)"`} class="sc-weight-chip ${Math.abs(activeW - 0.25) < 0.001 ? 'active' : ''}">ربع</button>
             <button type="button" ${unavailable ? 'disabled' : `onclick="selectCardWeight(${item.id}, 0.5)"`} class="sc-weight-chip ${Math.abs(activeW - 0.5) < 0.001 ? 'active' : ''}">نص</button>
             <button type="button" ${unavailable ? 'disabled' : `onclick="selectCardWeight(${item.id}, 1)"`} class="sc-weight-chip ${Math.abs(activeW - 1) < 0.001 ? 'active' : ''}">كيلو</button>
+            <button type="button" ${unavailable ? 'disabled' : `onclick="toggleOtherWeightsMenu(${item.id})"`} aria-expanded="${isExtraDrawerOpen ? 'true' : 'false'}" class="sc-weight-chip sc-weight-more-chip ${(matchedExtra || isExtraDrawerOpen) ? 'active' : ''}">${moreChipLabel}</button>
           </div>
-        ` : ''}
+          ${isExtraDrawerOpen ? `
+            <div class="sc-other-weights-drawer" role="group" aria-label="أوزان أخرى سريعة">
+              ${SC_EXTRA_WEIGHT_OPTIONS.map(opt => {
+                const optPrice = Number((item.price * opt.weight).toFixed(2));
+                const isOptActive = Math.abs(activeW - opt.weight) < 0.001;
+                return `
+                  <button type="button" onclick="selectAndAddOtherWeight(${item.id}, ${opt.weight})" class="sc-other-weight-btn ${isOptActive ? 'active' : ''}">
+                    <span class="block truncate">${opt.label}</span>
+                    <span class="block text-[9px] text-[#f3d266] font-black mt-0.5">${optPrice} ج +</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+          `;
+        })() : ''}
         <div class="sc-card-bottom-row">
           <div class="sc-card-price-block">
             ${hasDiscount ? `<del class="block text-[9.5px] text-stone-500 font-bold leading-none mb-0.5">${displayOldPrice} ج.م</del>` : ''}
@@ -6191,20 +6319,22 @@
         const voices = window.speechSynthesis.getVoices();
         if (!Array.isArray(voices) || voices.length === 0) return scCachedArVoice;
 
-        const arabicVoices = voices.filter(v => /^ar(?:[-_]|$)/i.test(String(v.lang || '')) || /(arabic|العربية|maged|tarik|laila|salma|shakir|hoda|zeina|mariam)/i.test(String(v.name || '')));
+        const arabicVoices = voices.filter(v => /^ar(?:[-_]|$)/i.test(String(v.lang || '')) || /(arabic|العربية|salma|hoda|laila|tariq|tarik|maged|shakir|zeina|mariam)/i.test(String(v.name || '')));
         if (arabicVoices.length === 0) return null;
 
         const scoreVoice = (v) => {
           const name = String(v.name || '');
           const lang = String(v.lang || '');
           let score = 0;
-          if (/google\s*(?:العربية|arabic)/i.test(name)) score += 120;
-          if (/\b(?:maged|tarik|laila|salma|shakir)\b/i.test(name) || /(ماجد|طارق|ليلى|سلمى|شاكر)/.test(name)) score += 110;
-          if (/\b(?:hoda|zeina|mariam|naayf|rana|hamzah)\b/i.test(name)) score += 90;
-          if (/(enhanced|premium|natural|neural|wavenet|siri|online)/i.test(name)) score += 25;
-          if (/^ar[-_]EG$/i.test(lang)) score += 45;
-          else if (/^ar[-_](SA|AE|JO|LB|MA|KW)/i.test(lang)) score += 20;
-          else if (/^ar/i.test(lang)) score += 15;
+          if (/microsoft.*salma|\bsalma\b|سلمى/i.test(name)) score += 1000;
+          else if (/microsoft.*hoda|\bhoda\b|هدى/i.test(name)) score += 900;
+          else if (/google\s*(?:العربية|arabic)/i.test(name)) score += 800;
+          else if (/\blaila\b|ليلى/i.test(name)) score += 700;
+          else if (/\b(?:tariq|tarik)\b|طارق/i.test(name)) score += 600;
+          if (/^ar[-_]EG$/i.test(lang)) score += 400;
+          else if (/^ar[-_]SA$/i.test(lang)) score += 300;
+          else if (/^ar/i.test(lang)) score += 200;
+          if (/(natural|neural|online|enhanced|premium|wavenet|siri)/i.test(name)) score += 25;
           if (v.localService === false) score += 8;
           return score;
         };
@@ -6219,6 +6349,7 @@
     try {
       if ('speechSynthesis' in window) {
         resolveArabicChefVoice();
+        window.speechSynthesis.onvoiceschanged = resolveArabicChefVoice;
         if (typeof window.speechSynthesis.addEventListener === 'function') {
           window.speechSynthesis.addEventListener('voiceschanged', resolveArabicChefVoice);
         }
@@ -6227,16 +6358,20 @@
 
     function splitChefTextIntoSentences(rawText) {
       const normalized = String(rawText || '')
+        .replace(/(\d+)\s*\/\s*(\d+)/g, '$1 في $2')
         .replace(/ج\.م/g, ' جنيه ')
         .replace(/(\d+(?:\.\d+)?)\s*ج(?=\s|$|[،.!؟:;])/g, '$1 جنيه')
         .replace(/½/g, ' نص ')
         .replace(/¼/g, ' ربع ')
+        .replace(/0\.75\s*كجم/g, ' كيلو إلا ربع ')
         .replace(/0\.5\s*كجم/g, ' نص كيلو ')
         .replace(/0\.25\s*كجم/g, ' ربع كيلو ')
+        .replace(/1\.25\s*كجم/g, ' كيلو وربع ')
+        .replace(/1\.5\s*كجم/g, ' كيلو ونص ')
         .replace(/كجم/g, ' كيلو ')
-        .replace(/[*_`#•↳|]+/g, ' ')
+        .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\uFE0E\uFE0F\u200D]/gu, ' ')
+        .replace(/[*#_\/\\|\-~=+<>@&$%^•↳▪▫▸▹◆◇★☆()[\]{}«»"']+/g, ' ')
         .replace(/—/g, '، ')
-        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
         .replace(/\r?\n+/g, '. ')
         .replace(/[ \t]+/g, ' ')
         .trim();
@@ -6299,8 +6434,8 @@
           const sentence = sentences[idx++];
           const utter = new SpeechSynthesisUtterance(sentence);
           utter.lang = (arVoice && arVoice.lang) ? arVoice.lang : 'ar-EG';
-          utter.rate = 0.96;
-          utter.pitch = 1.02;
+          utter.rate = 1.04;
+          utter.pitch = 1.0;
           utter.volume = 1.0;
           if (arVoice) utter.voice = arVoice;
           window.__scActiveUtterance = utter;
@@ -6971,7 +7106,8 @@
         return {
           replyText: `قولّي بس ميزانيتك كام${nameTag} (زي «معايا 150 جنيه» أو «بـ 350») وأنا هفصّلك تشكيلة على مقاسها بالظبط! 💰✨\nوكبداية سريعة، بص التشكيلة اللطيفة دي في حدود 200 جنيه:`,
           customBoxKey: b.customBoxKey,
-          suggestedIds: b.suggestedIds
+          suggestedIds: b.suggestedIds,
+          suggestedWeights: b.suggestedWeights
         };
       }
 
@@ -7078,7 +7214,7 @@
           : 'رسوم التوصيل: تُحدد مع المندوب عند الاستلام';
         return {
           replyText: `تشرفنا في أي وقت في فروعنا الثلاثة بالعاشر من رمضان${nameTag}! 📍\n\n1️⃣ ${b26.BranchName || b26.name}:\n• ${b26.Address || b26.address}\n• 📞 ${b26.Phone || b26.phones} | 📱 كاش: ${b26.VodafoneCash || b26.cash} | 🏦 إنستا باي: ${b26.InstaPay || b26.instapay}\n\n2️⃣ ${b18.BranchName || b18.name} (يشمل الكافيه والمشروبات ☕):\n• ${b18.Address || b18.address}\n• 📞 ${b18.Phone || b18.phones} | 📱 كاش: ${b18.VodafoneCash || b18.cash} | 🏦 إنستا باي: ${b18.InstaPay || b18.instapay}\n\n3️⃣ ${b31.BranchName || b31.name}:\n• ${b31.Address || b31.address}\n• 📞 ${b31.Phone || b31.phones} | 📱 كاش: ${b31.VodafoneCash || b31.cash} | 🏦 إنستا باي: ${b31.InstaPay || b31.instapay}\n\n🛵 ${deliveryFeeNote} — والتوصيل مجاني لأي طلب من ${freeThresh} ج.م وطالع 🎁`,
-          suggestedIds: getPopularItemsIds().slice(0, 4)
+          suggestedIds: padChefSuggestions(getPopularItemsIds().map(id => branchItems.find(i => i.id === id && isItemAvailable(i))).filter(Boolean), branchItems, 4, 4).map(i => i.id)
         };
       }
 
@@ -7247,97 +7383,11 @@
 
       const reqSeq = ++scAiRequestSeq;
       aiChatHistory.push({ role: 'user', text: q });
-      aiIsTyping = true;
-      renderAiMessages();
 
-      const activeBranchKey = resolveBranchKey(window.CURRENT_BRANCH || 'b26');
-      const activeBranchProfile = getActiveBranchProfile(activeBranchKey);
-      const branchItems = getActiveBranchItems().filter(i => isItemAvailable(i));
-      const cartSummary = buildChefCartSummaryPayload();
-      const firstName = getCustomerFirstName();
-      const chefPrompt = buildChefGeminiPrompt(activeBranchProfile, branchItems, cartSummary, firstName);
-      const targetApiUrl = (typeof getCloudApiUrl === 'function' ? getCloudApiUrl() : '') || API_URL;
-
-      let finalReply = null;
-
-      if (typeof navigator !== 'undefined' && navigator.onLine !== false && targetApiUrl) {
-        const controller = new AbortController();
-        scAiAbortController = controller;
-        const timeoutId = setTimeout(() => controller.abort(), 12000);
-        try {
-          const payload = {
-            action: 'askChef',
-            message: q,
-            branchId: activeBranchKey,
-            branchName: activeBranchProfile ? activeBranchProfile.name : '',
-            cartSummary,
-            customerName: firstName,
-            systemPrompt: chefPrompt,
-            prompt: chefPrompt,
-            menuItems: branchItems.slice(0, 250).map(it => ({
-              id: it.id,
-              name: it.name,
-              category: it.category,
-              price: it.price,
-              unitType: getItemUnitMode(it)
-            }))
-          };
-          const res = await fetch(targetApiUrl, {
-            method: 'POST',
-            redirect: 'follow',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload),
-            signal: controller.signal
-          });
-          if (res.ok) {
-            const rawText = await res.text();
-            let parsed = null;
-            try { parsed = JSON.parse(rawText); } catch (e) { parsed = null; }
-            if (parsed && parsed.ok !== false) {
-              let serverText = String(parsed.reply || parsed.replyText || parsed.answer || parsed.text || parsed.message || '').trim();
-              let serverIds = parsed.suggestedIds || parsed.recommendedIds || parsed.itemIds || null;
-              let serverWeights = parsed.suggestedWeights || null;
-
-              // لو رجع Gemini النص كـ JSON داخل replyText
-              if (serverText && serverText.startsWith('{') && serverText.endsWith('}')) {
-                try {
-                  const inner = JSON.parse(serverText);
-                  if (inner && (inner.reply || inner.replyText || inner.text)) {
-                    serverText = String(inner.reply || inner.replyText || inner.text).trim();
-                    if (!serverIds && Array.isArray(inner.suggestedIds)) serverIds = inner.suggestedIds;
-                    if (!serverWeights && inner.suggestedWeights) serverWeights = inner.suggestedWeights;
-                  }
-                } catch (e) {}
-              }
-
-              if (serverText) {
-                const localContext = getInstantAiReply(q);
-                const resolvedIds = extractSuggestedIdsFromAiReply(serverText, serverIds, branchItems, localContext);
-                finalReply = {
-                  replyText: serverText,
-                  suggestedIds: resolvedIds,
-                  suggestedWeights: serverWeights || (localContext ? localContext.suggestedWeights : null),
-                  customBoxKey: localContext ? localContext.customBoxKey : null,
-                  showRoyalStudioCta: Boolean(parsed.showRoyalStudioCta) || Boolean(localContext && localContext.showRoyalStudioCta)
-                };
-              }
-            }
-          }
-        } catch (e) {
-          finalReply = null;
-        } finally {
-          clearTimeout(timeoutId);
-          if (scAiAbortController === controller) scAiAbortController = null;
-        }
-      }
+      // استجابة فورية محلية (0ms) باللهجة المصرية مع دقة حسابية 100% للميزانية وعدد الأفراد وأصناف الفرع النشط فقط
+      const finalReply = getInstantAiReply(q);
 
       if (reqSeq !== scAiRequestSeq) return;
-
-      // خطة بديلة فورية بالمحرك المحلي في حالة انقطاع الإنترنت أو تعذر السيرفر
-      if (!finalReply) {
-        finalReply = getInstantAiReply(q);
-      }
-
       aiIsTyping = false;
       if (finalReply) {
         aiChatHistory.push({
@@ -8350,7 +8400,7 @@
       // ============================================================================
       // UPGRADE 1: Production PWA Install Prompt (Android + iOS Smart Install) & SW
       // ============================================================================
-      let scPwaDeferredPrompt = null;
+      let scPwaDeferredPrompt = window.__scDeferredInstallPrompt || null;
 
       function scIsIosDevice() {
         try {
@@ -8448,7 +8498,10 @@
       });
 
       function scInitIosInstallVisibility() {
-        if (scIsIosDevice() && !scIsStandalonePwa()) {
+        if ((window.__scDeferredInstallPrompt || scPwaDeferredPrompt || scIsIosDevice()) && !scIsStandalonePwa()) {
+          if (window.__scDeferredInstallPrompt && !scPwaDeferredPrompt) {
+            scPwaDeferredPrompt = window.__scDeferredInstallPrompt;
+          }
           scPwaSetInstallBtnVisible(true);
         }
       }
@@ -8460,12 +8513,14 @@
         try {
           e.preventDefault();
           scPwaDeferredPrompt = e;
+          window.__scDeferredInstallPrompt = e;
           scPwaSetInstallBtnVisible(true);
         } catch (err) {}
       });
 
       window.addEventListener('appinstalled', function () {
         scPwaDeferredPrompt = null;
+        window.__scDeferredInstallPrompt = null;
         scPwaSetInstallBtnVisible(false);
         if (typeof showToast === 'function') {
           showToast('✅ تم تثبيت تطبيق سويت سيتي 1999 على جهازك بنجاح!', false);
@@ -8473,10 +8528,11 @@
       });
 
       window.scPwaPromptInstall = async function () {
-        if (scPwaDeferredPrompt) {
+        const activePrompt = scPwaDeferredPrompt || window.__scDeferredInstallPrompt;
+        if (activePrompt) {
           try {
-            scPwaDeferredPrompt.prompt();
-            const choice = await scPwaDeferredPrompt.userChoice;
+            activePrompt.prompt();
+            const choice = await activePrompt.userChoice;
             if (choice && choice.outcome === 'accepted') {
               scPwaSetInstallBtnVisible(false);
             }
@@ -8484,6 +8540,7 @@
             scPwaSetInstallBtnVisible(false);
           } finally {
             scPwaDeferredPrompt = null;
+            window.__scDeferredInstallPrompt = null;
           }
           return;
         }
