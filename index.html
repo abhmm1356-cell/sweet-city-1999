@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
     (function () {
-      var SC_APP_VER = "5.0";
+      var SC_APP_VER = "200.0";
       try {
         var prevVer = localStorage.getItem("SC_APP_VER");
         if (prevVer !== SC_APP_VER) {
@@ -57,6 +57,7 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body, button, a, input, select, textarea { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    input, textarea, select, #searchInput { font-size: 16px !important; }
     @media (max-width: 1024px), (pointer: coarse) {
       input, textarea, select { font-size: 16px !important; }
     }
@@ -118,8 +119,6 @@
     .sc-hero-cover-wrap > img#uiHeaderBranchImg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center center;
       display: block !important;
       opacity: 1 !important;
       cursor: pointer;
@@ -204,7 +203,7 @@
     #searchInput {
       padding-top: 5px !important;
       padding-bottom: 5px !important;
-      font-size: 12px;
+      font-size: 16px !important;
     }
     @media (max-width: 1024px), (pointer: coarse) {
       input, textarea, select, #searchInput { font-size: 16px !important; }
@@ -1181,17 +1180,21 @@
     }
   </style>
   <script>
+    const BRANCH_HERO_PRIMARY_MAP = {
+      b26: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=200',
+      b18: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-18.jpg?v=200',
+      b31: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-31.jpg?v=200'
+    };
     const BRANCH_HERO_RELATIVE_MAP = {
-      b26: './branch-26.jpg',
-      b18: './branch-18.jpg',
-      b31: './branch-31.jpg'
+      b26: './branch-26.jpg?v=200',
+      b18: './branch-18.jpg?v=200',
+      b31: './branch-31.jpg?v=200'
     };
-    const BRANCH_HERO_PRIMARY_MAP = BRANCH_HERO_RELATIVE_MAP;
-    const BRANCH_GITHUB_FALLBACK_MAP = {
-      b26: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg',
-      b18: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-18.jpg',
-      b31: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-31.jpg'
-    };
+    const BRANCH_GITHUB_FALLBACK_MAP = BRANCH_HERO_PRIMARY_MAP;
+    const BRANCH_HERO_DEFAULT_CLS = 'w-full h-full object-cover object-center opacity-100 block cursor-pointer';
+    const BRANCH_HERO_LOGO_FALLBACK_CLS = 'w-full h-full object-contain object-center p-6 bg-[#0F0F0F] border border-[#D4AF37] opacity-100 block cursor-pointer';
+    const BRANCH_LIGHTBOX_DEFAULT_CLS = 'w-full max-h-[52vh] object-cover object-center opacity-100 block transition-opacity duration-200';
+    const BRANCH_LIGHTBOX_LOGO_FALLBACK_CLS = 'w-full h-[220px] max-h-[52vh] object-contain p-6 bg-[#0F0F0F] border border-[#D4AF37] opacity-100 block transition-opacity duration-200';
     window.BRANCH_HERO_PRIMARY_MAP = BRANCH_HERO_PRIMARY_MAP;
     window.BRANCH_HERO_RELATIVE_MAP = BRANCH_HERO_RELATIVE_MAP;
     window.BRANCH_GITHUB_FALLBACK_MAP = BRANCH_GITHUB_FALLBACK_MAP;
@@ -1223,23 +1226,20 @@
       if (!imgEl) return;
       const activeKey = resolveEarlyBranchKey(window.CURRENT_BRANCH);
       imgEl.alt = '';
-      imgEl.classList.remove('hidden');
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
-      imgEl.style.objectPosition = 'center center';
       if (!imgEl.dataset.fbStep) {
-        imgEl.dataset.fbStep = 'raw';
-        imgEl.src = BRANCH_GITHUB_FALLBACK_MAP[activeKey] || BRANCH_GITHUB_FALLBACK_MAP.b26;
+        imgEl.dataset.fbStep = 'rel';
+        imgEl.className = BRANCH_HERO_DEFAULT_CLS;
+        imgEl.style.objectPosition = 'center center';
+        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg?v=200';
         return;
       }
-      if (imgEl.dataset.fbStep === 'raw' && activeKey !== 'b26') {
-        imgEl.dataset.fbStep = 'rel26';
-        imgEl.src = BRANCH_HERO_RELATIVE_MAP.b26;
-        return;
-      }
-      if (imgEl.dataset.fbStep === 'rel26') {
-        imgEl.dataset.fbStep = 'raw26';
-        imgEl.src = BRANCH_GITHUB_FALLBACK_MAP.b26;
+      if (imgEl.dataset.fbStep === 'rel') {
+        imgEl.dataset.fbStep = 'logo';
+        imgEl.onerror = null;
+        imgEl.className = BRANCH_HERO_LOGO_FALLBACK_CLS;
+        imgEl.src = './logo.png?v=200';
         return;
       }
       imgEl.onerror = null;
@@ -1250,23 +1250,20 @@
       if (!imgEl) return;
       const activeKey = resolveEarlyBranchKey(window.CURRENT_BRANCH);
       imgEl.alt = '';
-      imgEl.classList.remove('hidden');
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
-      imgEl.style.objectPosition = 'center center';
       if (!imgEl.dataset.fbStep) {
-        imgEl.dataset.fbStep = 'raw';
-        imgEl.src = BRANCH_GITHUB_FALLBACK_MAP[activeKey] || BRANCH_GITHUB_FALLBACK_MAP.b26;
+        imgEl.dataset.fbStep = 'rel';
+        imgEl.className = BRANCH_LIGHTBOX_DEFAULT_CLS;
+        imgEl.style.objectPosition = 'center center';
+        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg?v=200';
         return;
       }
-      if (imgEl.dataset.fbStep === 'raw' && activeKey !== 'b26') {
-        imgEl.dataset.fbStep = 'rel26';
-        imgEl.src = BRANCH_HERO_RELATIVE_MAP.b26;
-        return;
-      }
-      if (imgEl.dataset.fbStep === 'rel26') {
-        imgEl.dataset.fbStep = 'raw26';
-        imgEl.src = BRANCH_GITHUB_FALLBACK_MAP.b26;
+      if (imgEl.dataset.fbStep === 'rel') {
+        imgEl.dataset.fbStep = 'logo';
+        imgEl.onerror = null;
+        imgEl.className = BRANCH_LIGHTBOX_LOGO_FALLBACK_CLS;
+        imgEl.src = './logo.png?v=200';
         return;
       }
       imgEl.onerror = null;
@@ -1289,9 +1286,9 @@
     <header class="card-surface relative">
       <!-- 1. صورة الغلاف النقية + قسم بيانات المتجر أسفلها بدون أي تداخل -->
       <div class="sc-cinematic-hero">
-        <div class="sc-hero-cover-wrap h-36 sm:h-48 overflow-hidden relative">
-          <img id="uiHeaderBranchImg" src="./branch-26.jpg" alt="" class="block w-full h-full object-cover opacity-100 cursor-pointer" style="object-position: center center;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
-          <div class="sc-hero-scrim bg-gradient-to-t from-[#0F0F0F] via-[#0F0F0F]/30 to-transparent"></div>
+        <div class="sc-hero-cover-wrap h-36 sm:h-48 overflow-hidden relative bg-[#0F0F0F]">
+          <img id="uiHeaderBranchImg" src="https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=200" alt="" class="w-full h-full object-cover object-center opacity-100 block cursor-pointer" style="object-position: center center;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
+          <div class="sc-hero-scrim bg-gradient-to-b from-[#0F0F0F]/20 via-[#0F0F0F]/45 to-[#0F0F0F]"></div>
           <div class="relative z-10 h-full p-2.5 flex items-start justify-end pointer-events-none">
             <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="pointer-events-auto sc-hero-zoom-btn">
               <span>🔍</span>
@@ -1303,7 +1300,7 @@
         <div class="mt-3 px-3 pb-3 flex flex-col gap-1.5 bg-[#0F0F0F]">
           <div class="flex items-center gap-2.5 min-w-0">
             <button type="button" id="scLogoBtn" title="شعار سويت سيتي 1999" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#d4af37]/80 bg-[#151515] flex flex-col items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95 overflow-hidden relative">
-              <img id="uiHeaderLogoImg" src="./logo.png" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
+              <img id="uiHeaderLogoImg" src="./logo.png?v=200" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
               <div id="uiHeaderLogoFallback" class="hidden flex-col items-center justify-center">
                 <span class="font-en text-xs font-black text-[#d4af37] leading-none tracking-wider">SC</span>
                 <span class="text-[7px] font-bold text-[#f5f0e6] mt-0.5 tracking-widest">1999</span>
@@ -1319,7 +1316,7 @@
                 <span class="text-stone-400">•</span>
                 <span class="text-[#ffe28a] font-extrabold whitespace-nowrap">⭐ 4.9</span>
                 <span class="text-stone-400">•</span>
-                <span class="text-white whitespace-nowrap"><span id="uiTotalItemsCount" class="font-black text-white">0</span> صنف طازج</span>
+                <span class="text-white whitespace-nowrap"><span id="uiTotalItemsCount" class="font-black text-white">5</span> صنف طازج</span>
               </p>
             </div>
           </div>
@@ -2213,8 +2210,8 @@
         <button type="button" onclick="closeBranchPhotoLightbox()" aria-label="إغلاق المعاينة" class="w-8 h-8 rounded-full bg-[#1c1912] hover:bg-[#2a2315] border border-[#d4af37]/45 text-[#f3d266] flex items-center justify-center text-base font-black cursor-pointer shrink-0">×</button>
       </div>
 
-      <div class="relative w-full rounded-2xl overflow-hidden border border-[#d4af37]/50 bg-[#110e09] min-h-[220px] max-h-[52vh] flex items-center justify-center">
-        <img id="lbBranchImg" src="./branch-26.jpg" alt="" class="block w-full max-h-[52vh] object-cover opacity-100 transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
+      <div class="relative w-full rounded-2xl overflow-hidden border border-[#d4af37]/50 bg-[#0F0F0F] min-h-[220px] max-h-[52vh] flex items-center justify-center">
+        <img id="lbBranchImg" src="https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=200" alt="" class="w-full max-h-[52vh] object-cover object-center opacity-100 block transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
       </div>
 
       <div class="p-3 rounded-2xl bg-[#14110b] border border-[#d4af37]/45 space-y-2 text-right">
@@ -2386,7 +2383,7 @@
         cash: '01070822845',
         InstaPay: '01090000421',
         instapay: '01090000421',
-        image: './branch-26.jpg',
+        image: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-26.jpg?v=200',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+مجاورة+26+أمام+مفارق+المجاورة+19',
         imagePosition: 'center center',
         HasDrinks: false,
@@ -2413,7 +2410,7 @@
         cash: '01040224226',
         InstaPay: '01060809671',
         instapay: '01060809671',
-        image: './branch-18.jpg',
+        image: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-18.jpg?v=200',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+18+مول+تن+بوينت',
         imagePosition: 'center center',
         HasDrinks: true,
@@ -2440,7 +2437,7 @@
         cash: '01040224226',
         InstaPay: '01090000421',
         instapay: '01090000421',
-        image: './branch-31.jpg',
+        image: 'https://abhmm1356-cell.github.io/sweet-city-1999/branch-31.jpg?v=200',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+31+سنتر+المجاورة',
         imagePosition: 'center center',
         HasDrinks: false,
@@ -2920,6 +2917,8 @@
           animate: Boolean(animateHeroFade),
           skipMenuRender: Boolean(branchOpts && branchOpts.skipMenuRender)
         });
+      } else if (typeof updateBranchItemsCounter === 'function') {
+        updateBranchItemsCounter();
       }
 
       const submitBtn = document.getElementById('cartSubmitBtn');
@@ -2964,9 +2963,9 @@
 
     function getBranchCoverImagePath(branchProfile) {
       const k = resolveBranchKey(branchProfile ? (branchProfile.key || branchProfile.id || window.CURRENT_BRANCH) : window.CURRENT_BRANCH);
-      if (k === 'b18') return BRANCH_HERO_RELATIVE_MAP.b18;
-      if (k === 'b31') return BRANCH_HERO_RELATIVE_MAP.b31;
-      return BRANCH_HERO_RELATIVE_MAP.b26;
+      if (k === 'b18') return BRANCH_HERO_PRIMARY_MAP.b18;
+      if (k === 'b31') return BRANCH_HERO_PRIMARY_MAP.b31;
+      return BRANCH_HERO_PRIMARY_MAP.b26;
     }
 
     function updateBranchHeroImage(branchProfile, animateFade) {
@@ -2976,7 +2975,7 @@
       const targetSrc = getBranchCoverImagePath(branchProfile);
       const targetPos = branchProfile.imagePosition || 'center center';
 
-      imgEl.classList.remove('hidden');
+      imgEl.className = BRANCH_HERO_DEFAULT_CLS;
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
       imgEl.alt = '';
@@ -2992,7 +2991,7 @@
       imgEl.style.objectPosition = targetPos;
       imgEl.onload = () => {
         imgEl.alt = '';
-        imgEl.classList.remove('hidden');
+        imgEl.className = BRANCH_HERO_DEFAULT_CLS;
         imgEl.style.display = 'block';
         imgEl.style.opacity = '1';
       };
@@ -3025,7 +3024,7 @@
       if (imgEl) {
         delete imgEl.dataset.fbStep;
         imgEl.alt = '';
-        imgEl.classList.remove('hidden');
+        imgEl.className = BRANCH_LIGHTBOX_DEFAULT_CLS;
         imgEl.style.display = 'block';
         imgEl.style.opacity = '1';
         imgEl.style.objectPosition = branch.imagePosition || 'center center';
@@ -3226,6 +3225,9 @@
       // 8. تطبيق الفلترة الذكية لقسم المشروبات والكافيه لحظياً (بدون مسح السلة)
       if (!isDrinksAllowedForBranch(key) && DRINK_CATEGORIES.includes(activeCategory)) {
         activeCategory = 'الكل';
+      }
+      if (typeof updateBranchItemsCounter === 'function') {
+        updateBranchItemsCounter();
       }
       if (!opts.skipMenuRender) {
         if (typeof renderCategories === 'function' && document.getElementById('categoriesBar')) {
@@ -3666,6 +3668,9 @@
               if (shouldRefreshMenu) {
                 initApp(prevRendered, { skipCustomerFormOverwrite: true, skipBranchSync: true });
               }
+              if (typeof updateBranchItemsCounter === 'function') {
+                updateBranchItemsCounter();
+              }
 
               const openCartEl = document.getElementById('cartModal');
               if (openCartEl && !openCartEl.classList.contains('hidden')) {
@@ -3677,6 +3682,8 @@
               if (!showNotification && shouldRefreshMenu && savedScrollY > 0) {
                 window.scrollTo(0, savedScrollY);
               }
+            } else if (typeof updateBranchItemsCounter === 'function') {
+              updateBranchItemsCounter();
             }
             if (showNotification && Array.isArray(data.items) && data.items.length > 0) {
               showToast('✅ تم سحب أحدث الأصناف والأسعار والفروع من Google Sheets بنجاح!', false);
@@ -4386,13 +4393,21 @@
       }
     })();
 
+    function updateBranchItemsCounter() {
+      const totalEl = document.getElementById('uiTotalItemsCount');
+      if (!totalEl) return 0;
+      const visibleItems = getActiveBranchItems();
+      const availableTotal = visibleItems.filter(i => isItemAvailable(i)).length;
+      totalEl.textContent = String(availableTotal);
+      return availableTotal;
+    }
+    window.updateBranchItemsCounter = updateBranchItemsCounter;
+
     function renderProducts(preserveCount) {
       sortRawById();
       const grid = document.getElementById('productsGrid');
       const visibleItems = getActiveBranchItems();
-      const availableTotal = visibleItems.filter(i => isItemAvailable(i)).length;
-      const totalEl = document.getElementById('uiTotalItemsCount');
-      if (totalEl) totalEl.textContent = availableTotal;
+      updateBranchItemsCounter();
       if (!grid) return;
 
       renderSpotlightCarousel();
@@ -4788,7 +4803,7 @@
 
     function computeLoyaltyBreakdown(subtotalAfterPromo) {
       const isEnabled = STORE_SETTINGS.loyaltyEnabled !== false;
-      const pointValue = Math.max(0.05, Number(Number(STORE_SETTINGS.loyaltyPointValue || 1).toFixed(2)));
+      const pointValue = Math.max(0.05, Number(Number(STORE_SETTINGS.loyaltyPointValue || 0.5).toFixed(2)));
       const minRedeem = Math.max(1, Math.floor(Number(STORE_SETTINGS.loyaltyMinRedeem || 10)));
       const availPts = Math.max(0, Math.floor(Number(LOYALTY_STATE.points) || 0));
       const fullEgpValue = Number((availPts * pointValue).toFixed(2));
@@ -5169,7 +5184,7 @@
           }
 
           if (isManual) {
-            const valEgp = Number((LOYALTY_STATE.points * (Number(STORE_SETTINGS.loyaltyPointValue) || 1)).toFixed(2));
+            const valEgp = Number((LOYALTY_STATE.points * (Number(STORE_SETTINGS.loyaltyPointValue) || 0.5)).toFixed(2));
             if (STORE_SETTINGS.loyaltyEnabled === false) {
               showToast('⏸️ برنامج الولاء متوقف مؤقتاً من الإدارة حالياً', true);
             } else if (LOYALTY_STATE.points > 0) {
@@ -6456,6 +6471,10 @@
     function quickAddFromAi(itemId, customWeight) {
       const item = RAW.find(i => i.id === itemId);
       if (!item || !isItemAvailable(item)) return;
+      if (!getItemBranchFlag(item, window.CURRENT_BRANCH)) {
+        showToast('⚠️ هذا الصنف غير متاح في الفرع المختار حالياً', true);
+        return;
+      }
       const mode = getItemUnitMode(item);
 
       if (mode === 'box' || mode === 'cup' || mode === 'piece') {
@@ -6565,7 +6584,7 @@
               <div class="text-[10px] font-black text-[#f3d266]">✨ اختيارات الشيف الطازجة — ضيفها لسلتك بضغطة:</div>
               ${m.suggestedIds.map(sid => {
                 const sItem = RAW.find(i => i.id === sid);
-                if (!sItem || !isItemAvailable(sItem)) return '';
+                if (!sItem || !isItemAvailable(sItem) || !getItemBranchFlag(sItem, window.CURRENT_BRANCH)) return '';
                 const sMode = getItemUnitMode(sItem);
                 const mappedW = (m.suggestedWeights && m.suggestedWeights[sid]) ? Number(m.suggestedWeights[sid]) : (sMode === 'weight' ? 0.5 : 1);
                 const weightArg = sMode === 'weight' ? mappedW : 1;
@@ -7100,8 +7119,12 @@
 
     function buildChefCartSummaryPayload() {
       const pricing = typeof computeCartPricingSummary === 'function' ? computeCartPricingSummary() : {
-        subtotal: 0, discount: 0, netItems: 0, deliveryFee: 0, total: 0
+        subtotal: 0, totalDiscount: 0, deliveryFee: 0, grandTotal: 0
       };
+      const resolvedDiscount = Number(pricing.totalDiscount !== undefined ? pricing.totalDiscount : (pricing.discount || 0)) || 0;
+      const resolvedTotal = Number(pricing.grandTotal !== undefined ? pricing.grandTotal : (pricing.total || 0)) || 0;
+      const resolvedSubtotal = Number(pricing.subtotal || 0) || 0;
+      const resolvedDeliveryFee = Number(pricing.deliveryFee || 0) || 0;
       const items = (Array.isArray(cart) ? cart : []).map(c => ({
         id: c.itemId,
         name: c.name,
@@ -7112,14 +7135,14 @@
       }));
       const summaryText = items.length === 0
         ? 'السلة فارغة حالياً'
-        : items.map(i => `${i.qty} × ${i.name}${i.weightLabel ? ` (${i.weightLabel})` : ''} = ${i.lineTotal} ج.م`).join(' | ') + ` — الإجمالي: ${pricing.total} ج.م`;
+        : items.map(i => `${i.qty} × ${i.name}${i.weightLabel ? ` (${i.weightLabel})` : ''} = ${i.lineTotal} ج.م`).join(' | ') + ` — الإجمالي: ${resolvedTotal} ج.م`;
       return {
         itemsCount: items.reduce((s, i) => s + Number(i.qty || 0), 0),
         items,
-        subtotal: pricing.subtotal,
-        discount: pricing.discount,
-        deliveryFee: pricing.deliveryFee,
-        total: pricing.total,
+        subtotal: resolvedSubtotal,
+        discount: resolvedDiscount,
+        deliveryFee: resolvedDeliveryFee,
+        total: resolvedTotal,
         summaryText
       };
     }
@@ -7214,7 +7237,7 @@
       const cartSummary = buildChefCartSummaryPayload();
       const firstName = getCustomerFirstName();
       const chefPrompt = buildChefGeminiPrompt(activeBranchProfile, branchItems, cartSummary, firstName);
-      const targetApiUrl = (typeof resolveActiveApiUrl === 'function' ? resolveActiveApiUrl() : '') || API_URL;
+      const targetApiUrl = (typeof getCloudApiUrl === 'function' ? getCloudApiUrl() : '') || API_URL;
 
       let finalReply = null;
 
@@ -8460,7 +8483,44 @@
               window.location.hostname === 'localhost' ||
               window.location.hostname === '127.0.0.1')
           ) {
-            navigator.serviceWorker.register('./sw.js').catch(function () {});
+            let scSwRefreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+              if (scSwRefreshing) return;
+              scSwRefreshing = true;
+              try {
+                if (!sessionStorage.getItem('sc_sw_v200_reloaded')) {
+                  sessionStorage.setItem('sc_sw_v200_reloaded', '1');
+                  window.location.reload();
+                }
+              } catch (e) {
+                window.location.reload();
+              }
+            });
+
+            navigator.serviceWorker.register('./sw.js?v=200').then(function (reg) {
+              if (!reg) return;
+              reg.addEventListener('updatefound', function () {
+                const newWorker = reg.installing;
+                if (!newWorker) return;
+                newWorker.addEventListener('statechange', function () {
+                  if (newWorker.state === 'activated' && navigator.serviceWorker.controller) {
+                    if (scSwRefreshing) return;
+                    scSwRefreshing = true;
+                    try {
+                      if (!sessionStorage.getItem('sc_sw_v200_reloaded')) {
+                        sessionStorage.setItem('sc_sw_v200_reloaded', '1');
+                        window.location.reload();
+                      }
+                    } catch (e) {
+                      window.location.reload();
+                    }
+                  }
+                });
+              });
+              if (typeof reg.update === 'function') {
+                reg.update().catch(function () {});
+              }
+            }).catch(function () {});
           }
         } catch (err) {}
       });
