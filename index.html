@@ -1652,11 +1652,12 @@
   <div id="cartModal" onclick="if(event.target===this) closeCartModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-1.5 sm:p-3 overflow-y-auto">
     <div class="card-surface w-full max-w-md max-h-[92vh] max-h-[92dvh] rounded-[22px] p-2.5 sm:p-3.5 border-2 border-[#d4af37] flex flex-col gap-1.5 shadow-2xl">
       <div class="shrink-0">
-        <div class="flex items-center justify-between pb-1.5 border-b border-[#d4af37]/25">
-          <h2 class="text-sm sm:text-base font-black text-[#e3b938]">🛒 سلة الطلبات وتأكيد الفاتورة</h2>
+        <div class="flex items-center justify-between gap-1.5 pb-1.5 border-b border-[#d4af37]/25">
+          <h2 class="text-xs sm:text-sm font-black text-[#e3b938] truncate">🛒 سلة الطلبات وتأكيد الفاتورة</h2>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="clearCartBtn" onclick="clearCart()" style="display:none;" class="items-center gap-1 px-2.5 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0">🗑️ إفراغ السلة</button>
-            <button type="button" onclick="closeCartModal()" class="w-7 h-7 rounded-full bg-[#1c1912] border border-[#d4af37]/30 text-stone-300 flex items-center justify-center text-sm font-bold cursor-pointer">×</button>
+            <button type="button" onclick="returnToMenuFromModal('cartModal')" class="px-2.5 py-1 rounded-lg bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 text-[10.5px] font-black cursor-pointer transition active:scale-95 whitespace-nowrap shrink-0">→ الرجوع للمنيو</button>
+            <button type="button" id="clearCartBtn" onclick="clearCart()" style="display:none;" class="items-center gap-1 px-2 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0">🗑️ إفراغ</button>
+            <button type="button" onclick="closeCartModal()" aria-label="إغلاق السلة" class="w-7 h-7 rounded-full bg-[#1c1912] border border-[#d4af37]/30 text-stone-300 flex items-center justify-center text-sm font-bold cursor-pointer">×</button>
           </div>
         </div>
       </div>
@@ -1897,10 +1898,11 @@
           </h3>
           <p class="text-[10px] text-stone-300/90 mt-0.5">مستشارك الذكي للترشيحات على قد ميزانيتك ومناسباتك مع الإضافة المباشرة للسلة</p>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex flex-wrap items-center justify-end gap-1 shrink-0 max-w-[175px] sm:max-w-none">
+          <button type="button" onclick="returnToMenuFromModal('aiModal')" class="px-2 py-1.5 rounded-xl bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 text-[10px] font-black whitespace-nowrap cursor-pointer transition active:scale-95">→ الرجوع للمنيو</button>
           <button type="button" id="aiAutoSpeakBtn" onclick="toggleAiAutoSpeak()" title="تفعيل أو إيقاف القراءة الصوتية لردود الشيف" class="px-2 py-1.5 rounded-xl bg-[#382b12] border border-[#f3d266] text-[#ffe89e] text-[10px] font-black cursor-pointer transition">🔊 صوت</button>
-          <button type="button" onclick="resetAiChat()" class="px-2.5 py-1.5 rounded-xl bg-[#262012] hover:bg-[#332b18] border border-[#d4af37]/50 text-[#f3d266] text-[10px] font-black cursor-pointer transition">جديدة 🔄</button>
-          <button type="button" onclick="closeAiModal()" class="w-8 h-8 rounded-full bg-stone-800 hover:bg-stone-700 text-white font-bold cursor-pointer">×</button>
+          <button type="button" onclick="resetAiChat()" class="px-2 py-1.5 rounded-xl bg-[#262012] hover:bg-[#332b18] border border-[#d4af37]/50 text-[#f3d266] text-[10px] font-black cursor-pointer transition">جديدة 🔄</button>
+          <button type="button" onclick="closeAiModal()" aria-label="إغلاق شيف سويت سيتي" class="w-7 h-7 rounded-full bg-stone-800 hover:bg-stone-700 text-white font-bold cursor-pointer flex items-center justify-center">×</button>
         </div>
       </div>
 
@@ -1936,7 +1938,10 @@
             </div>
             <p class="text-[10px] text-stone-300 mt-0.5">صمّم تورتتك الخاصة في 4 خطوات سلسة مع تسعير فوري مباشر</p>
           </div>
-          <button type="button" onclick="closeRoyalCakeStudio()" class="w-8 h-8 rounded-full bg-stone-900/90 hover:bg-stone-800 border border-[#d4af37]/40 text-white font-black cursor-pointer shrink-0">×</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="returnToMenuFromModal('royalCakeStudioModal')" class="px-2.5 py-1.5 rounded-xl bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 text-[11px] font-black flex items-center gap-1 shadow-md cursor-pointer transition active:scale-95 whitespace-nowrap">→ الرجوع للمنيو</button>
+            <button type="button" onclick="closeRoyalCakeStudio()" aria-label="إغلاق الاستوديو" class="w-8 h-8 rounded-full bg-stone-900/90 hover:bg-stone-800 border border-[#d4af37]/40 text-white font-black cursor-pointer shrink-0">×</button>
+          </div>
         </div>
 
         <!-- شريط التقدم التفاعلي -->
@@ -2074,12 +2079,13 @@
       </div>
 
       <!-- فوتر التحكم والتأكيد -->
-      <div class="shrink-0 p-3.5 sm:p-4 pt-2.5 border-t border-[#d4af37]/25 bg-[#100e0a]/95 space-y-2">
-        <div class="flex items-center gap-2">
-          <button type="button" id="rcsPrevBtn" onclick="royalStudioStepDelta(-1)" class="hidden px-4 py-2.5 rounded-xl bg-[#1c1811] hover:bg-[#272116] border border-[#d4af37]/40 text-[#f3d266] font-black text-xs cursor-pointer transition shrink-0">السابق</button>
-          <button type="button" id="rcsNextBtn" onclick="royalStudioStepDelta(1)" class="flex-1 py-2.5 px-4 rounded-xl gold-grad text-[#0d0d0d] font-black text-xs sm:text-sm shadow-lg cursor-pointer transition active:scale-[0.98]">الخطوة التالية ←</button>
-          <button type="button" id="rcsAddToCartBtn" onclick="addRoyalStudioCakeToCart()" class="hidden flex-1 py-2.5 px-4 rounded-xl gold-grad text-[#0d0d0d] font-black text-xs sm:text-sm shadow-[0_8px_24px_rgba(212,175,55,0.45)] cursor-pointer transition active:scale-[0.98]">
-            🛒 إضافة التورتة للسلة مباشرة — <span id="rcsFinalBtnPrice">300</span> ج.م
+      <div class="shrink-0 p-3 sm:p-4 pt-2.5 border-t border-[#d4af37]/25 bg-[#100e0a]/95 space-y-2">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="returnToMenuFromModal('royalCakeStudioModal')" class="px-2.5 sm:px-3 py-2.5 rounded-xl bg-[#1a160c] hover:bg-[#272116] border border-[#D4AF37]/65 text-[#D4AF37] font-black text-[11px] sm:text-xs cursor-pointer transition active:scale-95 shrink-0 whitespace-nowrap">→ الرجوع للمنيو</button>
+          <button type="button" id="rcsPrevBtn" onclick="royalStudioStepDelta(-1)" class="hidden px-3 sm:px-4 py-2.5 rounded-xl bg-[#1c1811] hover:bg-[#272116] border border-[#d4af37]/40 text-[#f3d266] font-black text-xs cursor-pointer transition shrink-0">السابق</button>
+          <button type="button" id="rcsNextBtn" onclick="royalStudioStepDelta(1)" class="flex-1 min-w-0 py-2.5 px-3 sm:px-4 rounded-xl gold-grad text-[#0d0d0d] font-black text-xs sm:text-sm shadow-lg cursor-pointer transition active:scale-[0.98]">الخطوة التالية ←</button>
+          <button type="button" id="rcsAddToCartBtn" onclick="addRoyalStudioCakeToCart()" class="hidden flex-1 min-w-0 py-2.5 px-2.5 sm:px-4 rounded-xl gold-grad text-[#0d0d0d] font-black text-[11px] sm:text-sm leading-tight shadow-[0_8px_24px_rgba(212,175,55,0.45)] cursor-pointer transition active:scale-[0.98]">
+            🛒 إضافة للسلة — <span id="rcsFinalBtnPrice">300</span> ج.م
           </button>
         </div>
       </div>
@@ -3025,12 +3031,14 @@
       if (!modal) return;
       syncLightboxWithBranch(getActiveBranchProfile());
       modal.classList.remove('hidden');
+      if (typeof scPushModalHistory === 'function') scPushModalHistory('branchPhotoLightboxModal');
     }
     window.openBranchPhotoLightbox = openBranchPhotoLightbox;
 
     function closeBranchPhotoLightbox() {
       const modal = document.getElementById('branchPhotoLightboxModal');
       if (modal) modal.classList.add('hidden');
+      if (typeof scPopModalHistoryOnUiClose === 'function') scPopModalHistoryOnUiClose();
     }
     window.closeBranchPhotoLightbox = closeBranchPhotoLightbox;
 
@@ -4994,6 +5002,117 @@
       });
     }
 
+    let _scHasPushedModalState = false;
+    let _scSuppressNextPop = 0;
+    let _scPendingHistoryBackTimer = null;
+    let _scClosingFromPopstate = false;
+
+    function scPushModalHistory(modalId) {
+      try {
+        if (_scPendingHistoryBackTimer) {
+          clearTimeout(_scPendingHistoryBackTimer);
+          _scPendingHistoryBackTimer = null;
+        }
+        if (!window.history || typeof window.history.pushState !== 'function') return;
+        const nextState = Object.assign({}, window.history.state || {}, { __scModalOpen: true, __scModalId: modalId });
+        if (_scHasPushedModalState) {
+          window.history.replaceState(nextState, '', window.location.pathname + window.location.search + window.location.hash);
+        } else {
+          window.history.pushState(nextState, '', window.location.pathname + window.location.search + window.location.hash);
+          _scHasPushedModalState = true;
+        }
+      } catch (err) {}
+    }
+    window.scPushModalHistory = scPushModalHistory;
+
+    function scPopModalHistoryOnUiClose() {
+      try {
+        if (_scClosingFromPopstate || !_scHasPushedModalState) return;
+        if (_scPendingHistoryBackTimer) clearTimeout(_scPendingHistoryBackTimer);
+        _scPendingHistoryBackTimer = setTimeout(function () {
+          _scPendingHistoryBackTimer = null;
+          if (!hasAnyOpenOverlayModal() && _scHasPushedModalState) {
+            _scSuppressNextPop++;
+            _scHasPushedModalState = false;
+            try {
+              window.history.back();
+            } catch (e) {
+              _scSuppressNextPop = Math.max(0, _scSuppressNextPop - 1);
+            }
+          }
+        }, 25);
+      } catch (err) {}
+    }
+    window.scPopModalHistoryOnUiClose = scPopModalHistoryOnUiClose;
+
+    function scCloseTopmostOpenModal() {
+      const checks = [
+        ['branchPhotoLightboxModal', closeBranchPhotoLightbox],
+        ['scIosInstallModal', window.scCloseIosInstallModal],
+        ['thankYouModal', closeThankYouModal],
+        ['promoOfferModal', closePromoOfferModal],
+        ['ordersModal', closeOrdersModal],
+        ['aiModal', closeAiModal],
+        ['cartModal', closeCartModal],
+        ['royalCakeStudioModal', closeRoyalCakeStudio]
+      ];
+      for (let i = 0; i < checks.length; i++) {
+        const el = document.getElementById(checks[i][0]);
+        if (el && !el.classList.contains('hidden')) {
+          if (typeof checks[i][1] === 'function') checks[i][1]();
+          else el.classList.add('hidden');
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function returnToMenuFromModal(modalId) {
+      if (modalId === 'royalCakeStudioModal') closeRoyalCakeStudio();
+      else if (modalId === 'cartModal') closeCartModal();
+      else if (modalId === 'aiModal') closeAiModal();
+      else if (modalId === 'ordersModal') closeOrdersModal();
+      else if (modalId === 'promoOfferModal') closePromoOfferModal();
+      else if (modalId === 'thankYouModal') closeThankYouModal();
+      else if (modalId === 'branchPhotoLightboxModal') closeBranchPhotoLightbox();
+      else if (modalId === 'scIosInstallModal' && typeof window.scCloseIosInstallModal === 'function') window.scCloseIosInstallModal();
+
+      if (typeof window.setActiveBottomTab === 'function') {
+        window.setActiveBottomTab('menu');
+      }
+      const menuPanel = document.getElementById('menuTabPanel');
+      if (menuPanel) {
+        menuPanel.classList.remove('hidden');
+        menuPanel.style.display = 'block';
+      }
+    }
+    window.returnToMenuFromModal = returnToMenuFromModal;
+
+    window.addEventListener('popstate', function () {
+      if (_scSuppressNextPop > 0) {
+        _scSuppressNextPop--;
+        return;
+      }
+      if (_scPendingHistoryBackTimer) {
+        clearTimeout(_scPendingHistoryBackTimer);
+        _scPendingHistoryBackTimer = null;
+      }
+      _scHasPushedModalState = false;
+      if (hasAnyOpenOverlayModal()) {
+        _scClosingFromPopstate = true;
+        try {
+          while (hasAnyOpenOverlayModal()) {
+            if (!scCloseTopmostOpenModal()) break;
+          }
+          if (typeof window.setActiveBottomTab === 'function') {
+            window.setActiveBottomTab('menu');
+          }
+        } finally {
+          _scClosingFromPopstate = false;
+        }
+      }
+    });
+
     function isOfferCompatibleWithBranch(offer, branchKey) {
       if (!offer || typeof offer !== 'object') return false;
       const scopeRaw = String(offer.branchScope || offer.BranchScope || 'ALL').trim().toUpperCase();
@@ -5055,12 +5174,14 @@
       }
       if (codeEl) codeEl.textContent = code;
       modal.classList.remove('hidden');
+      scPushModalHistory('promoOfferModal');
     }
 
     function closePromoOfferModal() {
       clearTimeout(_scPromoTimer);
       _scPromoTimer = null;
       document.getElementById('promoOfferModal')?.classList.add('hidden');
+      scPopModalHistoryOnUiClose();
     }
     window.closePromoOfferModal = closePromoOfferModal;
 
@@ -5310,6 +5431,7 @@
       renderZonesDropdown();
       renderCart();
       document.getElementById('cartModal')?.classList.remove('hidden');
+      scPushModalHistory('cartModal');
       if (SC_PENDING_PROMO_CODE && !APPLIED_PROMO && getCartSubtotal() > 0) {
         const promoInp = document.getElementById('promoCodeInput');
         if (promoInp) promoInp.value = SC_PENDING_PROMO_CODE;
@@ -5336,6 +5458,7 @@
       }
       saveCustomerInfoToLocal();
       document.getElementById('cartModal')?.classList.add('hidden');
+      scPopModalHistoryOnUiClose();
     }
 
     function getEffectiveZoneFee() {
@@ -6028,6 +6151,7 @@
         if (tyInvoiceEl) tyInvoiceEl.textContent = msg;
         if (tyWaBtn) tyWaBtn.href = waUrl;
         document.getElementById('thankYouModal')?.classList.remove('hidden');
+        scPushModalHistory('thankYouModal');
 
         // 1) إرسال الطلب للسيرفر (keepalive POST) فوراً برقم التتبع #SC-... قبل فتح واتساب
         sendKeepaliveServerPost({ action: 'newOrder', order: orderPayload }).then(res => {
@@ -6085,6 +6209,7 @@
 
     function closeThankYouModal() {
       document.getElementById('thankYouModal')?.classList.add('hidden');
+      scPopModalHistoryOnUiClose();
     }
 
     function copyLastInvoiceText() {
@@ -6451,6 +6576,7 @@
       }
       renderAiMessages();
       document.getElementById('aiModal')?.classList.remove('hidden');
+      scPushModalHistory('aiModal');
     }
 
     function closeAiModal() {
@@ -6466,6 +6592,7 @@
         updateVoiceMicUI(false);
       }
       document.getElementById('aiModal')?.classList.add('hidden');
+      scPopModalHistoryOnUiClose();
     }
 
     function isAiBoxItem(item) {
@@ -7325,10 +7452,12 @@
         }
       }
       document.getElementById('ordersModal')?.classList.remove('hidden');
+      scPushModalHistory('ordersModal');
     }
 
     function closeOrdersModal() {
       document.getElementById('ordersModal')?.classList.add('hidden');
+      scPopModalHistoryOnUiClose();
     }
 
     function shareMenu() {
@@ -7733,6 +7862,7 @@
       if (typeof window.setActiveBottomTab === 'function') {
         window.setActiveBottomTab('cake');
       }
+      scPushModalHistory('royalCakeStudioModal');
     }
 
     function closeRoyalCakeStudio() {
@@ -7741,6 +7871,7 @@
       if (typeof window.setActiveBottomTab === 'function') {
         window.setActiveBottomTab('menu');
       }
+      scPopModalHistoryOnUiClose();
     }
 
     function royalStudioGoStep(stepNum) {
@@ -8370,11 +8501,13 @@
         if (safariArrowHint) safariArrowHint.classList.toggle('hidden', !isNativeSafari);
         if (copyBtn) copyBtn.innerHTML = '<span>📋 نسخ رابط المنيو</span>';
         modal.classList.remove('hidden');
+        if (typeof window.scPushModalHistory === 'function') window.scPushModalHistory('scIosInstallModal');
       };
 
       window.scCloseIosInstallModal = function () {
         const modal = document.getElementById('scIosInstallModal');
         if (modal) modal.classList.add('hidden');
+        if (typeof window.scPopModalHistoryOnUiClose === 'function') window.scPopModalHistoryOnUiClose();
       };
 
       window.scCopyIosMenuUrl = function () {
