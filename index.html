@@ -106,7 +106,7 @@
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       background-color: #0F0F0F;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.72);
     }
@@ -114,20 +114,18 @@
       position: relative;
       width: 100%;
       overflow: hidden;
-      background-color: #151515;
+      background-color: #0F0F0F;
     }
     .sc-hero-cover-wrap > img#uiHeaderBranchImg {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block !important;
       opacity: 1 !important;
       cursor: pointer;
     }
-    .sc-hero-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
+    .sc-hero-bottom-gradient {
+      background-image: linear-gradient(to top, #0F0F0F 0%, rgba(15, 15, 15, 0.92) 48%, rgba(15, 15, 15, 0) 100%);
     }
     .sc-header-photo-fallback {
       position: absolute;
@@ -1196,12 +1194,30 @@
       b31: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-31.jpg'
     };
     const BRANCH_GITHUB_FALLBACK_MAP = BRANCH_HERO_PRIMARY_MAP;
-    const BRANCH_HERO_DEFAULT_CLS = 'object-cover w-full h-full object-center opacity-100 block cursor-pointer';
-    const BRANCH_LIGHTBOX_DEFAULT_CLS = 'w-full max-h-[52vh] object-cover object-center opacity-100 block transition-opacity duration-200';
+    const BRANCH_HERO_POSITION_CLS_MAP = {
+      b26: 'object-[center_28%]',
+      b18: 'object-[center_45%]',
+      b31: 'object-top'
+    };
+    const BRANCH_HERO_POSITION_CSS_MAP = {
+      b26: 'center 28%',
+      b18: 'center 45%',
+      b31: 'center top'
+    };
+    function getBranchHeroImgClass(branchKey) {
+      const k = resolveEarlyBranchKey(branchKey);
+      const posCls = BRANCH_HERO_POSITION_CLS_MAP[k] || 'object-[center_28%]';
+      return `absolute inset-0 w-full h-full object-cover ${posCls} opacity-100 block cursor-pointer`;
+    }
+    const BRANCH_HERO_DEFAULT_CLS = getBranchHeroImgClass('b26');
+    const BRANCH_LIGHTBOX_DEFAULT_CLS = 'w-full max-h-[52vh] object-contain object-top opacity-100 block transition-opacity duration-200';
     window.BRANCH_HERO_PRIMARY_MAP = BRANCH_HERO_PRIMARY_MAP;
     window.BRANCH_HERO_RELATIVE_MAP = BRANCH_HERO_RELATIVE_MAP;
     window.BRANCH_HERO_MASTER_MAP = BRANCH_HERO_MASTER_MAP;
     window.BRANCH_GITHUB_FALLBACK_MAP = BRANCH_GITHUB_FALLBACK_MAP;
+    window.BRANCH_HERO_POSITION_CLS_MAP = BRANCH_HERO_POSITION_CLS_MAP;
+    window.BRANCH_HERO_POSITION_CSS_MAP = BRANCH_HERO_POSITION_CSS_MAP;
+    window.getBranchHeroImgClass = getBranchHeroImgClass;
 
     function resolveEarlyBranchKey(branchVal) {
       const k = String(branchVal || window.CURRENT_BRANCH || 'b26').trim().toLowerCase().replace(/[\s-]+/g, '_');
@@ -1232,8 +1248,8 @@
       imgEl.alt = '';
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
-      imgEl.className = BRANCH_HERO_DEFAULT_CLS;
-      imgEl.style.objectPosition = 'center center';
+      imgEl.className = getBranchHeroImgClass(activeKey);
+      imgEl.style.objectPosition = BRANCH_HERO_POSITION_CSS_MAP[activeKey] || 'center 28%';
       if (!imgEl.dataset.fbStep) {
         imgEl.dataset.fbStep = 'rel';
         imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
@@ -1256,7 +1272,7 @@
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
       imgEl.className = BRANCH_LIGHTBOX_DEFAULT_CLS;
-      imgEl.style.objectPosition = 'center center';
+      imgEl.style.objectPosition = 'top center';
       if (!imgEl.dataset.fbStep) {
         imgEl.dataset.fbStep = 'rel';
         imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
@@ -1286,46 +1302,44 @@
   <!-- الرأس والواجهة الرئيسية للمنيو بمقاسات مدمجة متناسقة لإظهار الأصناف فوراً -->
   <div class="max-w-lg mx-auto px-2.5 pt-1">
     <header class="card-surface relative">
-      <!-- 1. صورة الغلاف النقية + قسم بيانات المتجر أسفلها بدون أي تداخل -->
+      <!-- 1. صورة الغلاف الكاملة بملء العرض + تدرج سفلي محصور خلف الشعار وبيانات المتجر -->
       <div class="sc-cinematic-hero">
-        <div class="sc-hero-cover-wrap h-36 sm:h-48 overflow-hidden relative bg-[#0F0F0F]">
-          <img id="uiHeaderBranchImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg" alt="" class="object-cover w-full h-full object-center opacity-100 block cursor-pointer" style="object-position: center center;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
-          <div class="sc-hero-scrim bg-gradient-to-b from-[#0F0F0F]/20 via-[#0F0F0F]/45 to-[#0F0F0F]"></div>
-          <div class="relative z-10 h-full p-2.5 flex items-start justify-end pointer-events-none">
-            <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="pointer-events-auto sc-hero-zoom-btn">
-              <span>🔍</span>
-              <span>تكبير</span>
-            </button>
-          </div>
-        </div>
+        <div class="sc-hero-cover-wrap w-full h-72 sm:h-80 relative overflow-hidden bg-[#0F0F0F] flex flex-col justify-end">
+          <img id="uiHeaderBranchImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-[center_28%] opacity-100 block cursor-pointer" style="object-position: center 28%;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
+          <div class="sc-hero-bottom-gradient absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#0F0F0F] via-[#0F0F0F]/92 to-transparent pointer-events-none z-[2]"></div>
+          <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="sc-hero-zoom-btn absolute top-2.5 left-2.5 z-20">
+            <span>🔍</span>
+            <span>تكبير</span>
+          </button>
 
-        <div class="mt-3 px-3 pb-3 flex flex-col gap-1.5 bg-[#0F0F0F]">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <button type="button" id="scLogoBtn" title="شعار سويت سيتي 1999" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#d4af37]/80 bg-[#151515] flex flex-col items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95 overflow-hidden relative">
-              <img id="uiHeaderLogoImg" src="./logo.png?v=200" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
-              <div id="uiHeaderLogoFallback" class="hidden flex-col items-center justify-center">
-                <span class="font-en text-xs font-black text-[#d4af37] leading-none tracking-wider">SC</span>
-                <span class="text-[7px] font-bold text-[#f5f0e6] mt-0.5 tracking-widest">1999</span>
+          <div class="relative z-10 px-3 pb-2.5 pt-2 flex flex-col gap-1 pointer-events-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" id="scLogoBtn" title="شعار سويت سيتي 1999" class="pointer-events-auto w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#D4AF37] bg-[#0F0F0F] flex flex-col items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95 overflow-hidden relative">
+                <img id="uiHeaderLogoImg" src="./logo.png?v=200" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
+                <div id="uiHeaderLogoFallback" class="hidden flex-col items-center justify-center">
+                  <span class="font-en text-xs font-black text-[#D4AF37] leading-none tracking-wider">SC</span>
+                  <span class="text-[7px] font-bold text-[#f5f0e6] mt-0.5 tracking-widest">1999</span>
+                </div>
+              </button>
+              <div class="min-w-0 flex-1 text-right">
+                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                  <h1 class="text-[15px] sm:text-[18px] font-black sc-hero-gold-title leading-snug">حلواني ومخبز سويت سيتي</h1>
+                  <span id="uiHeaderBranchBadge" class="text-[10.5px] sm:text-xs font-bold text-[#ffe58f] whitespace-nowrap">فرع الـ 26 • منذ 1999</span>
+                </div>
+                <p class="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] sm:text-[11px] font-bold text-white leading-snug" style="text-shadow: 0 1px 4px rgba(0,0,0,0.85);">
+                  <span id="uiOpenStatus" class="text-emerald-300 font-bold whitespace-nowrap">🟢 متاح للتحضير</span>
+                  <span class="text-stone-400">•</span>
+                  <span class="text-[#ffe28a] font-extrabold whitespace-nowrap">⭐ 4.9</span>
+                  <span class="text-stone-400">•</span>
+                  <span class="text-white whitespace-nowrap"><span id="uiTotalItemsCount" class="font-black text-white">5</span> صنف طازج</span>
+                </p>
               </div>
-            </button>
-            <div class="min-w-0 flex-1 text-right">
-              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
-                <h1 class="text-[15px] sm:text-[18px] font-black sc-hero-gold-title leading-snug">حلواني ومخبز سويت سيتي</h1>
-                <span id="uiHeaderBranchBadge" class="text-[10.5px] sm:text-xs font-bold text-[#ffe58f] whitespace-nowrap">فرع الـ 26 • منذ 1999</span>
-              </div>
-              <p class="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] sm:text-[11px] font-bold text-white leading-snug">
-                <span id="uiOpenStatus" class="text-emerald-300 font-bold whitespace-nowrap">🟢 متاح للتحضير</span>
-                <span class="text-stone-400">•</span>
-                <span class="text-[#ffe28a] font-extrabold whitespace-nowrap">⭐ 4.9</span>
-                <span class="text-stone-400">•</span>
-                <span class="text-white whitespace-nowrap"><span id="uiTotalItemsCount" class="font-black text-white">5</span> صنف طازج</span>
-              </p>
             </div>
-          </div>
 
-          <div class="flex items-start gap-1.5 min-w-0 pt-1 border-t border-white/10">
-            <span class="text-[11px] leading-snug shrink-0">📍</span>
-            <p id="uiAddress" class="font-bold text-stone-200 min-w-0 text-[11px] leading-snug">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</p>
+            <div class="flex items-start gap-1.5 min-w-0 pt-1 border-t border-[#D4AF37]/30">
+              <span class="text-[11px] leading-snug shrink-0">📍</span>
+              <p id="uiAddress" class="font-bold text-stone-100 min-w-0 text-[11px] leading-snug" style="text-shadow: 0 1px 4px rgba(0,0,0,0.85);">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</p>
+            </div>
           </div>
         </div>
       </div>
@@ -2213,7 +2227,7 @@
       </div>
 
       <div class="relative w-full rounded-2xl overflow-hidden border border-[#d4af37]/50 bg-[#0F0F0F] min-h-[220px] max-h-[52vh] flex items-center justify-center">
-        <img id="lbBranchImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg" alt="" class="w-full max-h-[52vh] object-cover object-center opacity-100 block transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
+        <img id="lbBranchImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg" alt="" class="w-full max-h-[52vh] object-contain object-top opacity-100 block transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
       </div>
 
       <div class="p-3 rounded-2xl bg-[#14110b] border border-[#d4af37]/45 space-y-2 text-right">
@@ -2387,7 +2401,7 @@
         instapay: '01090000421',
         image: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+مجاورة+26+أمام+مفارق+المجاورة+19',
-        imagePosition: 'center center',
+        imagePosition: 'center 28%',
         HasDrinks: false,
         hasDrinks: false,
         Status: 'Open',
@@ -2414,7 +2428,7 @@
         instapay: '01060809671',
         image: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-18.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+18+مول+تن+بوينت',
-        imagePosition: 'center center',
+        imagePosition: 'center 45%',
         HasDrinks: true,
         hasDrinks: true,
         Status: 'Open',
@@ -2441,7 +2455,7 @@
         instapay: '01090000421',
         image: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-31.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+31+سنتر+المجاورة',
-        imagePosition: 'center center',
+        imagePosition: 'center top',
         HasDrinks: false,
         hasDrinks: false,
         Status: 'Open',
@@ -2974,10 +2988,12 @@
       const imgEl = document.getElementById('uiHeaderBranchImg');
       if (!imgEl || !branchProfile) return;
 
+      const activeKey = resolveBranchKey(branchProfile.key || branchProfile.id || window.CURRENT_BRANCH);
       const targetSrc = getBranchCoverImagePath(branchProfile);
-      const targetPos = branchProfile.imagePosition || 'center center';
+      const targetCls = getBranchHeroImgClass(activeKey);
+      const targetPos = BRANCH_HERO_POSITION_CSS_MAP[activeKey] || branchProfile.imagePosition || 'center 28%';
 
-      imgEl.className = BRANCH_HERO_DEFAULT_CLS;
+      imgEl.className = targetCls;
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
       imgEl.alt = '';
@@ -2993,7 +3009,8 @@
       imgEl.style.objectPosition = targetPos;
       imgEl.onload = () => {
         imgEl.alt = '';
-        imgEl.className = BRANCH_HERO_DEFAULT_CLS;
+        imgEl.className = getBranchHeroImgClass(activeKey);
+        imgEl.style.objectPosition = targetPos;
         imgEl.style.display = 'block';
         imgEl.style.opacity = '1';
       };
@@ -3029,7 +3046,7 @@
         imgEl.className = BRANCH_LIGHTBOX_DEFAULT_CLS;
         imgEl.style.display = 'block';
         imgEl.style.opacity = '1';
-        imgEl.style.objectPosition = branch.imagePosition || 'center center';
+        imgEl.style.objectPosition = 'top center';
         imgEl.onerror = function () { handleLightboxImgError(this); };
         imgEl.src = getBranchCoverImagePath(branch);
       }
@@ -5948,9 +5965,6 @@
           .filter(u => /^https?:\/\//i.test(u));
         const customImageUrl = customCakeUrls[0] || '';
 
-        // 1) فتح واتساب فوراً في كسر من الثانية (0ms) قبل أي طلب سيرفر
-        launchWhatsAppInstant(waUrl);
-
         const redeemedPoints = Math.max(0, Math.floor(Number(loyaltyInfo && loyaltyInfo.redeemPoints) || 0));
         const loyaltyDiscount = Math.max(0, Number(loyaltyInfo && loyaltyInfo.redeemDiscount) || 0);
 
@@ -6006,12 +6020,15 @@
         if (tyWaBtn) tyWaBtn.href = waUrl;
         document.getElementById('thankYouModal')?.classList.remove('hidden');
 
-        // 2) إرسال الطلب للسيرفر في الخلفية بدون إضافة نقاط تلقائية من واجهة العميل
+        // 1) إرسال الطلب للسيرفر (keepalive POST) فوراً برقم التتبع #SC-... قبل فتح واتساب
         sendKeepaliveServerPost({ action: 'newOrder', order: orderPayload }).then(res => {
           if (res && res.ok === true && !res.error && aiNoteBox) {
             aiNoteBox.textContent = `شكراً جزيلاً لك يا ${name} 🌹 على طلبك من مخبز سويت سيتي 1999! تم تسجيل طلبك رقم #${newOrderId} في النظام بنجاح وإرسال الفاتورة عبر واتساب. ✨🥐🎂`;
           }
         });
+
+        // 2) فتح واتساب فوراً ضمن نفس ضغطة العميل بدون أي حظر من المتصفح
+        launchWhatsAppInstant(waUrl);
 
         // خصم النقاط المستبدلة فقط بعد 800ms مع earnedPoints: 0؛ وعند redeemedPoints === 0 لا يتم استدعاء registerOrderLoyalty نهائياً
         if (redeemedPoints > 0) {
