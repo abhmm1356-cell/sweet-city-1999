@@ -661,8 +661,23 @@
       -webkit-backface-visibility: hidden;
       will-change: transform;
     }
-    #cartModal, #ordersModal, #aiModal, #thankYouModal, #scIosInstallModal, #royalCakeStudioModal {
+    #promoOfferModal {
+      z-index: 1050 !important;
+    }
+    #ordersModal, #scIosInstallModal {
       z-index: 1100 !important;
+    }
+    #aiModal {
+      z-index: 1110 !important;
+    }
+    #royalCakeStudioModal {
+      z-index: 1120 !important;
+    }
+    #cartModal {
+      z-index: 1130 !important;
+    }
+    #thankYouModal {
+      z-index: 1140 !important;
     }
     #cartModal:not(.hidden) > div,
     #ordersModal:not(.hidden) > div,
@@ -6398,41 +6413,117 @@
 
     let scSpeakSessionId = 0;
     let scSpeakDelayTimer = null;
-    let scCachedArVoice = null;
-    let scActiveChefAudio = null;
+    let scChefAudioPlayer = null;
     let scChefSpeakAbortController = null;
     let scChefAudioCtx = null;
+    let scChefAudioUnlocked = false;
+    let scIsChefPlayingAudio = false;
+    let scActiveSpeakBtnIdx = null;
     const scChefAudioCache = new Map();
+    const scChefAudioPrefetchPromises = new Map();
+
+    function getChefAudioPlayer() {
+      if (!scChefAudioPlayer) {
+        scChefAudioPlayer = new Audio();
+        scChefAudioPlayer.preload = 'auto';
+        scChefAudioPlayer.playsInline = true;
+      }
+      return scChefAudioPlayer;
+    }
+
+    function setChefVoiceLoadingUI(isLoading, msgIdx) {
+      const autoBtn = document.getElementById('aiAutoSpeakBtn');
+      if (autoBtn) {
+        if (isLoading) {
+          autoBtn.textContent = '⏳ جاري التحدث...';
+          autoBtn.classList.remove('bg-[#161616]', 'border-[#D4AF37]/35', 'text-stone-400');
+          autoBtn.classList.add('bg-[#241c0d]', 'border-[#D4AF37]', 'text-[#D4AF37]', 'animate-pulse', 'shadow-[0_0_12px_rgba(212,175,55,0.55)]');
+        } else {
+          autoBtn.classList.remove('animate-pulse', 'shadow-[0_0_12px_rgba(212,175,55,0.55)]', 'border-[#D4AF37]');
+          autoBtn.textContent = aiAutoSpeakEnabled ? '🔊 صوت' : '🔇 كتم';
+          if (aiAutoSpeakEnabled) {
+            autoBtn.classList.remove('bg-[#161616]', 'border-[#D4AF37]/35', 'text-stone-400');
+            autoBtn.classList.add('bg-[#241c0d]', 'border-[#D4AF37]/75', 'text-[#D4AF37]');
+          } else {
+            autoBtn.classList.remove('bg-[#241c0d]', 'border-[#D4AF37]/75', 'text-[#D4AF37]');
+            autoBtn.classList.add('bg-[#161616]', 'border-[#D4AF37]/35', 'text-stone-400');
+          }
+        }
+      }
+
+      if (scActiveSpeakBtnIdx !== null && scActiveSpeakBtnIdx !== undefined) {
+        const prevBtn = document.getElementById('aiMsgSpeakBtn_' + scActiveSpeakBtnIdx);
+        if (prevBtn) {
+          prevBtn.textContent = '🔊';
+          prevBtn.classList.remove('animate-pulse', 'border-[#D4AF37]', 'shadow-[0_0_10px_rgba(212,175,55,0.55)]');
+        }
+      }
+
+      if (isLoading && msgIdx !== null && msgIdx !== undefined) {
+        scActiveSpeakBtnIdx = msgIdx;
+        const curBtn = document.getElementById('aiMsgSpeakBtn_' + msgIdx);
+        if (curBtn) {
+          curBtn.textContent = '⏳';
+          curBtn.classList.add('animate-pulse', 'border-[#D4AF37]', 'shadow-[0_0_10px_rgba(212,175,55,0.55)]');
+        }
+      } else if (!isLoading) {
+        scActiveSpeakBtnIdx = null;
+      }
+    }
 
     function unlockChefAudioPlayback() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!scChefAudioCtx) {
-          scChefAudioCtx = new AudioCtx();
+        if (AudioCtx) {
+          if (!scChefAudioCtx) {
+            scChefAudioCtx = new AudioCtx();
+          }
+          if (scChefAudioCtx.state === 'suspended' && typeof scChefAudioCtx.resume === 'function') {
+            scChefAudioCtx.resume().catch(() => {});
+          }
+          const buf = scChefAudioCtx.createBuffer(1, 1, 22050);
+          const src = scChefAudioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(scChefAudioCtx.destination);
+          if (typeof src.start === 'function') src.start(0);
         }
-        if (scChefAudioCtx.state === 'suspended' && typeof scChefAudioCtx.resume === 'function') {
-          scChefAudioCtx.resume().catch(() => {});
+        const player = getChefAudioPlayer();
+        if (!scChefAudioUnlocked && !scIsChefPlayingAudio && player.paused) {
+          scChefAudioUnlocked = true;
+          const silentWav = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+          player.muted = true;
+          player.src = silentWav;
+          const unlockPromise = player.play();
+          if (unlockPromise && typeof unlockPromise.then === 'function') {
+            unlockPromise.then(() => {
+              if (!scIsChefPlayingAudio) {
+                try {
+                  player.pause();
+                  player.currentTime = 0;
+                  player.muted = false;
+                } catch (e) {}
+              }
+            }).catch(() => {
+              player.muted = false;
+              scChefAudioUnlocked = false;
+            });
+          } else {
+            player.muted = false;
+          }
         }
-        const buf = scChefAudioCtx.createBuffer(1, 1, 22050);
-        const src = scChefAudioCtx.createBufferSource();
-        src.buffer = buf;
-        src.connect(scChefAudioCtx.destination);
-        if (typeof src.start === 'function') src.start(0);
       } catch (e) {}
     }
 
     function stopChefAudioElement() {
-      if (scActiveChefAudio) {
+      scIsChefPlayingAudio = false;
+      if (scChefAudioPlayer) {
         try {
-          scActiveChefAudio.onended = null;
-          scActiveChefAudio.onerror = null;
-          scActiveChefAudio.pause();
-          scActiveChefAudio.currentTime = 0;
-          scActiveChefAudio.removeAttribute('src');
-          if (typeof scActiveChefAudio.load === 'function') scActiveChefAudio.load();
+          scChefAudioPlayer.onended = null;
+          scChefAudioPlayer.onerror = null;
+          scChefAudioPlayer.pause();
+          scChefAudioPlayer.currentTime = 0;
+          scChefAudioPlayer.muted = false;
         } catch (e) {}
-        scActiveChefAudio = null;
       }
     }
 
@@ -6444,54 +6535,8 @@
         scChefSpeakAbortController = null;
       }
       stopChefAudioElement();
-      window.__scActiveUtterance = null;
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (e) {}
+      setChefVoiceLoadingUI(false);
     }
-
-    function resolveArabicChefVoice() {
-      try {
-        if (!('speechSynthesis' in window) || !window.speechSynthesis.getVoices) return null;
-        const voices = window.speechSynthesis.getVoices();
-        if (!Array.isArray(voices) || voices.length === 0) return scCachedArVoice;
-
-        const arabicVoices = voices.filter(v => /^ar(?:[-_]|$)/i.test(String(v.lang || '')) || /(arabic|العربية|salma|hoda|laila|tariq|tarik|maged|shakir|zeina|mariam)/i.test(String(v.name || '')));
-        if (arabicVoices.length === 0) return null;
-
-        const scoreVoice = (v) => {
-          const name = String(v.name || '');
-          const lang = String(v.lang || '');
-          let score = 0;
-          if (/microsoft.*salma|\bsalma\b|سلمى/i.test(name)) score += 1000;
-          else if (/microsoft.*hoda|\bhoda\b|هدى/i.test(name)) score += 900;
-          else if (/google\s*(?:العربية|arabic)/i.test(name)) score += 800;
-          else if (/\blaila\b|ليلى/i.test(name)) score += 700;
-          else if (/\b(?:tariq|tarik)\b|طارق/i.test(name)) score += 600;
-          if (/^ar[-_]EG$/i.test(lang)) score += 400;
-          else if (/^ar[-_]SA$/i.test(lang)) score += 300;
-          else if (/^ar/i.test(lang)) score += 200;
-          if (/(natural|neural|online|enhanced|premium|wavenet|siri)/i.test(name)) score += 25;
-          if (v.localService === false) score += 8;
-          return score;
-        };
-
-        arabicVoices.sort((a, b) => scoreVoice(b) - scoreVoice(a));
-        scCachedArVoice = arabicVoices[0] || null;
-        return scCachedArVoice;
-      } catch (e) {
-        return null;
-      }
-    }
-    try {
-      if ('speechSynthesis' in window) {
-        resolveArabicChefVoice();
-        window.speechSynthesis.onvoiceschanged = resolveArabicChefVoice;
-        if (typeof window.speechSynthesis.addEventListener === 'function') {
-          window.speechSynthesis.addEventListener('voiceschanged', resolveArabicChefVoice);
-        }
-      }
-    } catch (e) {}
 
     function cleanChefTextForSpeech(rawText) {
       return String(rawText || '')
@@ -6515,118 +6560,22 @@
         .trim();
     }
 
-    function splitChefTextIntoSentences(rawText) {
-      const normalized = cleanChefTextForSpeech(rawText);
-      if (!normalized) return [];
-
-      const rawSegments = normalized
-        .split(/\s*[.!?؟،,;؛]+\s*/)
-        .map(s => s.replace(/^[.!?؟،,;؛\s]+|[.!?؟،,;؛\s]+$/g, '').trim())
-        .filter(Boolean);
-
-      const chunks = [];
-      for (let i = 0; i < rawSegments.length; i++) {
-        let seg = rawSegments[i];
-        while (seg.length > 115) {
-          let splitAt = seg.lastIndexOf(' ', 110);
-          if (splitAt < 40) splitAt = seg.indexOf(' ', 85);
-          if (splitAt === -1) break;
-          chunks.push(seg.slice(0, splitAt).trim());
-          seg = seg.slice(splitAt).trim();
-        }
-        if (!seg) continue;
-        if (chunks.length > 0 && seg.length < 14 && (chunks[chunks.length - 1].length + seg.length + 2) <= 95) {
-          chunks[chunks.length - 1] = chunks[chunks.length - 1] + '، ' + seg;
-        } else {
-          chunks.push(seg);
-        }
-      }
-      return chunks;
-    }
-
-    function speakChefFallbackBrowserTTS(rawText, expectedSessionId) {
-      if (!('speechSynthesis' in window)) return;
-      if (expectedSessionId !== undefined && expectedSessionId !== scSpeakSessionId) return;
-      try {
-        const synth = window.speechSynthesis;
-        const wasBusy = Boolean(synth.speaking || synth.pending);
-        const sessionId = expectedSessionId !== undefined ? expectedSessionId : scSpeakSessionId;
-        clearTimeout(scSpeakDelayTimer);
-        window.__scActiveUtterance = null;
-        if (wasBusy) {
-          synth.cancel();
-        }
-        if (synth.paused && typeof synth.resume === 'function') {
-          synth.resume();
-        }
-        const sentences = splitChefTextIntoSentences(rawText);
-        if (sentences.length === 0) return;
-
-        const arVoice = resolveArabicChefVoice();
-        let idx = 0;
-
-        const speakNextSentence = () => {
-          if (sessionId !== scSpeakSessionId || idx >= sentences.length) {
-            if (sessionId === scSpeakSessionId) window.__scActiveUtterance = null;
-            return;
-          }
-          const sentence = sentences[idx++];
-          const utter = new SpeechSynthesisUtterance(sentence);
-          utter.lang = (arVoice && arVoice.lang) ? arVoice.lang : 'ar-EG';
-          utter.rate = 1.04;
-          utter.pitch = 1.0;
-          utter.volume = 1.0;
-          if (arVoice) utter.voice = arVoice;
-          window.__scActiveUtterance = utter;
-
-          utter.onend = function () {
-            if (sessionId !== scSpeakSessionId) return;
-            if (idx < sentences.length) {
-              scSpeakDelayTimer = setTimeout(speakNextSentence, 35);
-            } else {
-              window.__scActiveUtterance = null;
-            }
-          };
-          utter.onerror = function () {
-            if (sessionId !== scSpeakSessionId) return;
-            if (idx < sentences.length) {
-              scSpeakDelayTimer = setTimeout(speakNextSentence, 35);
-            } else {
-              window.__scActiveUtterance = null;
-            }
-          };
-
-          try {
-            synth.speak(utter);
-          } catch (err) {
-            window.__scActiveUtterance = null;
-          }
-        };
-
-        if (wasBusy) {
-          scSpeakDelayTimer = setTimeout(speakNextSentence, 55);
-        } else {
-          speakNextSentence();
-        }
-      } catch (e) {}
-    }
-
-    async function playChefBase64Audio(audioBase64, mimeType, sessionId, fallbackCleanText) {
+    async function playChefBase64Audio(audioPayload, mimeType, sessionId, msgIdx) {
       if (sessionId !== scSpeakSessionId) return false;
       stopChefAudioElement();
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (e) {}
 
-      const cleanB64 = String(audioBase64 || '').trim();
-      if (!cleanB64) return false;
-      const safeMime = String(mimeType || 'audio/mpeg').trim() || 'audio/mpeg';
-      const dataSrc = cleanB64.startsWith('data:') ? cleanB64 : ('data:' + safeMime + ';base64,' + cleanB64);
+      const rawStr = String(audioPayload || '').trim();
+      if (!rawStr) {
+        setChefVoiceLoadingUI(false);
+        return false;
+      }
+      const safeMime = String(mimeType || 'audio/wav').trim() || 'audio/wav';
+      const dataSrc = rawStr.startsWith('data:') ? rawStr : `data:${safeMime};base64,${rawStr}`;
 
-      const audio = new Audio(dataSrc);
-      audio.preload = 'auto';
-      audio.playsInline = true;
-      scActiveChefAudio = audio;
+      const player = getChefAudioPlayer();
+      player.muted = false;
+      player.src = dataSrc;
+      scIsChefPlayingAudio = true;
 
       return new Promise((resolve) => {
         let settled = false;
@@ -6636,24 +6585,24 @@
           resolve(ok);
         };
 
-        audio.onended = () => {
-          if (scActiveChefAudio === audio) {
-            scActiveChefAudio = null;
+        player.onended = () => {
+          scIsChefPlayingAudio = false;
+          if (sessionId === scSpeakSessionId) {
+            setChefVoiceLoadingUI(false);
           }
           finish(true);
         };
-        audio.onerror = () => {
-          if (scActiveChefAudio === audio) {
-            scActiveChefAudio = null;
-          }
-          if (sessionId === scSpeakSessionId && fallbackCleanText) {
-            speakChefFallbackBrowserTTS(fallbackCleanText, sessionId);
+        player.onerror = (ev) => {
+          scIsChefPlayingAudio = false;
+          if (sessionId === scSpeakSessionId) {
+            setChefVoiceLoadingUI(false);
+            console.error('[SweetCity Chef Voice] HTML5 Audio playback failed.', ev);
           }
           finish(false);
         };
 
         try {
-          const playPromise = audio.play();
+          const playPromise = player.play();
           if (playPromise && typeof playPromise.then === 'function') {
             playPromise.then(() => {
               if (sessionId !== scSpeakSessionId) {
@@ -6661,55 +6610,133 @@
                 finish(false);
                 return;
               }
+              scChefAudioUnlocked = true;
+              setChefVoiceLoadingUI(false);
               finish(true);
             }).catch((err) => {
-              if (scActiveChefAudio === audio) {
-                scActiveChefAudio = null;
-              }
-              if (sessionId === scSpeakSessionId && (!err || err.name !== 'AbortError')) {
-                if (fallbackCleanText) speakChefFallbackBrowserTTS(fallbackCleanText, sessionId);
+              scIsChefPlayingAudio = false;
+              if (sessionId === scSpeakSessionId) {
+                setChefVoiceLoadingUI(false);
+                if (!err || err.name !== 'AbortError') {
+                  console.error('[SweetCity Chef Voice] Audio play() rejected:', err);
+                }
               }
               finish(false);
             });
           } else {
+            scChefAudioUnlocked = true;
+            setChefVoiceLoadingUI(false);
             finish(true);
           }
         } catch (err) {
-          if (scActiveChefAudio === audio) {
-            scActiveChefAudio = null;
-          }
-          if (sessionId === scSpeakSessionId && fallbackCleanText) {
-            speakChefFallbackBrowserTTS(fallbackCleanText, sessionId);
+          scIsChefPlayingAudio = false;
+          if (sessionId === scSpeakSessionId) {
+            setChefVoiceLoadingUI(false);
+            console.error('[SweetCity Chef Voice] Audio execution error:', err);
           }
           finish(false);
         }
       });
     }
 
-    async function speakChefReply(rawText) {
+    function storeChefAudioInCache(cleanText, audioBase64, mimeType) {
+      const cleanB64 = String(audioBase64 || '').trim();
+      const safeMime = String(mimeType || 'audio/wav').trim() || 'audio/wav';
+      const dataUrl = cleanB64.startsWith('data:') ? cleanB64 : `data:${safeMime};base64,${cleanB64}`;
+      if (scChefAudioCache.size >= 50) {
+        const oldestKey = scChefAudioCache.keys().next().value;
+        if (oldestKey !== undefined) scChefAudioCache.delete(oldestKey);
+      }
+      const entry = { dataUrl, audioBase64: cleanB64, mimeType: safeMime };
+      scChefAudioCache.set(cleanText, entry);
+      return entry;
+    }
+
+    async function fetchChefVoiceAudioEntry(cleanText, externalSignal) {
+      const targetUrl = (typeof SCRIPT_URL === 'string' && SCRIPT_URL) ? SCRIPT_URL : API_URL;
+      if (!targetUrl || !targetUrl.startsWith('https://')) {
+        throw new Error('INVALID_SCRIPT_URL');
+      }
+      const res = await fetch(targetUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'speakChef', text: cleanText }),
+        signal: externalSignal
+      });
+      if (!res.ok) throw new Error('HTTP_' + res.status);
+      const rawBody = await res.text();
+      const data = JSON.parse(rawBody);
+      if (data && data.ok === true && data.audioBase64 && String(data.audioBase64).trim().length > 20) {
+        return storeChefAudioInCache(cleanText, data.audioBase64, data.mimeType || 'audio/wav');
+      }
+      const errReason = data && data.error ? data.error : 'MISSING_AUDIO_BASE64';
+      throw new Error(String(errReason));
+    }
+
+    function prefetchChefVoice(rawText) {
+      const cleanText = cleanChefTextForSpeech(rawText);
+      if (!cleanText || scChefAudioCache.has(cleanText)) return Promise.resolve(scChefAudioCache.get(cleanText) || null);
+      if (scChefAudioPrefetchPromises.has(cleanText)) return scChefAudioPrefetchPromises.get(cleanText);
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve(null);
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => {
+        try { controller.abort(); } catch (e) {}
+      }, 8000);
+
+      const p = fetchChefVoiceAudioEntry(cleanText, controller.signal)
+        .catch(() => null)
+        .finally(() => {
+          clearTimeout(timeoutId);
+          scChefAudioPrefetchPromises.delete(cleanText);
+        });
+
+      scChefAudioPrefetchPromises.set(cleanText, p);
+      return p;
+    }
+    window.prefetchChefVoice = prefetchChefVoice;
+
+    async function speakChefReply(rawText, msgIdx) {
       const cleanText = cleanChefTextForSpeech(rawText);
       if (!cleanText) return;
 
       stopChefSpeaking();
       const sessionId = scSpeakSessionId;
 
-      // 1. فحص الذاكرة المؤقتة السريعة (0ms) لتجنب استهلاك السيرفر عند تكرار الاستماع
+      // 1. تشغيل فوري في 0.01 ثانية من ذاكرة التخزين المؤقت
       const cached = scChefAudioCache.get(cleanText);
-      if (cached && cached.audioBase64) {
-        await playChefBase64Audio(cached.audioBase64, cached.mimeType, sessionId, cleanText);
+      if (cached && cached.dataUrl) {
+        await playChefBase64Audio(cached.dataUrl, cached.mimeType, sessionId, msgIdx);
         return;
       }
 
-      // 2. إذا كان المتصفح غير متصل بالإنترنت، التوجه مباشرة للاحتياطي الصامت
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        speakChefFallbackBrowserTTS(cleanText, sessionId);
+        console.error('[SweetCity Chef Voice] Offline: cannot fetch human voice from server.');
         return;
       }
 
-      const targetUrl = (typeof API_URL === 'string' && API_URL) ? API_URL : getCloudApiUrl();
+      const targetUrl = (typeof SCRIPT_URL === 'string' && SCRIPT_URL) ? SCRIPT_URL : API_URL;
       if (!targetUrl || !targetUrl.startsWith('https://')) {
-        speakChefFallbackBrowserTTS(cleanText, sessionId);
+        console.error('[SweetCity Chef Voice] Invalid SCRIPT_URL for speakChef request.');
         return;
+      }
+
+      setChefVoiceLoadingUI(true, msgIdx);
+
+      // 2. إذا كان التحميل المسبق قيد التنفيذ لنفس الجملة، انتظاره دون طلب مكرر
+      const inFlightPrefetch = scChefAudioPrefetchPromises.get(cleanText);
+      if (inFlightPrefetch) {
+        try {
+          const prefetched = await inFlightPrefetch;
+          if (sessionId !== scSpeakSessionId) return;
+          if (prefetched && prefetched.dataUrl) {
+            await playChefBase64Audio(prefetched.dataUrl, prefetched.mimeType, sessionId, msgIdx);
+            return;
+          }
+        } catch (e) {
+          if (sessionId !== scSpeakSessionId) return;
+        }
       }
 
       const controller = new AbortController();
@@ -6719,36 +6746,13 @@
       }, 8000);
 
       try {
-        const res = await fetch(targetUrl, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'speakChef', text: cleanText }),
-          signal: controller.signal
-        });
-
-        if (!res.ok) throw new Error('HTTP_' + res.status);
-        const rawBody = await res.text();
-        const data = JSON.parse(rawBody);
-
+        const entry = await fetchChefVoiceAudioEntry(cleanText, controller.signal);
         if (sessionId !== scSpeakSessionId) return;
-
-        if (data && data.audioBase64 && String(data.audioBase64).trim().length > 20) {
-          const audioBase64 = String(data.audioBase64).trim();
-          const mimeType = String(data.mimeType || data.mime || 'audio/mpeg').trim() || 'audio/mpeg';
-          if (scChefAudioCache.size >= 50) {
-            const oldestKey = scChefAudioCache.keys().next().value;
-            if (oldestKey !== undefined) scChefAudioCache.delete(oldestKey);
-          }
-          scChefAudioCache.set(cleanText, { audioBase64, mimeType });
-          await playChefBase64Audio(audioBase64, mimeType, sessionId, cleanText);
-          return;
-        }
-
-        speakChefFallbackBrowserTTS(cleanText, sessionId);
+        await playChefBase64Audio(entry.dataUrl, entry.mimeType, sessionId, msgIdx);
       } catch (err) {
         if (sessionId === scSpeakSessionId) {
-          speakChefFallbackBrowserTTS(cleanText, sessionId);
+          setChefVoiceLoadingUI(false);
+          console.error('[SweetCity Chef Voice] Failed to fetch human voice:', err);
         }
       } finally {
         clearTimeout(timeoutId);
@@ -6766,8 +6770,9 @@
 
     function speakAiMessageByIndex(idx) {
       unlockChefAudioPlayback();
-      const m = aiChatHistory[Number(idx)];
-      if (m && m.text) speakChefReply(m.text);
+      const numIdx = Number(idx);
+      const m = aiChatHistory[numIdx];
+      if (m && m.text) speakChefReply(m.text, numIdx);
     }
 
     function toggleAiAutoSpeak() {
@@ -6777,17 +6782,7 @@
       } else {
         unlockChefAudioPlayback();
       }
-      const btn = document.getElementById('aiAutoSpeakBtn');
-      if (btn) {
-        btn.textContent = aiAutoSpeakEnabled ? '🔊 صوت' : '🔇 كتم';
-        if (aiAutoSpeakEnabled) {
-          btn.classList.remove('bg-[#161616]', 'border-[#D4AF37]/35', 'text-stone-400');
-          btn.classList.add('bg-[#241c0d]', 'border-[#D4AF37]/75', 'text-[#D4AF37]');
-        } else {
-          btn.classList.remove('bg-[#241c0d]', 'border-[#D4AF37]/75', 'text-[#D4AF37]');
-          btn.classList.add('bg-[#161616]', 'border-[#D4AF37]/35', 'text-stone-400');
-        }
-      }
+      setChefVoiceLoadingUI(false);
       showToast(aiAutoSpeakEnabled ? '🔊 تم تفعيل الصوت البشري لشيف سويت' : '🔇 تم إيقاف القراءة الصوتية التلقائية', false);
     }
 
@@ -6862,16 +6857,22 @@
       const inputEl = document.getElementById('aiQuestionInput');
       if (inputEl) inputEl.value = '';
       renderAiMessages();
+      if (aiAutoSpeakEnabled && aiChatHistory[0] && aiChatHistory[0].text) {
+        prefetchChefVoice(aiChatHistory[0].text);
+      }
     }
 
     function openAiModal() {
-      resolveArabicChefVoice();
+      unlockChefAudioPlayback();
       if (aiChatHistory.length === 1 && aiChatHistory[0].role === 'assistant') {
         aiChatHistory[0] = getDefaultAiWelcomeMessage();
       }
       renderAiMessages();
       document.getElementById('aiModal')?.classList.remove('hidden');
       scPushModalHistory('aiModal');
+      if (aiAutoSpeakEnabled && aiChatHistory[0] && aiChatHistory[0].text) {
+        prefetchChefVoice(aiChatHistory[0].text);
+      }
     }
 
     function closeAiModal() {
@@ -7009,7 +7010,7 @@
         const isUser = m.role === 'user';
         const safeMsgText = escapeHtml(m.text);
         const cornerAudioBtnHtml = !isUser
-          ? `<button type="button" onclick="speakAiMessageByIndex(${idx})" aria-label="استماع لرد الشيف" title="استماع للرد" class="absolute top-2 left-2 w-7 h-7 rounded-full bg-[#1b170e] hover:bg-[#2b2312] border border-[#D4AF37]/40 text-[#D4AF37] text-xs flex items-center justify-center cursor-pointer transition active:scale-90">🔊</button>`
+          ? `<button type="button" id="aiMsgSpeakBtn_${idx}" onclick="speakAiMessageByIndex(${idx})" aria-label="استماع لرد الشيف" title="استماع للرد" class="absolute top-2 left-2 w-7 h-7 rounded-full bg-[#1b170e] hover:bg-[#2b2312] border border-[#D4AF37]/40 text-[#D4AF37] text-xs flex items-center justify-center cursor-pointer transition active:scale-90">🔊</button>`
           : '';
         const customBoxHtml = m.customBoxKey && aiCustomBoxesMap[m.customBoxKey]
           ? (() => {
@@ -7714,7 +7715,7 @@
       }
       renderAiMessages();
       if (finalReply && aiAutoSpeakEnabled) {
-        speakChefReply(finalReply.replyText);
+        speakChefReply(finalReply.replyText, aiChatHistory.length - 1);
       }
     }
 
@@ -8407,6 +8408,7 @@
         clearTimeout(branchHeroFadeTimer);
         clearTimeout(_scClearCartTimer);
         clearTimeout(_loyaltyDebounceTimer);
+        if (typeof stopChefSpeaking === 'function') stopChefSpeaking();
         if (scLiveSyncChannelRef && typeof scLiveSyncChannelRef.close === 'function') {
           scLiveSyncChannelRef.close();
         }
