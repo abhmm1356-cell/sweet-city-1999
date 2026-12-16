@@ -1900,61 +1900,60 @@
     </div>
   </div>
 
-  <!-- نافذة شيف سويت الذكي (مستشار المبيعات والحلويات التفاعلي) -->
-  <div id="aiModal" onclick="if(event.target===this) closeAiModal()" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-2.5 sm:p-3">
-    <div class="card-surface w-full max-w-md max-h-[91vh] max-h-[91dvh] rounded-3xl p-3.5 sm:p-4 border-2 border-[#d4af37] flex flex-col justify-between gap-2.5 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#d4af37]/30 shrink-0">
-        <div class="min-w-0">
-          <h3 class="text-sm sm:text-base font-black text-[#f3d266] flex items-center gap-2.5">
-            <svg viewBox="0 0 64 64" class="w-11 h-11 rounded-full shrink-0 shadow-[0_2px_12px_rgba(212,175,55,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="32" cy="32" r="30" fill="#0F0F0F" stroke="#D4AF37" stroke-width="2.4"/>
-              <circle cx="32" cy="32" r="27" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="1"/>
-              <path d="M21 26C16.5 25 14 21 15.5 17C16.8 13.5 20.5 12 23.8 13C25.6 9.5 28.6 8 32 8C35.4 8 38.4 9.5 40.2 13C43.5 12 47.2 13.5 48.5 17C50 21 47.5 25 43 26V29.5H21V26Z" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M26 16.5C26 19.5 26.2 22 26.5 24.5M32 14.5V24.5M38 16.5C38 19.5 37.8 22 37.5 24.5" stroke="#D8D0C0" stroke-width="1.4" stroke-linecap="round"/>
-              <rect x="20.5" y="25.5" width="23" height="4.5" rx="1.5" fill="#F5F2EB" stroke="#D4AF37" stroke-width="1.1"/>
-              <circle cx="19.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
-              <circle cx="44.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
-              <path d="M20.5 30H43.5V37.5C43.5 44.2 38.4 49 32 49C25.6 49 20.5 44.2 20.5 37.5V30Z" fill="#FAD4B4"/>
-              <ellipse cx="24.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
-              <ellipse cx="39.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
-              <circle cx="26.5" cy="35.8" r="1.9" fill="#1F1812"/>
-              <circle cx="27.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
-              <circle cx="37.5" cy="35.8" r="1.9" fill="#1F1812"/>
-              <circle cx="38.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
-              <path d="M24 32.8C25.5 31.8 27.5 31.8 28.8 32.8M35.2 32.8C36.5 31.8 38.5 31.8 40 32.8" stroke="#5A3E28" stroke-width="1.3" stroke-linecap="round"/>
-              <path d="M27.2 42C29 44.3 35 44.3 36.8 42" stroke="#7A4426" stroke-width="1.9" stroke-linecap="round"/>
-              <path d="M17.2 56.8C19.2 52 24.2 49.5 32 49.5C39.8 49.5 44.8 52 46.8 56.8" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1"/>
-              <path d="M23 48.2L30.8 51.5L23 54.8C22.2 53.2 22.2 49.8 23 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
-              <path d="M41 48.2L33.2 51.5L41 54.8C41.8 53.2 41.8 49.8 41 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
-              <circle cx="32" cy="51.5" r="2.4" fill="#F7E29C" stroke="#B88E20" stroke-width="1"/>
-            </svg>
-            <span class="assistant-title whitespace-normal leading-tight">اسأل شيف سويت سيتي — سويت سيتي 1999</span>
-          </h3>
-          <p class="text-[10px] text-stone-300/90 mt-0.5">مستشارك الذكي للترشيحات على قد ميزانيتك ومناسباتك مع الإضافة المباشرة للسلة</p>
+  <!-- نافذة شيف سويت الذكي (واجهة مدمجة فاخرة لشاشة الموبايل الواحدة) -->
+  <div id="aiModal" onclick="if(event.target===this) closeAiModal()" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2 sm:p-3">
+    <div class="card-surface w-full max-w-md max-h-[94dvh] rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 border-2 border-[#D4AF37] bg-[#0F0F0F] flex flex-col gap-2 shadow-2xl overflow-hidden">
+      <div class="h-[54px] flex items-center justify-between gap-2 pb-1.5 border-b border-[#D4AF37]/25 shrink-0">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <svg viewBox="0 0 64 64" class="w-[38px] h-[38px] rounded-full shrink-0 shadow-[0_2px_10px_rgba(212,175,55,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#0F0F0F" stroke="#D4AF37" stroke-width="2.4"/>
+            <circle cx="32" cy="32" r="27" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="1"/>
+            <path d="M21 26C16.5 25 14 21 15.5 17C16.8 13.5 20.5 12 23.8 13C25.6 9.5 28.6 8 32 8C35.4 8 38.4 9.5 40.2 13C43.5 12 47.2 13.5 48.5 17C50 21 47.5 25 43 26V29.5H21V26Z" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M26 16.5C26 19.5 26.2 22 26.5 24.5M32 14.5V24.5M38 16.5C38 19.5 37.8 22 37.5 24.5" stroke="#D8D0C0" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="20.5" y="25.5" width="23" height="4.5" rx="1.5" fill="#F5F2EB" stroke="#D4AF37" stroke-width="1.1"/>
+            <circle cx="19.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
+            <circle cx="44.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
+            <path d="M20.5 30H43.5V37.5C43.5 44.2 38.4 49 32 49C25.6 49 20.5 44.2 20.5 37.5V30Z" fill="#FAD4B4"/>
+            <ellipse cx="24.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
+            <ellipse cx="39.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
+            <circle cx="26.5" cy="35.8" r="1.9" fill="#1F1812"/>
+            <circle cx="27.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
+            <circle cx="37.5" cy="35.8" r="1.9" fill="#1F1812"/>
+            <circle cx="38.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
+            <path d="M24 32.8C25.5 31.8 27.5 31.8 28.8 32.8M35.2 32.8C36.5 31.8 38.5 31.8 40 32.8" stroke="#5A3E28" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M27.2 42C29 44.3 35 44.3 36.8 42" stroke="#7A4426" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M17.2 56.8C19.2 52 24.2 49.5 32 49.5C39.8 49.5 44.8 52 46.8 56.8" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1"/>
+            <path d="M23 48.2L30.8 51.5L23 54.8C22.2 53.2 22.2 49.8 23 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
+            <path d="M41 48.2L33.2 51.5L41 54.8C41.8 53.2 41.8 49.8 41 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
+            <circle cx="32" cy="51.5" r="2.4" fill="#F7E29C" stroke="#B88E20" stroke-width="1"/>
+          </svg>
+          <div class="min-w-0 flex-1 text-right">
+            <h3 class="text-sm font-black text-[#D4AF37] whitespace-nowrap truncate leading-tight">شيف سويت سيتي</h3>
+            <p class="text-[10px] text-stone-400 whitespace-nowrap truncate leading-tight">ترشيحات ذكية على قد ميزانيتك</p>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center justify-end gap-1 shrink-0 max-w-[175px] sm:max-w-none">
-          <button type="button" onclick="returnToMenuFromModal('aiModal')" class="px-2 py-1.5 rounded-xl bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 text-[10px] font-black whitespace-nowrap cursor-pointer transition active:scale-95">→ الرجوع للمنيو</button>
-          <button type="button" id="aiAutoSpeakBtn" onclick="toggleAiAutoSpeak()" title="تفعيل أو إيقاف القراءة الصوتية لردود الشيف" class="px-2 py-1.5 rounded-xl bg-[#382b12] border border-[#f3d266] text-[#ffe89e] text-[10px] font-black cursor-pointer transition">🔊 صوت</button>
-          <button type="button" onclick="resetAiChat()" class="px-2 py-1.5 rounded-xl bg-[#262012] hover:bg-[#332b18] border border-[#d4af37]/50 text-[#f3d266] text-[10px] font-black cursor-pointer transition">جديدة 🔄</button>
-          <button type="button" onclick="closeAiModal()" aria-label="إغلاق شيف سويت سيتي" class="w-7 h-7 rounded-full bg-stone-800 hover:bg-stone-700 text-white font-bold cursor-pointer flex items-center justify-center">×</button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" id="aiAutoSpeakBtn" onclick="toggleAiAutoSpeak()" title="تفعيل أو إيقاف القراءة الصوتية لردود الشيف" class="h-8 px-2 rounded-lg bg-[#241c0d] border border-[#D4AF37]/75 text-[#D4AF37] text-[11px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">🔊 صوت</button>
+          <button type="button" onclick="resetAiChat()" title="محادثة جديدة" class="h-8 px-2 rounded-lg bg-[#161616] hover:bg-[#222222] border border-[#D4AF37]/45 text-[#D4AF37] text-[11px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">🔄 جديد</button>
+          <button type="button" onclick="closeAiModal()" aria-label="إغلاق شيف سويت سيتي" class="w-8 h-8 rounded-lg bg-[#161616] hover:bg-[#252525] border border-white/15 text-stone-200 text-sm font-bold flex items-center justify-center cursor-pointer transition active:scale-95">×</button>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 py-0.5">
-        <button type="button" onclick="sendAiPrompt('🎁 رشحلي بوكسات توفير')" class="px-3 py-1.5 rounded-full bg-[#2c2211] border border-[#d4af37]/85 text-[#f7df91] text-[10px] font-black whitespace-nowrap shrink-0 hover:bg-[#3a2d15] cursor-pointer transition">🎁 بوكسات توفير</button>
-        <button type="button" onclick="sendAiPrompt('🎂 تورت وجاتوه للمناسبات')" class="px-3 py-1.5 rounded-full bg-[#1f1a11] border border-[#d4af37]/55 text-[#f3d266] text-[10px] font-black whitespace-nowrap shrink-0 hover:border-[#f3d266] cursor-pointer transition">🎂 تورت وجاتوه</button>
-        <button type="button" onclick="sendAiPrompt('🥐 نواعم ومخبوزات للفطار')" class="px-3 py-1.5 rounded-full bg-[#2c2211] border border-[#d4af37]/85 text-[#f7df91] text-[10px] font-black whitespace-nowrap shrink-0 hover:bg-[#3a2d15] cursor-pointer transition">🥐 نواعم ومخبوزات للفطار</button>
-        <button type="button" onclick="sendAiPrompt('🔥 عروض اليوم')" class="px-3 py-1.5 rounded-full bg-[#1f1a11] border border-[#d4af37]/55 text-[#f3d266] text-[10px] font-black whitespace-nowrap shrink-0 hover:border-[#f3d266] cursor-pointer transition">🔥 عروض اليوم</button>
-        <button type="button" onclick="sendAiPrompt('💰 معايا 200 جنيه')" class="px-3 py-1.5 rounded-full bg-[#2c2211] border border-[#d4af37]/85 text-[#f7df91] text-[10px] font-black whitespace-nowrap shrink-0 hover:bg-[#3a2d15] cursor-pointer transition">💰 معايا 200 جنيه</button>
-        <button type="button" onclick="sendAiPrompt('🍫 لعشاق الشوكولاتة')" class="px-3 py-1.5 rounded-full bg-[#1f1a11] border border-[#d4af37]/55 text-[#f3d266] text-[10px] font-black whitespace-nowrap shrink-0 hover:border-[#f3d266] cursor-pointer transition">🍫 لعشاق الشوكولاتة</button>
+      <div class="h-[34px] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button type="button" onclick="sendAiPrompt('🎁 رشحلي بوكسات توفير')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🎁 بوكسات توفير</button>
+        <button type="button" onclick="sendAiPrompt('🎂 تورت وجاتوه للمناسبات')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🎂 تورت وجاتوه</button>
+        <button type="button" onclick="sendAiPrompt('🥐 نواعم ومخبوزات للفطار')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🥐 نواعم ومخبوزات للفطار</button>
+        <button type="button" onclick="sendAiPrompt('🔥 عروض اليوم')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🔥 عروض اليوم</button>
+        <button type="button" onclick="sendAiPrompt('💰 معايا 200 جنيه')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">💰 معايا 200 جنيه</button>
+        <button type="button" onclick="sendAiPrompt('🍫 لعشاق الشوكولاتة')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🍫 لعشاق الشوكولاتة</button>
       </div>
 
-      <div id="aiMessagesBox" class="flex-1 overflow-y-auto space-y-2.5 pr-1 max-h-[54vh]"></div>
+      <div id="aiMessagesBox" class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-2 pr-0.5"></div>
 
-      <div class="flex items-center gap-1.5 shrink-0 pt-1.5 border-t border-[#d4af37]/25">
-        <button type="button" id="aiVoiceMicBtn" onclick="toggleAiVoiceInput()" title="تحدث بصوتك مع شيف سويت" class="w-10 h-10 rounded-xl bg-[#1c170d] hover:bg-[#2c2312] border border-[#d4af37]/50 text-[#f3d266] text-base flex items-center justify-center cursor-pointer shrink-0 transition active:scale-95">🎤</button>
-        <input id="aiQuestionInput" type="text" onkeydown="if(event.key==='Enter') sendAiPrompt()" placeholder="اكتب أو اتكلم بالمايك: معايا 200 جنيه، عزومة 10 أفراد..." class="flex-1 min-w-0 py-2 px-3 rounded-xl bg-[#0d0d0d] border border-[#d4af37]/45 focus:border-[#f3d266] text-[16px] text-white outline-none" />
-        <button type="button" onclick="sendAiPrompt()" class="py-2.5 px-3.5 rounded-xl gold-grad text-black font-black text-xs cursor-pointer shrink-0 shadow-md active:scale-95 transition">إرسال</button>
+      <div class="flex items-center gap-1.5 shrink-0 p-1 rounded-2xl bg-[#161616] border border-[#D4AF37]/60 focus-within:border-[#D4AF37]">
+        <button type="button" id="aiVoiceMicBtn" onclick="toggleAiVoiceInput()" title="تحدث بصوتك مع شيف سويت" class="w-9 h-9 rounded-full bg-[#0F0F0F] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#D4AF37] text-sm flex items-center justify-center cursor-pointer shrink-0 transition active:scale-95">🎤</button>
+        <input id="aiQuestionInput" type="text" onkeydown="if(event.key==='Enter') sendAiPrompt()" placeholder="اكتب طلبك أو ميزانيتك..." class="flex-1 min-w-0 py-1.5 px-2 bg-transparent border-0 text-[16px] text-white placeholder-stone-400 outline-none" />
+        <button type="button" onclick="sendAiPrompt()" class="h-9 px-3.5 rounded-xl bg-[#D4AF37] hover:brightness-110 text-[#0F0F0F] font-bold text-xs cursor-pointer shrink-0 whitespace-nowrap transition active:scale-95">إرسال</button>
       </div>
     </div>
   </div>
@@ -6550,10 +6549,14 @@
       if (!aiAutoSpeakEnabled) stopChefSpeaking();
       const btn = document.getElementById('aiAutoSpeakBtn');
       if (btn) {
-        btn.textContent = aiAutoSpeakEnabled ? '🔊 صوت' : '🔇 صوت';
-        btn.className = aiAutoSpeakEnabled
-          ? 'px-2 py-1.5 rounded-xl bg-[#382b12] border border-[#f3d266] text-[#ffe89e] text-[10px] font-black cursor-pointer transition'
-          : 'px-2 py-1.5 rounded-xl bg-[#1c170d] hover:bg-[#2b2312] border border-[#d4af37]/40 text-stone-300 text-[10px] font-black cursor-pointer transition';
+        btn.textContent = aiAutoSpeakEnabled ? '🔊 صوت' : '🔇 كتم';
+        if (aiAutoSpeakEnabled) {
+          btn.classList.remove('bg-[#161616]', 'border-[#D4AF37]/35', 'text-stone-400');
+          btn.classList.add('bg-[#241c0d]', 'border-[#D4AF37]/75', 'text-[#D4AF37]');
+        } else {
+          btn.classList.remove('bg-[#241c0d]', 'border-[#D4AF37]/75', 'text-[#D4AF37]');
+          btn.classList.add('bg-[#161616]', 'border-[#D4AF37]/35', 'text-stone-400');
+        }
       }
       showToast(aiAutoSpeakEnabled ? '🔊 تم تفعيل قراءة ردود شيف سويت بصوت هادئ' : '🔇 تم إيقاف القراءة الصوتية التلقائية', false);
     }
@@ -6569,7 +6572,7 @@
       if (inputEl && aiIsListening) {
         inputEl.placeholder = '🎙️ الشيف بيسمعك دلوقتي.. اتكلم عادي بالمصري!';
       } else if (inputEl) {
-        inputEl.placeholder = 'اكتب أو اتكلم بالمايك: معايا 200 جنيه، عزومة 10 أفراد...';
+        inputEl.placeholder = 'اكتب طلبك أو ميزانيتك...';
       }
     }
 
@@ -6775,37 +6778,37 @@
       const msgsHtml = aiChatHistory.map((m, idx) => {
         const isUser = m.role === 'user';
         const safeMsgText = escapeHtml(m.text);
-        const speakBtnHtml = !isUser
-          ? `<div class="mt-1.5 flex items-center justify-between gap-2">
-              <span class="text-[9.5px] font-bold text-[#d4af37]/85">شيف سويت سيتي 1999</span>
-              <button type="button" onclick="speakAiMessageByIndex(${idx})" class="px-2 py-0.5 rounded-full bg-[#1e180d] hover:bg-[#2e2412] border border-[#d4af37]/35 text-[#f3d266] text-[9.5px] font-bold cursor-pointer transition">🔊 استماع</button>
-            </div>`
+        const cornerAudioBtnHtml = !isUser
+          ? `<button type="button" onclick="speakAiMessageByIndex(${idx})" aria-label="استماع لرد الشيف" title="استماع للرد" class="absolute top-2 left-2 w-7 h-7 rounded-full bg-[#1b170e] hover:bg-[#2b2312] border border-[#D4AF37]/40 text-[#D4AF37] text-xs flex items-center justify-center cursor-pointer transition active:scale-90">🔊</button>`
           : '';
         const customBoxHtml = m.customBoxKey && aiCustomBoxesMap[m.customBoxKey]
           ? (() => {
               const cb = aiCustomBoxesMap[m.customBoxKey];
               const safeBoxKey = escapeHtml(m.customBoxKey);
-              return `<div class="mt-2.5 pt-2 border-t border-[#d4af37]/30">
-                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gradient-to-l from-[#261e0f] to-[#16120c] border border-[#e3b938]">
-                  <div class="text-right min-w-0">
-                    <span class="font-black text-[#f5df9c] text-[11px] block truncate">🎁 ${escapeHtml(cb.name)}</span>
-                    <span class="block text-[10px] text-[#f3d266] font-bold">الإجمالي: ${cb.price} ج.م</span>
+              return `<div class="mt-2 pt-2 border-t border-[#D4AF37]/25">
+                <div class="max-h-[54px] px-2.5 py-1.5 rounded-xl bg-[#161616] border border-[#D4AF37]/70 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0 flex-1 text-right">
+                    <span class="text-base leading-none shrink-0">🎁</span>
+                    <div class="min-w-0 flex-1">
+                      <div class="truncate font-bold text-sm text-white leading-tight">${escapeHtml(cb.name)}</div>
+                      <div class="text-[11px] font-bold text-[#D4AF37] truncate leading-tight">الإجمالي: ${cb.price} ج.م</div>
+                    </div>
                   </div>
-                  <button type="button" data-box-key="${safeBoxKey}" onclick="quickAddCustomBoxFromAi(this.dataset.boxKey)" class="px-3 py-1.5 rounded-lg gold-grad text-black font-black text-[10px] shrink-0 cursor-pointer shadow-sm active:scale-95 transition">أضف للسلة +</button>
+                  <button type="button" data-box-key="${safeBoxKey}" onclick="quickAddCustomBoxFromAi(this.dataset.boxKey)" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#0F0F0F] font-bold text-xs shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">+ أضف</button>
                 </div>
               </div>`;
             })()
           : '';
         const studioCtaHtml = m.showRoyalStudioCta
-          ? `<div class="mt-2 pt-2 border-t border-[#d4af37]/25">
+          ? `<div class="mt-2 pt-2 border-t border-[#D4AF37]/25">
               <button type="button" onclick="closeAiModal(); openRoyalCakeStudio();" class="w-full py-2 px-3 rounded-xl sc-royal-studio-btn text-[11px] flex items-center justify-center gap-1.5 cursor-pointer transition">
                 <span>🎂</span><span>صمّم تورتة مناسبتك في استوديو التورت الملكي</span>
               </button>
             </div>`
           : '';
         const cardsHtml = (m.suggestedIds && m.suggestedIds.length > 0)
-          ? `<div class="mt-2.5 pt-2 border-t border-[#d4af37]/20 space-y-1.5">
-              <div class="text-[10px] font-black text-[#f3d266]">✨ اختيارات الشيف الطازجة — ضيفها لسلتك بضغطة:</div>
+          ? `<div class="mt-2 pt-2 border-t border-[#D4AF37]/20 space-y-1.5">
+              <div class="text-[10.5px] font-black text-[#D4AF37]">✨ ترشيحات الشيف — أضف بضغطة:</div>
               ${m.suggestedIds.map(sid => {
                 const sItem = RAW.find(i => i.id === sid);
                 if (!sItem || !isItemAvailable(sItem) || !getItemBranchFlag(sItem, window.CURRENT_BRANCH)) return '';
@@ -6815,18 +6818,24 @@
                 const displayPrice = sMode === 'weight' ? Math.round((Number(sItem.price) || 0) * weightArg) : Number(sItem.price);
                 const weightLabelShort = weightArg === 0.25 ? 'ربع كيلو' : (weightArg === 0.5 ? 'نص كيلو' : (weightArg === 1 ? 'الكيلو' : weightArg + ' كجم'));
                 const priceLine = sMode === 'weight'
-                  ? `${weightLabelShort}: ${displayPrice} ج.م <span class="text-stone-400 font-normal">(الكيلو ${sItem.price} ج)</span>`
-                  : `${sMode === 'box' ? 'البوكس' : (sMode === 'cup' ? 'الكوب' : 'القطعة')}: ${displayPrice} ج.م`;
-                const oldPBadge = (sItem.oldPrice && Number(sItem.oldPrice) > Number(sItem.price))
-                  ? `<span class="line-through text-stone-400 mr-1">${sItem.oldPrice} ج</span>`
+                  ? `${weightLabelShort} • ${displayPrice} ج.م`
+                  : `${sMode === 'box' ? 'بوكس' : (sMode === 'cup' ? 'كوب' : 'قطعة')} • ${displayPrice} ج.م`;
+                const oldDisplayPrice = (sItem.oldPrice && Number(sItem.oldPrice) > Number(sItem.price))
+                  ? (sMode === 'weight' ? Math.round((Number(sItem.oldPrice) || 0) * weightArg) : Number(sItem.oldPrice))
+                  : 0;
+                const oldPBadge = oldDisplayPrice > displayPrice
+                  ? `<span class="line-through text-stone-400 font-normal mr-1.5">${oldDisplayPrice} ج</span>`
                   : '';
                 return `
-                  <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#18140e] border border-[#d4af37]/30 hover:border-[#f3d266]/70 transition">
-                    <div class="text-right min-w-0 flex-1">
-                      <span class="font-black text-white text-[11px] block truncate">${escapeHtml(sItem.emoji || '🎂')} ${escapeHtml(sItem.name)}</span>
-                      <span class="block text-[10px] text-[#f3d266] font-bold">${priceLine} ${oldPBadge}</span>
+                  <div class="max-h-[54px] px-2.5 py-1.5 rounded-xl bg-[#161616] border border-[#D4AF37]/35 hover:border-[#D4AF37]/80 flex items-center justify-between gap-2 transition">
+                    <div class="flex items-center gap-2 min-w-0 flex-1 text-right">
+                      <span class="text-base leading-none shrink-0">${escapeHtml(sItem.emoji || '🎂')}</span>
+                      <div class="min-w-0 flex-1">
+                        <div class="truncate font-bold text-sm text-white leading-tight">${escapeHtml(sItem.name)}</div>
+                        <div class="text-[11px] font-bold text-[#D4AF37] truncate leading-tight">${priceLine}${oldPBadge}</div>
+                      </div>
                     </div>
-                    <button type="button" onclick="quickAddFromAi(${sItem.id}, ${weightArg})" class="px-2.5 py-1.5 rounded-lg gold-grad text-black font-black text-[10px] shrink-0 cursor-pointer active:scale-95 transition">أضف للسلة بضغطة +</button>
+                    <button type="button" onclick="quickAddFromAi(${sItem.id}, ${weightArg})" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#0F0F0F] font-bold text-xs shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">+ أضف</button>
                   </div>
                 `;
               }).join('')}
@@ -6834,20 +6843,20 @@
           : '';
         if (isUser) {
           return `
-            <div class="p-3 rounded-2xl text-xs leading-relaxed bg-[#2c2211] border border-[#d4af37]/55 text-white mr-6">
+            <div class="p-2.5 rounded-2xl text-xs leading-relaxed bg-[#241c0d] border border-[#D4AF37]/55 text-white mr-6">
               <div class="whitespace-pre-wrap">${safeMsgText}</div>
             </div>
           `;
         }
         return `
-          <div class="flex items-start gap-2 ml-2">
+          <div class="flex items-start gap-1.5 ml-1">
             ${getRoyalChefSvgAvatar('w-7 h-7 mt-0.5')}
-            <div class="flex-1 min-w-0 p-3 rounded-2xl text-xs leading-relaxed bg-[#12100c] border border-[#d4af37]/30 text-stone-100">
-              <div class="whitespace-pre-wrap">${safeMsgText}</div>
+            <div class="relative flex-1 min-w-0 p-2.5 rounded-2xl text-xs leading-relaxed bg-[#141414] border border-[#D4AF37]/30 text-stone-100">
+              ${cornerAudioBtnHtml}
+              <div class="whitespace-pre-wrap pl-8">${safeMsgText}</div>
               ${customBoxHtml}
               ${cardsHtml}
               ${studioCtaHtml}
-              ${speakBtnHtml}
             </div>
           </div>
         `;
