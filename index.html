@@ -1155,9 +1155,9 @@
   </style>
   <script>
     const BRANCH_HERO_PRIMARY_MAP = {
-      b26: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg',
-      b18: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-18.jpg',
-      b31: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-31.jpg'
+      b26: './branch-26.jpg',
+      b18: './branch-18.jpg',
+      b31: './branch-31.jpg'
     };
     const BRANCH_HERO_RELATIVE_MAP = {
       b26: './branch-26.jpg',
@@ -1165,13 +1165,13 @@
       b31: './branch-31.jpg'
     };
     const BRANCH_HERO_MASTER_MAP = {
-      b26: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-26.jpg',
-      b18: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-18.jpg',
-      b31: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-31.jpg'
+      b26: './branch-26.jpg',
+      b18: './branch-18.jpg',
+      b31: './branch-31.jpg'
     };
     const BRANCH_GITHUB_FALLBACK_MAP = BRANCH_HERO_PRIMARY_MAP;
-    const BRANCH_LOGO_PRIMARY_URL = 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png';
-    const BRANCH_LOGO_MASTER_URL = 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/logo.png';
+    const BRANCH_LOGO_PRIMARY_URL = './logo.png';
+    const BRANCH_LOGO_MASTER_URL = './logo.png';
     const BRANCH_HERO_POSITION_CLS_MAP = {
       b26: 'object-[center_28%]',
       b18: 'object-[center_45%]',
@@ -1206,14 +1206,9 @@
 
     function handleHeaderLogoError(imgEl) {
       if (!imgEl) return;
-      if (!imgEl.dataset.fbStep) {
+      if (!imgEl.dataset.fbStep && !String(imgEl.getAttribute('src') || '').endsWith('./logo.png')) {
         imgEl.dataset.fbStep = 'rel';
         imgEl.src = './logo.png';
-        return;
-      }
-      if (imgEl.dataset.fbStep === 'rel') {
-        imgEl.dataset.fbStep = 'master';
-        imgEl.src = BRANCH_LOGO_MASTER_URL;
         return;
       }
       imgEl.onerror = null;
@@ -1232,21 +1227,15 @@
       imgEl.alt = '';
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
-      if (!imgEl.dataset.fbStep) {
+      const relBranchSrc = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
+      if (!imgEl.dataset.fbStep && String(imgEl.getAttribute('src') || '') !== relBranchSrc) {
         imgEl.dataset.fbStep = 'rel';
         imgEl.className = getBranchHeroImgClass(activeKey);
         imgEl.style.objectPosition = BRANCH_HERO_POSITION_CSS_MAP[activeKey] || 'center 28%';
-        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
+        imgEl.src = relBranchSrc;
         return;
       }
-      if (imgEl.dataset.fbStep === 'rel') {
-        imgEl.dataset.fbStep = 'master';
-        imgEl.className = getBranchHeroImgClass(activeKey);
-        imgEl.style.objectPosition = BRANCH_HERO_POSITION_CSS_MAP[activeKey] || 'center 28%';
-        imgEl.src = BRANCH_HERO_MASTER_MAP[activeKey] || 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-26.jpg';
-        return;
-      }
-      if (imgEl.dataset.fbStep === 'master') {
+      if (imgEl.dataset.fbStep !== 'logo') {
         imgEl.dataset.fbStep = 'logo';
         imgEl.className = 'absolute inset-0 w-full h-full object-contain p-4 bg-[#14110b] opacity-100 block cursor-pointer';
         imgEl.style.objectPosition = 'center center';
@@ -1268,17 +1257,13 @@
       imgEl.style.opacity = '1';
       imgEl.className = BRANCH_LIGHTBOX_DEFAULT_CLS;
       imgEl.style.objectPosition = 'top center';
-      if (!imgEl.dataset.fbStep) {
+      const relBranchSrc = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
+      if (!imgEl.dataset.fbStep && String(imgEl.getAttribute('src') || '') !== relBranchSrc) {
         imgEl.dataset.fbStep = 'rel';
-        imgEl.src = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
+        imgEl.src = relBranchSrc;
         return;
       }
-      if (imgEl.dataset.fbStep === 'rel') {
-        imgEl.dataset.fbStep = 'master';
-        imgEl.src = BRANCH_HERO_MASTER_MAP[activeKey] || 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/master/branch-26.jpg';
-        return;
-      }
-      if (imgEl.dataset.fbStep === 'master') {
+      if (imgEl.dataset.fbStep !== 'logo') {
         imgEl.dataset.fbStep = 'logo';
         imgEl.onerror = null;
         imgEl.className = 'w-full max-h-[52vh] p-6 object-contain object-center opacity-100 block';
@@ -1306,7 +1291,7 @@
       <!-- 1. صورة الغلاف الكاملة بملء العرض + تدرج سفلي محصور خلف الشعار وبيانات المتجر -->
       <div class="sc-cinematic-hero">
         <div class="sc-hero-cover-wrap w-full h-52 min-h-[210px] sm:h-56 relative overflow-hidden bg-[#0F0F0F] flex flex-col justify-end">
-          <img id="uiHeaderBranchImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-[center_28%] opacity-100 block cursor-pointer" style="object-position: center 28%;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
+          <img id="uiHeaderBranchImg" src="./branch-26.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-[center_28%] opacity-100 block cursor-pointer" style="object-position: center 28%;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
           <div id="uiBranchHeroFallback" class="sc-header-photo-fallback hidden pointer-events-none">
             <span class="font-en text-2xl font-black text-[#D4AF37] tracking-widest">SWEET CITY</span>
             <span class="text-[11px] font-extrabold text-[#f5ebd1]">حلواني ومخبز سويت سيتي 1999</span>
@@ -1320,7 +1305,7 @@
           <div class="relative z-10 px-3 pb-2.5 pt-2 flex flex-col gap-1 pointer-events-none">
             <div class="flex items-center gap-2.5 min-w-0">
               <button type="button" id="scLogoBtn" title="شعار سويت سيتي 1999" class="pointer-events-auto w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#D4AF37] bg-[#0F0F0F] flex flex-col items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95 overflow-hidden relative">
-                <img id="uiHeaderLogoImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
+                <img id="uiHeaderLogoImg" src="./logo.png" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
                 <div id="uiHeaderLogoFallback" class="hidden flex-col items-center justify-center">
                   <span class="font-en text-xs font-black text-[#D4AF37] leading-none tracking-wider">SC</span>
                   <span class="text-[7px] font-bold text-[#f5f0e6] mt-0.5 tracking-widest">1999</span>
@@ -1336,7 +1321,7 @@
                   <span class="text-stone-400">•</span>
                   <span class="text-[#ffe28a] font-extrabold whitespace-nowrap">⭐ 4.9</span>
                   <span class="text-stone-400">•</span>
-                  <span class="text-white whitespace-nowrap"><span id="uiTotalItemsCount" class="font-black text-white">5</span> صنف طازج</span>
+                  <span id="uiTotalItemsWrap" class="text-white whitespace-nowrap"><span id="uiTotalItemsCount" class="font-black text-[#ffe28a]">جاري تحميل المنيو...</span><span id="uiTotalItemsSuffix" class="hidden"> صنف طازج</span></span>
                 </p>
               </div>
             </div>
@@ -1809,7 +1794,7 @@
             </div>
             <div id="promoStatusMsg" class="hidden text-[10px] font-bold px-1"></div>
 
-            <div id="loyaltyBox" class="pt-1 border-t border-[#D4AF37]/20 flex items-center justify-between gap-1.5 flex-wrap">
+            <div id="loyaltyBox" style="display: none;" class="hidden pt-1 border-t border-[#D4AF37]/20 flex items-center justify-between gap-1.5 flex-wrap">
               <div class="flex items-center gap-1 min-w-0 flex-1">
                 <span class="text-xs shrink-0">👑</span>
                 <span id="loyaltyBalanceInfo" class="text-[10px] font-bold text-[#f4e4b8] truncate">نقاط الولاء: أدخل رقمك واستعلم</span>
@@ -2163,7 +2148,7 @@
       <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#d4af37]/30">
         <div class="flex items-center gap-2">
           <div class="w-9 h-9 rounded-full border border-[#d4af37] bg-[#14110b] flex items-center justify-center overflow-hidden shrink-0">
-            <img src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png" alt="سويت سيتي" onerror="if(!this.dataset.fbStep){this.dataset.fbStep='rel';this.src='./logo.png';return;}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+            <img src="./logo.png" alt="سويت سيتي" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
             <span class="hidden w-full h-full items-center justify-center font-en text-xs font-black text-[#d4af37]">SC</span>
           </div>
           <div>
@@ -2226,7 +2211,7 @@
       </div>
 
       <div class="relative w-full rounded-2xl overflow-hidden border border-[#d4af37]/50 bg-[#0F0F0F] min-h-[220px] max-h-[52vh] flex items-center justify-center">
-        <img id="lbBranchImg" src="https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg" alt="" class="w-full max-h-[52vh] object-contain object-top opacity-100 block transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
+        <img id="lbBranchImg" src="./branch-26.jpg" alt="" class="w-full max-h-[52vh] object-contain object-top opacity-100 block transition-opacity duration-200" onerror="handleLightboxImgError(this)" />
       </div>
 
       <div class="p-3 rounded-2xl bg-[#14110b] border border-[#d4af37]/45 space-y-2 text-right">
@@ -2273,12 +2258,16 @@
       { id: 71, name: "سبانش لاتيه - Spanish Latte", category: "ركن القهوة الساخنة", price: 90, unitType: "cup", by_weight: false, desc: "قهوة إسبريسو غنية مع الحليب المكثف المحلى", emoji: "☕", badge: "الأكثر طلباً", popular: true, available: true, branch_26: false, branch_18: true, branch_31: false }
     ];
 
-    let RAW = JSON.parse(JSON.stringify(FACTORY_RAW));
+    let RAW = [];
+    window.__scMenuLoaded = false;
+    window.__scMenuLoadFailed = false;
 
     function setItems(nextItems) {
       if (!Array.isArray(nextItems)) return;
       RAW = nextItems.slice();
       sortRawById();
+      window.__scMenuLoaded = RAW.length > 0;
+      if (RAW.length > 0) window.__scMenuLoadFailed = false;
     }
 
     // رابط شيت فرع الـ 26 المستقل (يُقرأ تلقائياً من API_URL أو sc26_api_url بعد ربطه من لوحة تحكم فرع 26)
@@ -2308,7 +2297,7 @@
       closureMessage: "نعتذر، المحل مزدحم حالياً وسنعاود استقبال الطلبات قريباً",
       freeDeliveryThreshold: 250,
       unifiedDeliveryFee: 0,
-      loyaltyEnabled: true,
+      loyaltyEnabled: false,
       loyaltyPointValue: 0.5,
       loyaltyMinRedeem: 10,
       loyaltyEgpPerPoint: 10,
@@ -2319,7 +2308,7 @@
       promoPopupEnabled: true,
       webhookUrl: API_URL || SCRIPT_URL,
       sheetId: "",
-      logoUrl: "https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/logo.png",
+      logoUrl: "./logo.png",
       deliveryZones: [
         { id: "zone-26", name: "نطاق مجاورة 26 والمجاورات (26 إلى 30)", fee: 15 },
         { id: "zone-14-25", name: "المجاورات القريبة (14 إلى 25)", fee: 15 },
@@ -2336,7 +2325,7 @@
       ]
     };
 
-    const MENU_CACHE_KEY = 'sc_1999_live_cache_v4';
+    const MENU_CACHE_KEY = 'sc_1999_prod_v6';
     const PERSONAL_ORDERS_KEY = 'sc26_personal_orders_v2';
     let LIVE_OFFERS = [];
 
@@ -2345,14 +2334,14 @@
         const legacyExactKeys = [
           'sc26_menu_cache_v1', 'sc26_menu_cache_v2', 'sc26_menu_cache_v3',
           'sc26_menu_cache_v4', 'sc26_menu_cache_v5',
-          'sc_1999_live_cache_v1', 'sc_1999_live_cache_v2', 'sc_1999_live_cache_v3'
+          'sc_1999_live_cache_v1', 'sc_1999_live_cache_v2', 'sc_1999_live_cache_v3', 'sc_1999_live_cache_v4'
         ];
         legacyExactKeys.forEach(k => {
           if (k !== MENU_CACHE_KEY) localStorage.removeItem(k);
         });
         for (let idx = localStorage.length - 1; idx >= 0; idx--) {
           const k = localStorage.key(idx);
-          if (k && k !== MENU_CACHE_KEY && /^(sc26_menu_cache|sc_?menu_cache|sc_1999_live_cache)/i.test(k)) {
+          if (k && k !== MENU_CACHE_KEY && /^(sc26_menu_cache|sc_?menu_cache|sc_1999_live_cache|sc_1999_prod_v)/i.test(k)) {
             localStorage.removeItem(k);
           }
         }
@@ -2398,7 +2387,7 @@
         cash: '01070822845',
         InstaPay: '01090000421',
         instapay: '01090000421',
-        image: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-26.jpg',
+        image: './branch-26.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+مجاورة+26+أمام+مفارق+المجاورة+19',
         imagePosition: 'center 28%',
         HasDrinks: false,
@@ -2425,7 +2414,7 @@
         cash: '01040224226',
         InstaPay: '01060809671',
         instapay: '01060809671',
-        image: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-18.jpg',
+        image: './branch-18.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+18+مول+تن+بوينت',
         imagePosition: 'center 45%',
         HasDrinks: true,
@@ -2452,7 +2441,7 @@
         cash: '01040224226',
         InstaPay: '01090000421',
         instapay: '01090000421',
-        image: 'https://raw.githubusercontent.com/abhmm1356-cell/sweet-city-1999/main/branch-31.jpg',
+        image: './branch-31.jpg',
         mapUrl: 'https://maps.google.com/?q=العاشر+من+رمضان+المجاورة+31+سنتر+المجاورة',
         imagePosition: 'center top',
         HasDrinks: false,
@@ -2474,6 +2463,7 @@
 
     function saveMenuCacheToLocal() {
       try {
+        if (!Array.isArray(RAW) || RAW.length === 0) return;
         const settingsForCache = { ...STORE_SETTINGS };
         delete settingsForCache.adminPin;
         delete settingsForCache.branchAddress;
@@ -2718,9 +2708,16 @@
         if (parsedCache && parsedCache.settings && typeof parsedCache.settings === 'object') {
           delete parsedCache.settings.adminPin;
           delete parsedCache.settings.admin_pin;
+          if (parsedCache.settings.loyaltyEnabled !== undefined) {
+            parsedCache.settings.loyaltyEnabled = parseSheetBoolClient(parsedCache.settings.loyaltyEnabled, false);
+          }
+          if (parsedCache.settings.logoUrl && /raw\.githubusercontent\.com/i.test(String(parsedCache.settings.logoUrl))) {
+            parsedCache.settings.logoUrl = './logo.png';
+          }
           STORE_SETTINGS = { ...STORE_SETTINGS, ...parsedCache.settings };
         }
       }
+      STORE_SETTINGS.loyaltyEnabled = STORE_SETTINGS.loyaltyEnabled === true;
       syncBranchesArrayFromConfig();
       syncBranchToSettings(STORE_SETTINGS);
     } catch (e) {}
@@ -2944,8 +2941,7 @@
 
       const loyaltyBoxEl = document.getElementById('loyaltyBox');
       if (loyaltyBoxEl) {
-        const isLoyaltyOn = STORE_SETTINGS.loyaltyEnabled !== false && parseSheetBoolClient(STORE_SETTINGS.loyaltyEnabled, true);
-        if (!isLoyaltyOn) {
+        if (STORE_SETTINGS.loyaltyEnabled !== true) {
           loyaltyBoxEl.classList.add('hidden');
           loyaltyBoxEl.style.display = 'none';
         } else {
@@ -3533,6 +3529,7 @@
       if (_scIsSyncingSheet && !showNotification) return;
       _scIsSyncingSheet = true;
       _scLastSyncTime = Date.now();
+      window.__scMenuLoadFailed = false;
       try {
       const activeScriptUrl = getCloudApiUrl();
       const activeSheetId = (STORE_SETTINGS.sheetId || GOOGLE_SHEETS_CONFIG.sheetId || '').trim();
@@ -3653,7 +3650,10 @@
                 incomingSettings.isStoreOpen = parseSheetBoolClient(incomingSettings.isStoreOpen, true);
               }
               if (incomingSettings.loyaltyEnabled !== undefined) {
-                incomingSettings.loyaltyEnabled = parseSheetBoolClient(incomingSettings.loyaltyEnabled, true);
+                incomingSettings.loyaltyEnabled = parseSheetBoolClient(incomingSettings.loyaltyEnabled, false);
+              }
+              if (incomingSettings.logoUrl && /raw\.githubusercontent\.com/i.test(String(incomingSettings.logoUrl))) {
+                incomingSettings.logoUrl = './logo.png';
               }
               if (incomingSettings.promoPopupEnabled !== undefined) {
                 incomingSettings.promoPopupEnabled = parseSheetBoolClient(incomingSettings.promoPopupEnabled, true);
@@ -3843,6 +3843,11 @@
       }
       } finally {
         _scIsSyncingSheet = false;
+        if (!Array.isArray(RAW) || RAW.length === 0) {
+          window.__scMenuLoadFailed = true;
+          if (typeof updateBranchItemsCounter === 'function') updateBranchItemsCounter();
+          if (typeof renderProducts === 'function') renderProducts();
+        }
       }
     }
 
@@ -3902,6 +3907,12 @@
 
     function renderCategories() {
       const bar = document.getElementById('categoriesBar');
+      if (!Array.isArray(RAW) || RAW.length === 0) {
+        if (bar) {
+          bar.innerHTML = '<div class="px-3 py-1.5 rounded-full bg-[#161616] border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold whitespace-nowrap">⏳ جاري تحميل الأقسام...</div>';
+        }
+        return;
+      }
       const cats = getCategories();
       if (bar) {
         bar.innerHTML = cats.map(c => {
@@ -4472,10 +4483,17 @@
 
     function updateBranchItemsCounter() {
       const totalEl = document.getElementById('uiTotalItemsCount');
+      const suffixEl = document.getElementById('uiTotalItemsSuffix');
       if (!totalEl) return 0;
+      if (!Array.isArray(RAW) || RAW.length === 0) {
+        totalEl.textContent = window.__scMenuLoadFailed ? 'تعذر تحميل المنيو' : 'جاري تحميل المنيو...';
+        if (suffixEl) suffixEl.classList.add('hidden');
+        return 0;
+      }
       const visibleItems = getActiveBranchItems();
       const availableTotal = visibleItems.filter(i => isItemAvailable(i)).length;
       totalEl.textContent = String(availableTotal);
+      if (suffixEl) suffixEl.classList.remove('hidden');
       return availableTotal;
     }
     window.updateBranchItemsCounter = updateBranchItemsCounter;
@@ -4488,6 +4506,17 @@
       if (!grid) return;
 
       renderSpotlightCarousel();
+
+      if (!Array.isArray(RAW) || RAW.length === 0) {
+        scFilteredItems = [];
+        scRenderedCount = 0;
+        if (window.__scMenuLoadFailed) {
+          grid.innerHTML = '<div class="col-span-full py-12 flex flex-col items-center justify-center gap-3 text-center"><div class="text-sm font-black text-red-300">⚠️ تعذر تحميل المنيو من السيرفر حالياً</div><button type="button" onclick="syncFromGoogleSheet(true)" class="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#0F0F0F] font-black text-xs cursor-pointer transition active:scale-95">🔄 إعادة المحاولة</button></div>';
+        } else {
+          grid.innerHTML = '<div class="col-span-full py-12 flex flex-col items-center justify-center gap-2.5 text-center"><div class="w-8 h-8 rounded-full border-2 border-[#D4AF37]/30 border-t-[#D4AF37] animate-spin"></div><div class="text-sm font-black text-[#D4AF37]">جاري تحميل المنيو...</div><div class="text-[11px] text-stone-400 font-semibold">يتم جلب كافة الأصناف الطازجة والأسعار المحدّثة</div></div>';
+        }
+        return;
+      }
 
       const popularIds = activeCategory === 'الأكثر طلباً 🔥' ? getPopularItemsIds() : [];
       const normSearchQuery = normalizeSearchText(searchQuery);
@@ -4884,7 +4913,7 @@
     }
 
     function computeLoyaltyBreakdown(subtotalAfterPromo) {
-      const isEnabled = STORE_SETTINGS.loyaltyEnabled !== false && parseSheetBoolClient(STORE_SETTINGS.loyaltyEnabled, true);
+      const isEnabled = STORE_SETTINGS.loyaltyEnabled === true;
       const pointValue = Math.max(0.05, Number(Number(STORE_SETTINGS.loyaltyPointValue || 0.5).toFixed(2)));
       const minRedeem = Math.max(1, Math.floor(Number(STORE_SETTINGS.loyaltyMinRedeem || 10)));
       const availPts = Math.max(0, Math.floor(Number(LOYALTY_STATE.points) || 0));
@@ -5353,9 +5382,9 @@
           LOYALTY_STATE.errorMsg = '';
 
           if (data.loyaltyEnabled !== undefined) {
-            STORE_SETTINGS.loyaltyEnabled = data.loyaltyEnabled !== false;
+            STORE_SETTINGS.loyaltyEnabled = parseSheetBoolClient(data.loyaltyEnabled, false);
           } else if (data.loyaltyConfig && data.loyaltyConfig.isActive !== undefined) {
-            STORE_SETTINGS.loyaltyEnabled = data.loyaltyConfig.isActive !== false;
+            STORE_SETTINGS.loyaltyEnabled = parseSheetBoolClient(data.loyaltyConfig.isActive, false);
           }
           if (data.pointValue !== undefined && Number(data.pointValue) > 0) {
             STORE_SETTINGS.loyaltyPointValue = Number(data.pointValue);
@@ -5369,7 +5398,7 @@
           }
 
           const minReq = Math.max(1, Math.floor(Number(STORE_SETTINGS.loyaltyMinRedeem || 10)));
-          if (STORE_SETTINGS.loyaltyEnabled === false || LOYALTY_STATE.points < minReq) {
+          if (STORE_SETTINGS.loyaltyEnabled !== true || LOYALTY_STATE.points < minReq) {
             LOYALTY_STATE.usePoints = false;
           }
 
@@ -5380,7 +5409,7 @@
 
           if (isManual) {
             const valEgp = Number((LOYALTY_STATE.points * (Number(STORE_SETTINGS.loyaltyPointValue) || 0.5)).toFixed(2));
-            if (STORE_SETTINGS.loyaltyEnabled === false) {
+            if (STORE_SETTINGS.loyaltyEnabled !== true) {
               showToast('⏸️ برنامج الولاء متوقف مؤقتاً من الإدارة حالياً', true);
             } else if (LOYALTY_STATE.points > 0) {
               showToast(`👑 رصيدك الحالي: ${LOYALTY_STATE.points} نقطة تساوي ${valEgp} ج.م!`, false);
@@ -5839,7 +5868,7 @@
 
       const loyaltyBoxEl = document.getElementById('loyaltyBox');
       if (loyaltyBoxEl) {
-        if (!loyaltyInfo.isEnabled) {
+        if (STORE_SETTINGS.loyaltyEnabled !== true || !loyaltyInfo.isEnabled) {
           loyaltyBoxEl.classList.add('hidden');
           loyaltyBoxEl.style.display = 'none';
         } else {
@@ -6370,10 +6399,51 @@
     let scSpeakSessionId = 0;
     let scSpeakDelayTimer = null;
     let scCachedArVoice = null;
+    let scActiveChefAudio = null;
+    let scChefSpeakAbortController = null;
+    let scChefAudioCtx = null;
+    const scChefAudioCache = new Map();
+
+    function unlockChefAudioPlayback() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!scChefAudioCtx) {
+          scChefAudioCtx = new AudioCtx();
+        }
+        if (scChefAudioCtx.state === 'suspended' && typeof scChefAudioCtx.resume === 'function') {
+          scChefAudioCtx.resume().catch(() => {});
+        }
+        const buf = scChefAudioCtx.createBuffer(1, 1, 22050);
+        const src = scChefAudioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(scChefAudioCtx.destination);
+        if (typeof src.start === 'function') src.start(0);
+      } catch (e) {}
+    }
+
+    function stopChefAudioElement() {
+      if (scActiveChefAudio) {
+        try {
+          scActiveChefAudio.onended = null;
+          scActiveChefAudio.onerror = null;
+          scActiveChefAudio.pause();
+          scActiveChefAudio.currentTime = 0;
+          scActiveChefAudio.removeAttribute('src');
+          if (typeof scActiveChefAudio.load === 'function') scActiveChefAudio.load();
+        } catch (e) {}
+        scActiveChefAudio = null;
+      }
+    }
 
     function stopChefSpeaking() {
       scSpeakSessionId++;
       clearTimeout(scSpeakDelayTimer);
+      if (scChefSpeakAbortController) {
+        try { scChefSpeakAbortController.abort(); } catch (e) {}
+        scChefSpeakAbortController = null;
+      }
+      stopChefAudioElement();
       window.__scActiveUtterance = null;
       try {
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -6423,8 +6493,8 @@
       }
     } catch (e) {}
 
-    function splitChefTextIntoSentences(rawText) {
-      const normalized = String(rawText || '')
+    function cleanChefTextForSpeech(rawText) {
+      return String(rawText || '')
         .replace(/(\d+)\s*\/\s*(\d+)/g, '$1 في $2')
         .replace(/ج\.م/g, ' جنيه ')
         .replace(/(\d+(?:\.\d+)?)\s*ج(?=\s|$|[،.!؟:;])/g, '$1 جنيه')
@@ -6437,11 +6507,16 @@
         .replace(/1\.5\s*كجم/g, ' كيلو ونص ')
         .replace(/كجم/g, ' كيلو ')
         .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\uFE0E\uFE0F\u200D]/gu, ' ')
-        .replace(/[*#_\/\\|\-~=+<>@&$%^•↳▪▫▸▹◆◇★☆()[\]{}«»"']+/g, ' ')
+        .replace(/[*#_`~|\\\/\-=+<>@&$%^•↳▪▫▸▹◆◇★☆()[\]{}«»"']+/g, ' ')
         .replace(/—/g, '، ')
         .replace(/\r?\n+/g, '. ')
         .replace(/[ \t]+/g, ' ')
+        .replace(/\s+([،.!?؟])/g, '$1')
         .trim();
+    }
+
+    function splitChefTextIntoSentences(rawText) {
+      const normalized = cleanChefTextForSpeech(rawText);
       if (!normalized) return [];
 
       const rawSegments = normalized
@@ -6452,7 +6527,6 @@
       const chunks = [];
       for (let i = 0; i < rawSegments.length; i++) {
         let seg = rawSegments[i];
-        // تقسيم الجمل الطويلة جداً على أقرب مسافة حتى لا ينقطع الصوت في iOS أو يبدو آلياً
         while (seg.length > 115) {
           let splitAt = seg.lastIndexOf(' ', 110);
           if (splitAt < 40) splitAt = seg.indexOf(' ', 85);
@@ -6470,15 +6544,13 @@
       return chunks;
     }
 
-    function speakChefText(rawText) {
-      if (!('speechSynthesis' in window)) {
-        return;
-      }
+    function speakChefFallbackBrowserTTS(rawText, expectedSessionId) {
+      if (!('speechSynthesis' in window)) return;
+      if (expectedSessionId !== undefined && expectedSessionId !== scSpeakSessionId) return;
       try {
         const synth = window.speechSynthesis;
         const wasBusy = Boolean(synth.speaking || synth.pending);
-        scSpeakSessionId++;
-        const sessionId = scSpeakSessionId;
+        const sessionId = expectedSessionId !== undefined ? expectedSessionId : scSpeakSessionId;
         clearTimeout(scSpeakDelayTimer);
         window.__scActiveUtterance = null;
         if (wasBusy) {
@@ -6539,14 +6611,172 @@
       } catch (e) {}
     }
 
+    async function playChefBase64Audio(audioBase64, mimeType, sessionId, fallbackCleanText) {
+      if (sessionId !== scSpeakSessionId) return false;
+      stopChefAudioElement();
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+
+      const cleanB64 = String(audioBase64 || '').trim();
+      if (!cleanB64) return false;
+      const safeMime = String(mimeType || 'audio/mpeg').trim() || 'audio/mpeg';
+      const dataSrc = cleanB64.startsWith('data:') ? cleanB64 : ('data:' + safeMime + ';base64,' + cleanB64);
+
+      const audio = new Audio(dataSrc);
+      audio.preload = 'auto';
+      audio.playsInline = true;
+      scActiveChefAudio = audio;
+
+      return new Promise((resolve) => {
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          resolve(ok);
+        };
+
+        audio.onended = () => {
+          if (scActiveChefAudio === audio) {
+            scActiveChefAudio = null;
+          }
+          finish(true);
+        };
+        audio.onerror = () => {
+          if (scActiveChefAudio === audio) {
+            scActiveChefAudio = null;
+          }
+          if (sessionId === scSpeakSessionId && fallbackCleanText) {
+            speakChefFallbackBrowserTTS(fallbackCleanText, sessionId);
+          }
+          finish(false);
+        };
+
+        try {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              if (sessionId !== scSpeakSessionId) {
+                stopChefAudioElement();
+                finish(false);
+                return;
+              }
+              finish(true);
+            }).catch((err) => {
+              if (scActiveChefAudio === audio) {
+                scActiveChefAudio = null;
+              }
+              if (sessionId === scSpeakSessionId && (!err || err.name !== 'AbortError')) {
+                if (fallbackCleanText) speakChefFallbackBrowserTTS(fallbackCleanText, sessionId);
+              }
+              finish(false);
+            });
+          } else {
+            finish(true);
+          }
+        } catch (err) {
+          if (scActiveChefAudio === audio) {
+            scActiveChefAudio = null;
+          }
+          if (sessionId === scSpeakSessionId && fallbackCleanText) {
+            speakChefFallbackBrowserTTS(fallbackCleanText, sessionId);
+          }
+          finish(false);
+        }
+      });
+    }
+
+    async function speakChefReply(rawText) {
+      const cleanText = cleanChefTextForSpeech(rawText);
+      if (!cleanText) return;
+
+      stopChefSpeaking();
+      const sessionId = scSpeakSessionId;
+
+      // 1. فحص الذاكرة المؤقتة السريعة (0ms) لتجنب استهلاك السيرفر عند تكرار الاستماع
+      const cached = scChefAudioCache.get(cleanText);
+      if (cached && cached.audioBase64) {
+        await playChefBase64Audio(cached.audioBase64, cached.mimeType, sessionId, cleanText);
+        return;
+      }
+
+      // 2. إذا كان المتصفح غير متصل بالإنترنت، التوجه مباشرة للاحتياطي الصامت
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        speakChefFallbackBrowserTTS(cleanText, sessionId);
+        return;
+      }
+
+      const targetUrl = (typeof API_URL === 'string' && API_URL) ? API_URL : getCloudApiUrl();
+      if (!targetUrl || !targetUrl.startsWith('https://')) {
+        speakChefFallbackBrowserTTS(cleanText, sessionId);
+        return;
+      }
+
+      const controller = new AbortController();
+      scChefSpeakAbortController = controller;
+      const timeoutId = setTimeout(() => {
+        try { controller.abort(); } catch (e) {}
+      }, 8000);
+
+      try {
+        const res = await fetch(targetUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'speakChef', text: cleanText }),
+          signal: controller.signal
+        });
+
+        if (!res.ok) throw new Error('HTTP_' + res.status);
+        const rawBody = await res.text();
+        const data = JSON.parse(rawBody);
+
+        if (sessionId !== scSpeakSessionId) return;
+
+        if (data && data.audioBase64 && String(data.audioBase64).trim().length > 20) {
+          const audioBase64 = String(data.audioBase64).trim();
+          const mimeType = String(data.mimeType || data.mime || 'audio/mpeg').trim() || 'audio/mpeg';
+          if (scChefAudioCache.size >= 50) {
+            const oldestKey = scChefAudioCache.keys().next().value;
+            if (oldestKey !== undefined) scChefAudioCache.delete(oldestKey);
+          }
+          scChefAudioCache.set(cleanText, { audioBase64, mimeType });
+          await playChefBase64Audio(audioBase64, mimeType, sessionId, cleanText);
+          return;
+        }
+
+        speakChefFallbackBrowserTTS(cleanText, sessionId);
+      } catch (err) {
+        if (sessionId === scSpeakSessionId) {
+          speakChefFallbackBrowserTTS(cleanText, sessionId);
+        }
+      } finally {
+        clearTimeout(timeoutId);
+        if (scChefSpeakAbortController === controller) {
+          scChefSpeakAbortController = null;
+        }
+      }
+    }
+    window.speakChefReply = speakChefReply;
+
+    function speakChefText(rawText) {
+      return speakChefReply(rawText);
+    }
+    window.speakChefText = speakChefText;
+
     function speakAiMessageByIndex(idx) {
+      unlockChefAudioPlayback();
       const m = aiChatHistory[Number(idx)];
-      if (m && m.text) speakChefText(m.text);
+      if (m && m.text) speakChefReply(m.text);
     }
 
     function toggleAiAutoSpeak() {
       aiAutoSpeakEnabled = !aiAutoSpeakEnabled;
-      if (!aiAutoSpeakEnabled) stopChefSpeaking();
+      if (!aiAutoSpeakEnabled) {
+        stopChefSpeaking();
+      } else {
+        unlockChefAudioPlayback();
+      }
       const btn = document.getElementById('aiAutoSpeakBtn');
       if (btn) {
         btn.textContent = aiAutoSpeakEnabled ? '🔊 صوت' : '🔇 كتم';
@@ -6558,7 +6788,7 @@
           btn.classList.add('bg-[#161616]', 'border-[#D4AF37]/35', 'text-stone-400');
         }
       }
-      showToast(aiAutoSpeakEnabled ? '🔊 تم تفعيل قراءة ردود شيف سويت بصوت هادئ' : '🔇 تم إيقاف القراءة الصوتية التلقائية', false);
+      showToast(aiAutoSpeakEnabled ? '🔊 تم تفعيل الصوت البشري لشيف سويت' : '🔇 تم إيقاف القراءة الصوتية التلقائية', false);
     }
 
     function updateVoiceMicUI(listening) {
@@ -7458,7 +7688,11 @@
         try { scAiAbortController.abort(); } catch (e) {}
         scAiAbortController = null;
       }
-      if (!aiAutoSpeakEnabled) stopChefSpeaking();
+      if (!aiAutoSpeakEnabled) {
+        stopChefSpeaking();
+      } else {
+        unlockChefAudioPlayback();
+      }
 
       const reqSeq = ++scAiRequestSeq;
       aiChatHistory.push({ role: 'user', text: q });
@@ -7480,7 +7714,7 @@
       }
       renderAiMessages();
       if (finalReply && aiAutoSpeakEnabled) {
-        speakChefText(finalReply.replyText);
+        speakChefReply(finalReply.replyText);
       }
     }
 
