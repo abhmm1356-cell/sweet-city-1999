@@ -397,6 +397,48 @@
       justify-content: space-between;
       gap: 6px;
     }
+    #cartModal .sc-seg-btn {
+      padding: 6px 8px;
+    }
+    #cartModal #cartItemsContainer > div {
+      padding: 4px 8px;
+    }
+    #cartModal #cartUpsellWrap {
+      height: 44px;
+      max-height: 44px;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+    #cartModal #cartUpsellWrap.hidden {
+      display: none !important;
+    }
+    #cartModal #cartUpsellWrap .sc-upsell-card {
+      flex: 0 0 auto;
+      min-width: 156px;
+      max-width: 210px;
+      height: 36px;
+      padding: 3px 6px;
+      border-radius: 10px;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+    }
+    #cartModal #cartUpsellWrap .sc-upsell-card > div {
+      align-items: center;
+      gap: 4px;
+      flex: 1 1 0%;
+      overflow: hidden;
+    }
+    #cartModal #cartUpsellWrap .sc-upsell-card > button {
+      width: auto !important;
+      flex-shrink: 0;
+      padding: 4px 8px !important;
+      font-size: 9.5px !important;
+      white-space: nowrap;
+    }
     .sc-action-btn {
       border-radius: 10px !important;
       background: linear-gradient(160deg, #1e1a12 0%, #14110b 100%);
@@ -1649,39 +1691,38 @@
   <button type="button" id="scBackToTopBtn" onclick="scrollBackToTop()" aria-label="العودة للأعلى" title="العودة للأعلى" class="sc-back-to-top">↑</button>
 
   <!-- نافذة سلة الطلبات وتأكيد الفاتورة - هيكل مرن مع هيدر وفوتر ثابتين وتمرير سلس -->
-  <div id="cartModal" onclick="if(event.target===this) closeCartModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-1.5 sm:p-3 overflow-y-auto">
-    <div class="card-surface w-full max-w-md max-h-[92vh] max-h-[92dvh] rounded-[22px] p-2.5 sm:p-3.5 border-2 border-[#d4af37] flex flex-col gap-1.5 shadow-2xl">
+  <div id="cartModal" onclick="if(event.target===this) closeCartModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-1 sm:p-2.5 overflow-y-auto">
+    <div class="card-surface w-full max-w-md max-h-[96vh] max-h-[96dvh] rounded-[20px] p-2 sm:p-2.5 border-2 border-[#D4AF37] bg-[#0F0F0F] flex flex-col gap-1 shadow-2xl">
       <div class="shrink-0">
-        <div class="flex items-center justify-between gap-1.5 pb-1.5 border-b border-[#d4af37]/25">
-          <h2 class="text-xs sm:text-sm font-black text-[#e3b938] truncate">🛒 سلة الطلبات وتأكيد الفاتورة</h2>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="returnToMenuFromModal('cartModal')" class="px-2.5 py-1 rounded-lg bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 text-[10.5px] font-black cursor-pointer transition active:scale-95 whitespace-nowrap shrink-0">→ الرجوع للمنيو</button>
-            <button type="button" id="clearCartBtn" onclick="clearCart()" style="display:none;" class="items-center gap-1 px-2 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0">🗑️ إفراغ</button>
-            <button type="button" onclick="closeCartModal()" aria-label="إغلاق السلة" class="w-7 h-7 rounded-full bg-[#1c1912] border border-[#d4af37]/30 text-stone-300 flex items-center justify-center text-sm font-bold cursor-pointer">×</button>
+        <div class="flex items-center justify-between gap-1 pb-1 border-b border-[#D4AF37]/25">
+          <h2 class="text-[11px] sm:text-sm font-black text-[#D4AF37] whitespace-nowrap shrink-0">🛒 سلة الطلبات<span class="hidden sm:inline"> وتأكيد الفاتورة</span></h2>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="returnToMenuFromModal('cartModal')" class="px-2 py-1 rounded-lg bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 text-[10px] font-black cursor-pointer transition active:scale-95 whitespace-nowrap shrink-0">→ الرجوع للمنيو</button>
+            <button type="button" id="clearCartBtn" onclick="clearCart()" style="display:none;" class="items-center gap-1 px-2 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0 whitespace-nowrap">🗑️ إفراغ</button>
+            <button type="button" onclick="closeCartModal()" aria-label="إغلاق السلة" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#1c1912] border border-[#D4AF37]/30 text-stone-300 flex items-center justify-center text-sm font-bold cursor-pointer shrink-0">×</button>
           </div>
         </div>
       </div>
 
-      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-1.5 py-0.5">
-        <div class="relative overflow-hidden px-2.5 py-1.5 rounded-xl bg-[#1a1710] border border-[#d4af37]/30 flex items-center justify-between gap-2 text-[10px] font-black">
+      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-1">
+        <div class="relative overflow-hidden px-2.5 py-1.5 rounded-xl bg-[#1a1710] border border-[#D4AF37]/30 flex items-center justify-between gap-2 text-[10px] font-black">
           <span id="freeDelivText" class="text-white truncate flex-1 min-w-0 leading-tight">🎁 أضف منتجات للحصول على توصيل مجاني!</span>
-          <span id="freeDelivPct" class="text-[#e3b938] shrink-0 whitespace-nowrap">0 ج.م</span>
+          <span id="freeDelivPct" class="hidden" aria-hidden="true">0 ج.م</span>
           <div class="absolute bottom-0 inset-x-0 h-[2px] bg-black/70 overflow-hidden">
-            <div id="freeDelivBar" class="h-full transition-all duration-300" style="width:0%; background: linear-gradient(90deg, #e3b938, #22c55e);"></div>
+            <div id="freeDelivBar" class="h-full transition-all duration-300" style="width:0%; background: linear-gradient(90deg, #D4AF37, #22c55e);"></div>
           </div>
         </div>
-        <div id="cartItemsContainer" class="space-y-1 max-h-[180px] overflow-y-auto no-scrollbar pr-0.5"></div>
+        <div id="cartItemsContainer" class="space-y-1 max-h-[125px] overflow-y-auto no-scrollbar pr-0.5"></div>
 
-        <!-- محرك زيادة المبيعات الذكي داخل السلة (Smart Cart Upsell) -->
-        <div id="cartUpsellWrap" class="hidden rounded-xl bg-[#15120c] border border-[#d4af37]/35 p-2 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-black text-[#f3d266]">✨ دلّع طلبك بإضافة سريعة</span>
-            <span class="text-[9.5px] font-bold text-stone-400">بضغطة واحدة</span>
+        <!-- محرك زيادة المبيعات الذكي داخل السلة (صف أفقي مضغوط <= 44px) -->
+        <div id="cartUpsellWrap" class="hidden rounded-xl bg-[#15120c] border border-[#D4AF37]/35">
+          <div class="shrink-0 flex items-center gap-1">
+            <span class="text-[10px] font-black text-[#D4AF37] whitespace-nowrap">✨ دلّع طلبك:</span>
           </div>
-          <div id="cartUpsellList" class="flex items-stretch gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <div id="cartUpsellList" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
         </div>
 
-        <div class="space-y-1.5">
+        <div class="space-y-1">
           <div class="sc-segmented-control" role="tablist" aria-label="طريقة الاستلام">
             <button type="button" id="btnDelivHome" onclick="setDeliveryMethod('delivery')" class="sc-seg-btn active">
               <span>🛵</span><span>توصيل للمنزل</span>
@@ -1691,35 +1732,35 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="grid grid-cols-2 gap-1">
             <div class="min-w-0">
-              <input id="custName" type="text" oninput="clearCheckoutFieldError('custName')" placeholder="الاسم بالكامل *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/30 text-[16px] text-white outline-none focus:border-[#d4af37]" />
+              <input id="custName" type="text" oninput="clearCheckoutFieldError('custName')" placeholder="الاسم بالكامل *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#D4AF37]/30 text-[16px] text-white outline-none focus:border-[#D4AF37]" />
               <p id="errCustName" class="sc-field-err-msg hidden"></p>
             </div>
             <div class="min-w-0">
-              <input id="custPhone" type="tel" maxlength="20" dir="ltr" oninput="handleCustPhoneInput(this)" placeholder="الموبايل 01xxxxxxxxx *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/30 text-[16px] text-white text-left outline-none focus:border-[#d4af37]" />
+              <input id="custPhone" type="tel" maxlength="20" dir="ltr" oninput="handleCustPhoneInput(this)" placeholder="الموبايل 01xxxxxxxxx *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#D4AF37]/30 text-[16px] text-white text-left outline-none focus:border-[#D4AF37]" />
               <p id="errCustPhone" class="sc-field-err-msg hidden"></p>
             </div>
           </div>
 
-          <div id="deliveryAddressSection" class="space-y-1.5">
-            <button type="button" onclick="detectGPS()" id="gpsBtn" aria-label="تحديد موقعي للدليفري (GPS)" class="w-full py-1.5 px-3 rounded-xl border border-dashed border-[#d4af37]/70 bg-[#272011] text-[#e3b938] text-[11px] font-black flex items-center justify-center gap-1.5 hover:bg-[#322915] transition cursor-pointer">
-              <span>📍</span>
-              <span id="gpsBtnText" class="whitespace-normal">تحديد موقعي للدليفري (GPS)</span>
-            </button>
-            <div class="min-w-0">
-              <textarea id="custAddress" rows="2" oninput="clearCheckoutFieldError('custAddress')" placeholder="اكتب عنوانك بالتفصيل (الحي، المجاورة، الشارع، رقم العمارة، وعلامة مميزة) *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/35 text-[16px] leading-snug text-white outline-none focus:border-[#d4af37] resize-none"></textarea>
-              <p id="errCustAddress" class="sc-field-err-msg hidden"></p>
+          <div id="deliveryAddressSection" class="space-y-1">
+            <div class="flex items-center gap-1">
+              <input id="custAddress" type="text" oninput="clearCheckoutFieldError('custAddress')" placeholder="العنوان بالتفصيل (الحي، الشارع، العمارة) *" class="flex-1 min-w-0 h-[38px] py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#D4AF37]/35 text-[16px] text-white outline-none focus:border-[#D4AF37]" />
+              <button type="button" onclick="detectGPS()" id="gpsBtn" aria-label="تحديد موقعي للدليفري (GPS)" class="h-[38px] max-w-[136px] py-1.5 px-2.5 rounded-xl border border-dashed border-[#D4AF37]/70 bg-[#272011] text-[#D4AF37] text-[10.5px] font-black flex items-center justify-center gap-1 hover:bg-[#322915] transition cursor-pointer shrink-0">
+                <span class="shrink-0">📍</span>
+                <span id="gpsBtnText" class="truncate">موقعي (GPS)</span>
+              </button>
             </div>
+            <p id="errCustAddress" class="sc-field-err-msg hidden"></p>
           </div>
 
           <!-- خيار وقت الاستلام المفضل عند اختيار الاستلام من الفرع -->
-          <div id="pickupTimeSection" class="hidden p-2 rounded-xl bg-[#16130d] border border-emerald-500/35 space-y-1">
+          <div id="pickupTimeSection" class="hidden p-1.5 rounded-xl bg-[#16130d] border border-emerald-500/35 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <label for="custPickupTime" class="text-[10.5px] font-black text-emerald-300">🕒 وقت الاستلام المفضل من الفرع</label>
-              <span class="text-[9.5px] font-bold text-[#f3d266]">رسوم التوصيل: 0 ج.م</span>
+              <span class="text-[9.5px] font-bold text-[#D4AF37]">رسوم التوصيل: 0 ج.م</span>
             </div>
-            <select id="custPickupTime" class="w-full py-1.5 px-2.5 rounded-xl bg-[#100e09] border border-[#d4af37]/40 text-[16px] font-bold text-white outline-none focus:border-[#d4af37]">
+            <select id="custPickupTime" class="w-full py-1.5 px-2.5 rounded-xl bg-[#100e09] border border-[#D4AF37]/40 text-[16px] font-bold text-white outline-none focus:border-[#D4AF37]">
               <option value="في أقرب وقت (خلال 20 دقيقة)">في أقرب وقت (خلال 20 دقيقة)</option>
               <option value="بعد 30 دقيقة">بعد 30 دقيقة</option>
               <option value="بعد ساعة">بعد ساعة</option>
@@ -1728,9 +1769,9 @@
             </select>
           </div>
 
-          <div class="p-2 rounded-xl bg-[#181510] border border-[#d4af37]/30 space-y-2">
+          <div class="p-1.5 rounded-xl bg-[#181510] border border-[#D4AF37]/30 space-y-1">
             <div class="grid grid-cols-3 gap-1">
-              <button type="button" id="payBtnCash" onclick="setPaymentMethod('cash')" class="py-1.5 px-1 rounded-lg border border-[#d4af37] bg-[#362d17] text-[#e3b938] font-black text-[9.5px] sm:text-[10px] leading-tight cursor-pointer">
+              <button type="button" id="payBtnCash" onclick="setPaymentMethod('cash')" class="py-1.5 px-1 rounded-lg border border-[#D4AF37] bg-[#362d17] text-[#D4AF37] font-black text-[9.5px] sm:text-[10px] leading-tight cursor-pointer">
                 💵 الدفع عند الاستلام
               </button>
               <button type="button" id="payBtnVodafone" onclick="setPaymentMethod('vodafone')" class="py-1.5 px-1 rounded-lg border border-stone-800 bg-[#110f0a] text-stone-300 font-black text-[9.5px] sm:text-[10px] leading-tight cursor-pointer">
@@ -1740,83 +1781,76 @@
                 🏦 إنستا باي (InstaPay)
               </button>
             </div>
-            <div id="cartEPayDetailsWrap" class="hidden space-y-2 text-[10px]">
+            <div id="cartEPayDetailsWrap" class="hidden space-y-1 text-[10px]">
               <!-- صندوق فودافون كاش (يظهر فقط عند اختيار فودافون كاش) -->
-              <div id="cartVodafoneBox" class="hidden p-2.5 rounded-xl bg-[#121212] border border-[#d4af37]/55 flex flex-col items-center justify-between gap-1.5 text-center">
+              <div id="cartVodafoneBox" class="hidden p-2 rounded-xl bg-[#121212] border border-[#D4AF37]/55 flex flex-col items-center justify-between gap-1 text-center">
                 <span class="block w-full text-[10px] font-extrabold text-stone-200 leading-snug">📱 رقم التحويل — فودافون كاش (المحفظة)</span>
-                <span id="uiCartVodafoneNum" class="block w-full font-black text-[#e3b938] text-sm tracking-wider text-center" dir="ltr">01070822845</span>
-                <button type="button" id="btnCopyCartCash" data-copy-num="01070822845" onclick="copyActiveBranchWallet()" class="w-full py-1.5 px-2 rounded-lg bg-[#272011] hover:bg-[#332a17] border border-[#d4af37]/50 text-[#f3d266] text-[10.5px] font-black text-center cursor-pointer transition active:scale-95">📋 نسخ رقم فودافون كاش</button>
+                <span id="uiCartVodafoneNum" class="block w-full font-black text-[#D4AF37] text-sm tracking-wider text-center" dir="ltr">01070822845</span>
+                <button type="button" id="btnCopyCartCash" data-copy-num="01070822845" onclick="copyActiveBranchWallet()" class="w-full py-1.5 px-2 rounded-lg bg-[#272011] hover:bg-[#332a17] border border-[#D4AF37]/50 text-[#f3d266] text-[10.5px] font-black text-center cursor-pointer transition active:scale-95">📋 نسخ رقم فودافون كاش</button>
               </div>
               <!-- صندوق إنستا باي (يظهر فقط عند اختيار إنستا باي) -->
-              <div id="cartInstapayBox" class="hidden p-2.5 rounded-xl bg-[#121212] border border-[#d4af37]/55 flex flex-col items-center justify-between gap-1.5 text-center">
+              <div id="cartInstapayBox" class="hidden p-2 rounded-xl bg-[#121212] border border-[#D4AF37]/55 flex flex-col items-center justify-between gap-1 text-center">
                 <span class="block w-full text-[10px] font-extrabold text-stone-200 leading-snug">🏦 رقم التحويل — إنستا باي (InstaPay)</span>
-                <span id="uiCartInstapayNum" class="block w-full font-black text-[#e3b938] text-sm tracking-wider text-center" dir="ltr">01090000421</span>
-                <button type="button" id="btnCopyCartInstapay" data-copy-num="01090000421" onclick="copyActiveBranchInstaPay()" class="w-full py-1.5 px-2 rounded-lg bg-[#272011] hover:bg-[#332a17] border border-[#d4af37]/50 text-[#f3d266] text-[10.5px] font-black text-center cursor-pointer transition active:scale-95">📋 نسخ رقم إنستا باي</button>
+                <span id="uiCartInstapayNum" class="block w-full font-black text-[#D4AF37] text-sm tracking-wider text-center" dir="ltr">01090000421</span>
+                <button type="button" id="btnCopyCartInstapay" data-copy-num="01090000421" onclick="copyActiveBranchInstaPay()" class="w-full py-1.5 px-2 rounded-lg bg-[#272011] hover:bg-[#332a17] border border-[#D4AF37]/50 text-[#f3d266] text-[10.5px] font-black text-center cursor-pointer transition active:scale-95">📋 نسخ رقم إنستا باي</button>
               </div>
             </div>
-            <div id="ePayReceiptReminder" class="hidden px-2.5 py-2 rounded-xl bg-[#241c0d] border border-[#d4af37]/55 text-[#f7df91] text-[10px] font-bold leading-relaxed">
+            <div id="ePayReceiptReminder" class="hidden px-2.5 py-1.5 rounded-xl bg-[#241c0d] border border-[#D4AF37]/55 text-[#f7df91] text-[10px] font-bold leading-snug">
               📸 <span class="font-black text-[#ffe699]">تذكير لطيف للدفع الإلكتروني:</span> بعد تحويل المبلغ، برجاء إرفاق صورة (سكرين شوت) إيصال التحويل داخل محادثة الواتساب لتأكيد وتجهيز طلبك فوراً.
             </div>
           </div>
 
-          <!-- كود الخصم ونقاط الولاء (متصل فورياً بالسحابة) -->
-          <div class="p-2 rounded-xl bg-[#181510] border border-[#d4af37]/30 space-y-2">
-            <div class="flex items-center gap-1.5">
-              <input id="promoCodeInput" type="text" dir="ltr" maxlength="32" placeholder="كود الخصم (مثال: SWEET20)" class="flex-1 min-w-0 py-1.5 px-2.5 rounded-lg bg-[#110f0a] border border-[#d4af37]/30 text-[16px] text-white text-left uppercase outline-none focus:border-[#d4af37]" />
-              <button type="button" id="applyPromoBtn" onclick="applyPromoCode()" class="px-3 py-1.5 rounded-lg bg-[#2b2210] hover:bg-[#3a2e16] border border-[#d4af37]/55 text-[#f3d266] text-[10px] font-black cursor-pointer transition shrink-0">🎁 تطبيق</button>
+          <!-- كود الخصم ونقاط الولاء مدمجان في بطاقة واحدة مضغوطة -->
+          <div class="p-1.5 rounded-xl bg-[#181510] border border-[#D4AF37]/30 space-y-1">
+            <div class="flex items-center gap-1">
+              <input id="promoCodeInput" type="text" dir="ltr" maxlength="32" placeholder="كود الخصم (مثال: SWEET20)" class="flex-1 min-w-0 py-1.5 px-2.5 rounded-lg bg-[#110f0a] border border-[#D4AF37]/30 text-[16px] text-white text-left uppercase outline-none focus:border-[#D4AF37]" />
+              <button type="button" id="applyPromoBtn" onclick="applyPromoCode()" class="px-2.5 py-1.5 rounded-lg bg-[#2b2210] hover:bg-[#3a2e16] border border-[#D4AF37]/55 text-[#f3d266] text-[10px] font-black cursor-pointer transition shrink-0">🎁 تطبيق</button>
               <button type="button" id="clearPromoBtn" onclick="clearPromoCode()" class="hidden px-2 py-1.5 rounded-lg bg-red-950/60 border border-red-500/40 text-red-200 text-[10px] font-black cursor-pointer shrink-0">✕</button>
             </div>
             <div id="promoStatusMsg" class="hidden text-[10px] font-bold px-1"></div>
 
-            <!-- بطاقة برنامج الولاء الفاخرة (أسود وذهبي ملكي) -->
-            <div id="loyaltyBox" class="mt-2 p-2.5 rounded-xl bg-gradient-to-br from-[#120e08] via-[#1c1509] to-[#0e0b06] border border-[#d4af37]/60 shadow-[0_6px_20px_rgba(212,175,55,0.12)] space-y-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="text-sm shrink-0">👑</span>
-                  <span class="text-[11px] font-black text-[#f3d266] leading-tight">برنامج ولاء سويت سيتي (نقاطك = فلوس)</span>
-                </div>
-                <button type="button" id="btnCheckLoyaltyPoints" onclick="handleManualLoyaltyLookup()" class="px-2.5 py-1 rounded-lg bg-[#2b210e] hover:bg-[#3b2e13] border border-[#d4af37]/70 text-[#ffe699] text-[10px] font-black cursor-pointer transition active:scale-95 shrink-0">
-                  🔍 استعلام عن نقاطي
+            <div id="loyaltyBox" class="pt-1 border-t border-[#D4AF37]/20 flex items-center justify-between gap-1.5 flex-wrap">
+              <div class="flex items-center gap-1 min-w-0 flex-1">
+                <span class="text-xs shrink-0">👑</span>
+                <span id="loyaltyBalanceInfo" class="text-[10px] font-bold text-[#f4e4b8] truncate">نقاط الولاء: أدخل رقمك واستعلم</span>
+                <span id="loyaltyEarnPreview" class="text-[#D4AF37] font-black shrink-0 text-[9px]"></span>
+              </div>
+              <input id="useLoyaltyToggle" type="checkbox" class="hidden" />
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" id="btnCheckLoyaltyPoints" onclick="handleManualLoyaltyLookup()" class="px-2 py-1.5 rounded-lg bg-[#2b210e] hover:bg-[#3b2e13] border border-[#D4AF37]/65 text-[#ffe699] text-[10px] font-black cursor-pointer transition active:scale-95 shrink-0 whitespace-nowrap">🔍 استعلام</button>
+                <button type="button" id="btnRedeemLoyalty" onclick="toggleUseLoyaltyPoints()" class="hidden px-2.5 py-1.5 rounded-lg border border-transparent bg-gradient-to-r from-[#D4AF37] via-[#f5d56c] to-[#c99e28] hover:brightness-110 text-[#0F0F0F] font-black text-[10px] shadow-sm transition active:scale-95 cursor-pointer flex items-center justify-center gap-1 shrink-0 whitespace-nowrap">
+                  <span id="btnRedeemLoyaltyText">استبدال النقاط ✨</span>
                 </button>
               </div>
-
-              <div class="flex items-center justify-between gap-2 text-[10px] px-2 py-1.5 rounded-lg bg-black/50 border border-[#d4af37]/25">
-                <span id="loyaltyBalanceInfo" class="font-bold text-[#f4e4b8] leading-relaxed">أدخل رقم موبايلك (11 رقم) واضغط «استعلام عن نقاطي» لمعرفة رصيدك الفوري</span>
-                <span id="loyaltyEarnPreview" class="text-[#d4af37] font-black shrink-0 text-[9px]"></span>
-              </div>
-
-              <input id="useLoyaltyToggle" type="checkbox" class="hidden" />
-              <button type="button" id="btnRedeemLoyalty" onclick="toggleUseLoyaltyPoints()" class="hidden w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f5d56c] to-[#c99e28] hover:brightness-110 text-black font-black text-[11px] shadow-md transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-1.5">
-                <span id="btnRedeemLoyaltyText">استبدال النقاط وخصمها من الفاتورة الآن ✨</span>
-              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="shrink-0 space-y-1.5 pt-1 border-t border-[#d4af37]/20">
-        <div id="summaryDiscountRow" class="hidden px-3 py-1 rounded-xl bg-emerald-950/50 border border-emerald-500/35 flex items-center justify-between text-[10px] font-black text-emerald-300">
+      <!-- شريط الإجمالي وزر الإرسال مثبت بالأسفل في سطرين فقط -->
+      <div class="sticky bottom-0 z-10 shrink-0 bg-[#0F0F0F]/95 space-y-1 pt-1 border-t border-[#D4AF37]/25">
+        <div id="summaryDiscountRow" class="hidden px-2.5 py-1 rounded-lg bg-emerald-950/50 border border-emerald-500/35 flex items-center justify-between text-[10px] font-black text-emerald-300">
           <span id="summaryDiscountLabel">🎁 خصم كود العرض</span>
           <span id="summaryDiscountAmount">-0 ج.م</span>
         </div>
-        <div id="summaryLoyaltyDiscountRow" class="hidden px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#241b09] via-[#1b1407] to-[#241b09] border border-[#d4af37]/60 flex items-center justify-between text-[10px] font-black text-[#f5d56c]">
+        <div id="summaryLoyaltyDiscountRow" class="hidden px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#241b09] via-[#1b1407] to-[#241b09] border border-[#D4AF37]/60 flex items-center justify-between text-[10px] font-black text-[#f5d56c]">
           <span id="summaryLoyaltyDiscountLabel">💎 خصم نقاط الولاء</span>
           <span id="summaryLoyaltyDiscountAmount" class="text-emerald-300">-0 ج.م</span>
         </div>
-        <div class="px-3 py-1.5 rounded-xl bg-[#110f0a] border border-[#d4af37]/25 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-          <div class="text-stone-300 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+        <div class="px-2.5 py-1.5 rounded-xl bg-[#15120c] border border-[#D4AF37]/30 flex items-center justify-between gap-1.5 text-[11px]">
+          <div class="text-stone-300 flex items-center gap-1.5 min-w-0 truncate">
             <span>الأصناف: <b><span id="summarySubtotal">0</span> ج</b></span>
             <span class="text-stone-600">|</span>
-            <span>التوصيل: <b class="text-[#e3b938]" id="summaryDelivery">0 ج.م</b></span>
+            <span class="truncate">التوصيل: <b class="text-[#D4AF37]" id="summaryDelivery">0 ج.م</b></span>
           </div>
-          <div class="text-xs sm:text-sm font-black text-[#e3b938]">
+          <div class="text-xs sm:text-sm font-black text-[#D4AF37] shrink-0 whitespace-nowrap">
             الإجمالي: <span id="summaryTotal">0</span> ج.م
           </div>
         </div>
 
-        <div id="errCartEmpty" class="hidden px-3 py-1.5 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-[10px] font-black text-center"></div>
+        <div id="errCartEmpty" class="hidden px-2.5 py-1 rounded-lg bg-red-950/70 border border-red-500/50 text-red-200 text-[10px] font-black text-center"></div>
 
-        <button type="button" id="cartSubmitBtn" onclick="submitOrderWhatsApp()" class="w-full bg-[#e3b938] hover:bg-[#f2c94c] text-black font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+        <button type="button" id="cartSubmitBtn" onclick="submitOrderWhatsApp()" class="w-full bg-[#D4AF37] hover:bg-[#f2c94c] text-[#0F0F0F] font-black py-1.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
           <span id="cartSubmitIcon">✅</span>
           <span id="cartSubmitText">تأكيد وإرسال الطلب عبر واتساب</span>
         </button>
@@ -2909,17 +2943,31 @@
         updateBranchItemsCounter();
       }
 
+      const loyaltyBoxEl = document.getElementById('loyaltyBox');
+      if (loyaltyBoxEl) {
+        const isLoyaltyOn = STORE_SETTINGS.loyaltyEnabled !== false && parseSheetBoolClient(STORE_SETTINGS.loyaltyEnabled, true);
+        if (!isLoyaltyOn) {
+          loyaltyBoxEl.classList.add('hidden');
+          loyaltyBoxEl.style.display = 'none';
+        } else {
+          loyaltyBoxEl.classList.remove('hidden');
+          loyaltyBoxEl.style.display = '';
+        }
+      }
+
       const submitBtn = document.getElementById('cartSubmitBtn');
       const submitIcon = document.getElementById('cartSubmitIcon');
       const submitText = document.getElementById('cartSubmitText');
       if (submitBtn && !isOpen && !isSubmittingOrder) {
         submitBtn.disabled = true;
-        submitBtn.className = 'w-full bg-red-950/90 border border-red-600 text-red-200 font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-1.5 cursor-not-allowed opacity-90';
+        submitBtn.classList.remove('bg-[#D4AF37]', 'hover:bg-[#f2c94c]', 'text-[#0F0F0F]', 'cursor-pointer');
+        submitBtn.classList.add('bg-red-950/90', 'border', 'border-red-600', 'text-red-200', 'cursor-not-allowed', 'opacity-90');
         if (submitIcon) submitIcon.textContent = '⛔';
         if (submitText) submitText.textContent = STORE_SETTINGS.closureMessage || 'نعتذر، المحل مزدحم حالياً وسنعاود استقبال الطلبات قريباً';
       } else if (submitBtn && isOpen && !isSubmittingOrder) {
         submitBtn.disabled = false;
-        submitBtn.className = 'w-full bg-[#e3b938] hover:bg-[#f2c94c] text-black font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+        submitBtn.classList.remove('bg-red-950/90', 'border', 'border-red-600', 'text-red-200', 'cursor-not-allowed', 'opacity-90');
+        submitBtn.classList.add('bg-[#D4AF37]', 'hover:bg-[#f2c94c]', 'text-[#0F0F0F]', 'cursor-pointer');
         if (submitIcon) submitIcon.textContent = '✅';
         if (submitText) submitText.textContent = 'تأكيد وإرسال الطلب عبر واتساب';
       }
@@ -3232,23 +3280,17 @@
           renderProducts();
         }
       }
-      if (typeof renderCartUpsell === 'function') {
-        const cartModalEl = document.getElementById('cartModal');
-        if (cartModalEl && !cartModalEl.classList.contains('hidden')) {
-          renderCartUpsell();
-        }
-      }
       if (typeof APPLIED_PROMO !== 'undefined' && APPLIED_PROMO && typeof isOfferCompatibleWithBranch === 'function' && !isOfferCompatibleWithBranch(APPLIED_PROMO, key)) {
         APPLIED_PROMO = null;
         if (typeof setPromoStatusUI === 'function') setPromoStatusUI('⚠️ تم إلغاء كود الخصم لأنه مخصص لفرع آخر', true);
         const clearPromoEl = document.getElementById('clearPromoBtn');
         if (clearPromoEl) clearPromoEl.classList.add('hidden');
       }
+      if (typeof reconcileCartWithMenu === 'function') {
+        reconcileCartWithMenu();
+      }
       if (typeof renderCart === 'function') {
-        const cartModalEl = document.getElementById('cartModal');
-        if (cartModalEl && !cartModalEl.classList.contains('hidden')) {
-          renderCart();
-        }
+        renderCart();
       }
 
       if (!opts.silent) {
@@ -4536,7 +4578,7 @@
       }
 
       const key = `${item.id}_${w}`;
-      const exactPrice = Number((item.price * w).toFixed(2));
+      const exactPrice = Math.round((Number(item.price) || 0) * w);
       const existing = cart.find(c => c.key === key);
       if (existing) {
         existing.qty += 1;
@@ -4630,8 +4672,9 @@
         clearBtn.style.display = (Array.isArray(cart) && cart.length > 0) ? 'inline-flex' : 'none';
         if (!cart || cart.length === 0) {
           clearBtn.dataset.confirming = '0';
-          clearBtn.innerHTML = '🗑️ إفراغ السلة';
-          clearBtn.className = 'items-center gap-1 px-2.5 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0';
+          clearBtn.innerHTML = '🗑️ إفراغ';
+          clearBtn.classList.remove('bg-red-700', 'hover:bg-red-600', 'border-red-300', 'text-white', 'animate-pulse');
+          clearBtn.classList.add('bg-[#251814]', 'hover:bg-red-950/80', 'border-red-500/45', 'text-red-300');
         }
       }
     }
@@ -4666,16 +4709,17 @@
           removedNames.push(c.name || ('صنف #' + c.itemId));
           return;
         }
-        if (!isItemAvailable(liveItem)) {
+        if (!isItemAvailable(liveItem) || (typeof getItemBranchFlag === 'function' && !getItemBranchFlag(liveItem, window.CURRENT_BRANCH))) {
           removedNames.push(c.name || liveItem.name);
           return;
         }
         const livePrice = Number(liveItem.price);
-        if (livePrice > 0 && livePrice !== Number(c.baseKiloPrice)) {
+        const expectedUnitPrice = c.unitMode === 'weight'
+          ? Math.round(livePrice * (Number(c.weightFactor) || 1))
+          : livePrice;
+        if (livePrice > 0 && (livePrice !== Number(c.baseKiloPrice) || expectedUnitPrice !== Number(c.unitPrice))) {
           c.baseKiloPrice = livePrice;
-          c.unitPrice = c.unitMode === 'weight'
-            ? Number((livePrice * (Number(c.weightFactor) || 1)).toFixed(2))
-            : livePrice;
+          c.unitPrice = expectedUnitPrice;
           pricesUpdated = true;
         }
         kept.push(c);
@@ -4691,7 +4735,7 @@
           renderCart();
         }
         if (removedNames.length > 0) {
-          showToast('⚠️ تم حذف أصناف غير متوفرة حالياً من السلة: ' + removedNames.join('، '), true);
+          showToast('⚠️ تم حذف أصناف غير متوفرة حالياً بهذا الفرع من السلة: ' + removedNames.join('، '), true);
         } else if (pricesUpdated) {
           showToast('🔄 تم تحديث أسعار بعض الأصناف في السلة وفق أحدث أسعار المنيو', false);
         }
@@ -4707,14 +4751,16 @@
       const btn = document.getElementById('clearCartBtn');
       if (btn && btn.dataset.confirming !== '1') {
         btn.dataset.confirming = '1';
-        btn.innerHTML = '⚠️ اضغط للتأكيد';
-        btn.className = 'items-center gap-1 px-2.5 py-1 rounded-lg bg-red-700 hover:bg-red-600 border border-red-300 text-white text-[10px] font-black cursor-pointer transition shrink-0 animate-pulse';
+        btn.innerHTML = '⚠️ تأكيد';
+        btn.classList.remove('bg-[#251814]', 'hover:bg-red-950/80', 'border-red-500/45', 'text-red-300');
+        btn.classList.add('bg-red-700', 'hover:bg-red-600', 'border-red-300', 'text-white', 'animate-pulse');
         if (_scClearCartTimer) clearTimeout(_scClearCartTimer);
         _scClearCartTimer = setTimeout(() => {
           if (btn && btn.dataset.confirming === '1') {
             btn.dataset.confirming = '0';
-            btn.innerHTML = '🗑️ إفراغ السلة';
-            btn.className = 'items-center gap-1 px-2.5 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0';
+            btn.innerHTML = '🗑️ إفراغ';
+            btn.classList.remove('bg-red-700', 'hover:bg-red-600', 'border-red-300', 'text-white', 'animate-pulse');
+            btn.classList.add('bg-[#251814]', 'hover:bg-red-950/80', 'border-red-500/45', 'text-red-300');
           }
         }, 3500);
         return;
@@ -4725,8 +4771,9 @@
       }
       if (btn) {
         btn.dataset.confirming = '0';
-        btn.innerHTML = '🗑️ إفراغ السلة';
-        btn.className = 'items-center gap-1 px-2.5 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0';
+        btn.innerHTML = '🗑️ إفراغ';
+        btn.classList.remove('bg-red-700', 'hover:bg-red-600', 'border-red-300', 'text-white', 'animate-pulse');
+        btn.classList.add('bg-[#251814]', 'hover:bg-red-950/80', 'border-red-500/45', 'text-red-300');
       }
       const previousItemIds = [...new Set(cart.map(c => c && (c.itemId !== undefined ? c.itemId : c.id)).filter(id => id !== undefined && id !== null))];
       cart = [];
@@ -4838,7 +4885,7 @@
     }
 
     function computeLoyaltyBreakdown(subtotalAfterPromo) {
-      const isEnabled = STORE_SETTINGS.loyaltyEnabled !== false;
+      const isEnabled = STORE_SETTINGS.loyaltyEnabled !== false && parseSheetBoolClient(STORE_SETTINGS.loyaltyEnabled, true);
       const pointValue = Math.max(0.05, Number(Number(STORE_SETTINGS.loyaltyPointValue || 0.5).toFixed(2)));
       const minRedeem = Math.max(1, Math.floor(Number(STORE_SETTINGS.loyaltyMinRedeem || 10)));
       const availPts = Math.max(0, Math.floor(Number(LOYALTY_STATE.points) || 0));
@@ -5282,7 +5329,7 @@
       }
 
       const btn = document.getElementById('btnCheckLoyaltyPoints');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الاستعلام...'; }
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري...'; }
 
       LOYALTY_STATE.phone = cleanPhone;
       LOYALTY_STATE.loading = true;
@@ -5353,7 +5400,7 @@
       } finally {
         clearTimeout(tid);
         LOYALTY_STATE.loading = false;
-        if (btn) { btn.disabled = false; btn.textContent = '🔍 استعلام عن نقاطي'; }
+        if (btn) { btn.disabled = false; btn.textContent = '🔍 استعلام'; }
         renderCart();
       }
     }
@@ -5453,8 +5500,9 @@
       const clearBtn = document.getElementById('clearCartBtn');
       if (clearBtn && clearBtn.dataset.confirming === '1') {
         clearBtn.dataset.confirming = '0';
-        clearBtn.innerHTML = '🗑️ إفراغ السلة';
-        clearBtn.className = 'items-center gap-1 px-2.5 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0';
+        clearBtn.innerHTML = '🗑️ إفراغ';
+        clearBtn.classList.remove('bg-red-700', 'hover:bg-red-600', 'border-red-300', 'text-white', 'animate-pulse');
+        clearBtn.classList.add('bg-[#251814]', 'hover:bg-red-950/80', 'border-red-500/45', 'text-red-300');
       }
       saveCustomerInfoToLocal();
       document.getElementById('cartModal')?.classList.add('hidden');
@@ -5509,7 +5557,7 @@
         if (inCartIds.has(Number(item.id))) return false;
         const p = Number(item.price) || 0;
         const mode = getItemUnitMode(item);
-        const effectiveUnitPrice = mode === 'weight' ? Number((p * 0.25).toFixed(2)) : p;
+        const effectiveUnitPrice = mode === 'weight' ? Math.round(p * 0.25) : p;
         return effectiveUnitPrice > 0 && effectiveUnitPrice <= 95;
       });
       const preferred = available.filter(i => preferredRegex.test(`${i.category || ''} ${i.name || ''}`));
@@ -5537,7 +5585,7 @@
       wrap.classList.remove('hidden');
       list.innerHTML = suggestions.map(item => {
         const mode = getItemUnitMode(item);
-        const unitPrice = mode === 'weight' ? Number((item.price * 0.25).toFixed(2)) : Number(item.price);
+        const unitPrice = mode === 'weight' ? Math.round((Number(item.price) || 0) * 0.25) : Number(item.price);
         const unitHint = mode === 'weight' ? 'ربع كيلو' : getUnitArabicWord(mode);
         const safeName = escapeHtml(item.name);
         const safeEmoji = escapeHtml(item.emoji || '✨');
@@ -5584,7 +5632,7 @@
       } else {
         const w = 0.25;
         const key = `${item.id}_${w}`;
-        const exactPrice = Number((item.price * w).toFixed(2));
+        const exactPrice = Math.round((Number(item.price) || 0) * w);
         const existing = cart.find(c => c.key === key);
         if (existing) {
           existing.qty += 1;
@@ -5790,6 +5838,17 @@
         }
       }
 
+      const loyaltyBoxEl = document.getElementById('loyaltyBox');
+      if (loyaltyBoxEl) {
+        if (!loyaltyInfo.isEnabled) {
+          loyaltyBoxEl.classList.add('hidden');
+          loyaltyBoxEl.style.display = 'none';
+        } else {
+          loyaltyBoxEl.classList.remove('hidden');
+          loyaltyBoxEl.style.display = '';
+        }
+      }
+
       const balEl = document.getElementById('loyaltyBalanceInfo');
       const earnEl = document.getElementById('loyaltyEarnPreview');
       const redeemBtn = document.getElementById('btnRedeemLoyalty');
@@ -5802,7 +5861,7 @@
 
       if (balEl) {
         if (!loyaltyInfo.isEnabled) {
-          balEl.textContent = '⏸️ برنامج نقاط الولاء متوقف مؤقتاً من إدارة الفرع حالياً.';
+          balEl.textContent = '';
         } else if (LOYALTY_STATE.loading) {
           balEl.textContent = '⏳ جاري الاستعلام عن رصيد نقاطك من السحابة...';
         } else if (LOYALTY_STATE.errorMsg) {
@@ -5818,7 +5877,7 @@
           }
           balEl.textContent = statusLine;
         } else {
-          balEl.textContent = 'أدخل رقم موبايلك (11 رقم) واضغط «استعلام عن نقاطي» لمعرفة رصيدك الفوري';
+          balEl.textContent = 'أدخل رقم موبايلك (11 رقم) واضغط «استعلام» لمعرفة رصيدك الفوري';
         }
       }
 
@@ -5828,12 +5887,14 @@
         if (loyaltyInfo.canRedeem && LOYALTY_STATE.checkedOnce) {
           redeemBtn.classList.remove('hidden');
           if (LOYALTY_STATE.usePoints && loyaltyInfo.redeemDiscount > 0) {
-            redeemBtn.className = 'w-full py-2 px-3 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-400/70 text-emerald-200 font-black text-[11px] shadow-md transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-1.5';
-            redeemBtnText.textContent = `✅ تم خصم ${loyaltyInfo.redeemPoints} نقطة (-${loyaltyInfo.redeemDiscount} ج.م) — اضغط للإلغاء`;
+            redeemBtn.classList.remove('bg-gradient-to-r', 'from-[#D4AF37]', 'via-[#f5d56c]', 'to-[#c99e28]', 'text-[#0F0F0F]', 'border-transparent');
+            redeemBtn.classList.add('bg-emerald-950/80', 'hover:bg-emerald-900/80', 'border-emerald-400/70', 'text-emerald-200');
+            redeemBtnText.textContent = `✅ خصم ${loyaltyInfo.redeemPoints}ن (-${loyaltyInfo.redeemDiscount}ج) — إلغاء`;
           } else {
             const maxPreviewDisc = Number(Math.min(subtotalAfterPromo, loyaltyInfo.fullEgpValue).toFixed(2));
-            redeemBtn.className = 'w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f5d56c] to-[#c99e28] hover:brightness-110 text-black font-black text-[11px] shadow-md transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-1.5';
-            redeemBtnText.textContent = `استبدال النقاط وخصمها من الفاتورة الآن ✨ (-${maxPreviewDisc} ج.م)`;
+            redeemBtn.classList.remove('bg-emerald-950/80', 'hover:bg-emerald-900/80', 'border-emerald-400/70', 'text-emerald-200');
+            redeemBtn.classList.add('bg-gradient-to-r', 'from-[#D4AF37]', 'via-[#f5d56c]', 'to-[#c99e28]', 'text-[#0F0F0F]', 'border-transparent');
+            redeemBtnText.textContent = `استبدال (-${maxPreviewDisc} ج) ✨`;
           }
         } else {
           redeemBtn.classList.add('hidden');
@@ -5845,8 +5906,9 @@
         clearBtn.style.display = (Array.isArray(cart) && cart.length > 0) ? 'inline-flex' : 'none';
         if (!cart || cart.length === 0) {
           clearBtn.dataset.confirming = '0';
-          clearBtn.innerHTML = '🗑️ إفراغ السلة';
-          clearBtn.className = 'items-center gap-1 px-2.5 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0';
+          clearBtn.innerHTML = '🗑️ إفراغ';
+          clearBtn.classList.remove('bg-red-700', 'hover:bg-red-600', 'border-red-300', 'text-white', 'animate-pulse');
+          clearBtn.classList.add('bg-[#251814]', 'hover:bg-red-950/80', 'border-red-500/45', 'text-red-300');
         }
       }
     }
@@ -6659,7 +6721,7 @@
         const parsedW = Number(customWeight);
         const w = (Number.isFinite(parsedW) && parsedW > 0) ? Math.round(parsedW * 100) / 100 : 0.5;
         const key = `${item.id}_${w}`;
-        const exactPrice = Number((item.price * w).toFixed(2));
+        const exactPrice = Math.round((Number(item.price) || 0) * w);
         const existing = cart.find(c => c.key === key);
         if (existing) existing.qty += 1;
         else cart.push({
@@ -6750,7 +6812,7 @@
                 const sMode = getItemUnitMode(sItem);
                 const mappedW = (m.suggestedWeights && m.suggestedWeights[sid]) ? Number(m.suggestedWeights[sid]) : (sMode === 'weight' ? 0.5 : 1);
                 const weightArg = sMode === 'weight' ? mappedW : 1;
-                const displayPrice = sMode === 'weight' ? Number((sItem.price * weightArg).toFixed(2)) : Number(sItem.price);
+                const displayPrice = sMode === 'weight' ? Math.round((Number(sItem.price) || 0) * weightArg) : Number(sItem.price);
                 const weightLabelShort = weightArg === 0.25 ? 'ربع كيلو' : (weightArg === 0.5 ? 'نص كيلو' : (weightArg === 1 ? 'الكيلو' : weightArg + ' كجم'));
                 const priceLine = sMode === 'weight'
                   ? `${weightLabelShort}: ${displayPrice} ج.م <span class="text-stone-400 font-normal">(الكيلو ${sItem.price} ج)</span>`
@@ -6821,7 +6883,7 @@
       const p = Number(item.price);
       if (!Number.isFinite(p) || p <= 0) return 0;
       const mode = getItemUnitMode(item);
-      if (mode === 'weight') return Number((p * 0.5).toFixed(2));
+      if (mode === 'weight') return Math.round(p * 0.5);
       return Number(p.toFixed(2));
     }
 
@@ -6875,7 +6937,7 @@
         const mode = getItemUnitMode(item);
         const p = Number(item.price) || 0;
         const w = mode === 'weight' ? (weightOverride || preferredWeight) : 1;
-        const unitCost = Number((mode === 'weight' ? p * w : p).toFixed(2));
+        const unitCost = mode === 'weight' ? Math.round(p * w) : Number(p.toFixed(2));
         const qtyText = mode === 'weight'
           ? (w === 0.25 ? 'ربع كيلو' : (w === 0.5 ? 'نص كيلو' : w + ' كجم'))
           : ('1 ' + getUnitArabicWord(mode));
@@ -6952,7 +7014,7 @@
       for (let i = 0; i < picks.length; i++) {
         const p = picks[i];
         if (p.mode === 'weight' && p.weightFactor === 0.25) {
-          const upgradedCost = Number((p.item.price * 0.5).toFixed(2));
+          const upgradedCost = Math.round((Number(p.item.price) || 0) * 0.5);
           const delta = Number((upgradedCost - p.unitCost).toFixed(2));
           if (delta > 0 && Number((runningTotal + delta).toFixed(2)) <= targetBudget) {
             picks[i] = buildEntry(p.item, 0.5);
