@@ -111,9 +111,9 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
     }
     body > div.max-w-lg {
-      padding-top: 4px !important;
-      padding-left: 10px !important;
-      padding-right: 10px !important;
+      padding-top: 2px !important;
+      padding-left: 8px !important;
+      padding-right: 8px !important;
     }
     header.card-surface {
       padding: 0 !important;
@@ -125,7 +125,7 @@
     .sc-cinematic-hero {
       position: relative;
       width: 100%;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid rgba(212, 175, 55, 0.45);
       background-color: #0F0F0F;
@@ -134,9 +134,16 @@
     .sc-hero-cover-wrap {
       position: relative;
       width: 100%;
-      min-height: 210px;
+      height: 144px;
+      min-height: 144px;
       overflow: hidden;
       background-color: #0F0F0F;
+    }
+    @media (min-width: 640px) {
+      .sc-hero-cover-wrap {
+        height: 208px;
+        min-height: 208px;
+      }
     }
     .sc-hero-cover-wrap > img#uiHeaderBranchImg {
       position: absolute;
@@ -154,7 +161,7 @@
       opacity: 0 !important;
     }
     .sc-hero-bottom-gradient {
-      background-image: linear-gradient(to top, rgba(15, 15, 15, 0.86) 0%, rgba(15, 15, 15, 0.42) 52%, rgba(15, 15, 15, 0) 100%);
+      background-image: linear-gradient(to top, rgba(15, 15, 15, 0.9) 0%, rgba(15, 15, 15, 0.5) 58%, rgba(15, 15, 15, 0) 100%);
     }
     .sc-header-photo-fallback {
       position: absolute;
@@ -178,12 +185,12 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background-color: rgba(15, 15, 15, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.24);
       color: #f3e4b2;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       line-height: 1.15;
       cursor: pointer;
@@ -204,14 +211,14 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
     #uiAddress {
-      font-size: 11px;
-      line-height: 1.45;
+      font-size: 10.5px;
+      line-height: 1.3;
       margin-top: 0;
       color: #e7e5e4;
     }
     #scLogoBtn {
-      width: 38px !important;
-      height: 38px !important;
+      width: 36px !important;
+      height: 36px !important;
     }
     @media (min-width: 640px) {
       #scLogoBtn {
@@ -220,7 +227,7 @@
       }
     }
     .sc-action-deck {
-      margin-top: 4px;
+      margin-top: 3px;
       padding: 0;
       border-radius: 0;
       background-color: transparent;
@@ -228,8 +235,8 @@
       box-shadow: none;
     }
     #searchInput {
-      padding-top: 5px !important;
-      padding-bottom: 5px !important;
+      padding-top: 4px !important;
+      padding-bottom: 4px !important;
       font-size: 16px !important;
     }
     @media (max-width: 1024px), (pointer: coarse) {
@@ -246,10 +253,10 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      margin-top: 4px;
-      margin-left: -10px;
-      margin-right: -10px;
-      padding: 4px 10px;
+      margin-top: 3px;
+      margin-left: -8px;
+      margin-right: -8px;
+      padding: 3px 8px;
       border-radius: 0;
       background-color: #0a0a0a;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -501,11 +508,12 @@
        شريط عروض وبوكسات اليوم الأفقي (Horizontal Spotlight Carousel)
        ===================================================================== */
     .sc-spotlight-section {
-      margin-top: 2px;
-      margin-bottom: 6px;
+      margin-top: 1px;
+      margin-bottom: 4px;
     }
     .sc-spotlight-track {
       display: flex;
+      align-items: stretch;
       gap: 8px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
@@ -518,21 +526,24 @@
       background: linear-gradient(155deg, #1f190d 0%, #14110b 58%, #0f0f0f 100%);
       border: 1px solid rgba(212, 175, 55, 0.38);
       border-radius: 15px;
-      padding: 7px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
     }
     .sc-spotlight-thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      border-radius: 11px;
+      border-radius: 10px;
       overflow: hidden;
       background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.26) 0%, rgba(28, 22, 11, 0.94) 68%, #0f0f0f 100%);
       border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .sc-spotlight-thumb.sc-spotlight-thumb--fallback {
+      aspect-ratio: auto;
+      height: 50px;
     }
     .sc-spotlight-thumb img {
       position: absolute;
@@ -660,7 +671,7 @@
       background-color: #0a0a0a;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.85);
-      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)) 12px;
+      padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px)) 10px;
       transform: translateZ(0);
       -webkit-transform: translateZ(0);
       backface-visibility: hidden;
@@ -780,17 +791,18 @@
       display: grid;
       grid-template-columns: 1.2fr 1.1fr 0.7fr;
       align-items: center;
-      gap: 4px;
-      padding: 3px;
-      border-radius: 12px;
+      gap: 3px;
+      padding: 2px;
+      border-radius: 11px;
       background-color: #151515;
       border: 1px solid rgba(255, 255, 255, 0.08);
       width: 100%;
     }
     .sc-branch-pill {
       min-width: 0;
-      padding: 4px 4px;
-      border-radius: 9px;
+      min-height: 27px;
+      padding: 3px 4px;
+      border-radius: 8px;
       font-size: 10px;
       font-weight: 800;
       color: #b8b2a6;
@@ -823,14 +835,14 @@
       justify-content: center;
       gap: 5px;
       width: 100%;
-      padding: 4px 8px;
-      border-radius: 10px;
+      padding: 3px 8px;
+      border-radius: 9px;
       background-color: #151515;
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: #ded8cc;
       font-weight: 700;
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.15;
       cursor: pointer;
       transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
@@ -842,13 +854,13 @@
     .sc-primary-actions-grid {
       display: grid;
       grid-template-columns: 1.3fr 0.7fr;
-      gap: 5px;
+      gap: 4px;
       width: 100%;
     }
     .sc-primary-cta-btn {
       min-width: 0;
-      min-height: 32px;
-      padding: 3px 8px;
+      min-height: 30px;
+      padding: 2px 8px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
@@ -912,7 +924,7 @@
       min-width: 0;
       height: 27px;
       min-height: 27px;
-      padding: 3px 3px;
+      padding: 2px 3px;
       border-radius: 9px;
       background-color: #151515;
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -963,20 +975,20 @@
     @media (max-width: 375px) {
       .sc-branch-pill {
         font-size: 9.5px;
-        padding: 5px 3px;
+        padding: 3px 3px;
       }
       .sc-primary-cta-btn {
         font-size: 10.5px;
-        padding: 5px 6px;
+        padding: 2px 6px;
         gap: 4px;
       }
       .sc-social-row-grid {
-        gap: 4px;
+        gap: 3px;
       }
       .sc-social-tile-btn {
-        height: 30px;
-        min-height: 30px;
-        padding: 3px 2px;
+        height: 27px;
+        min-height: 27px;
+        padding: 2px 2px;
         gap: 2px;
       }
       .sc-social-tile-label {
@@ -1259,13 +1271,13 @@
     }
 
     @media print {
-      @page { size: 80mm auto; margin: 3mm; }
+      @page { size: 80mm auto; margin: 2mm; }
       html, body {
         background: #ffffff !important;
         color: #000000 !important;
         width: 100% !important;
         max-width: 80mm !important;
-        min-width: 58mm !important;
+        min-width: 0 !important;
         margin: 0 auto !important;
         padding: 0 !important;
         overflow: visible !important;
@@ -1289,19 +1301,34 @@
       #ordersModal:not(.hidden) {
         position: static !important;
         display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
         background: #ffffff !important;
         padding: 0 !important;
         overflow: visible !important;
       }
       #thankYouModal:not(.hidden) > div,
       #ordersModal:not(.hidden) > div {
+        width: 100% !important;
         max-width: 100% !important;
         max-height: none !important;
         border: none !important;
+        border-radius: 0 !important;
         box-shadow: none !important;
         background: #ffffff !important;
         color: #000000 !important;
-        padding: 4px !important;
+        padding: 2mm !important;
+        overflow: visible !important;
+      }
+      #thankYouModal:not(.hidden) *,
+      #ordersModal:not(.hidden) * {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        border-color: #999999 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        max-height: none !important;
         overflow: visible !important;
       }
       #thankYouModal button,
@@ -1314,10 +1341,11 @@
       #ordersModal pre {
         color: #000000 !important;
         background: #ffffff !important;
-        font-size: 11px !important;
-        line-height: 1.45 !important;
+        font-size: 10.5px !important;
+        line-height: 1.4 !important;
         white-space: pre-wrap !important;
         word-break: break-word !important;
+        overflow-wrap: anywhere !important;
         max-height: none !important;
         overflow: visible !important;
       }
@@ -1523,33 +1551,33 @@
   </svg>
 
   <!-- شريط التنبيهات العاجلة المباشر (يظهر عند تفعيله من لوحة التحكم فقط) -->
-  <div id="scAnnouncementBanner" role="status" aria-live="polite" class="hidden w-full bg-gradient-to-r from-[#1a1409] via-[#2b200c] to-[#1a1409] border-b border-[#d4af37]/55 whitespace-normal leading-relaxed text-center px-3 py-2 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
-    <div class="max-w-lg mx-auto flex items-start justify-center gap-1.5 text-[12px] sm:text-[13px] font-extrabold text-[#f7e29c] whitespace-normal leading-relaxed text-center">
-      <span class="shrink-0 text-sm pt-0.5" aria-hidden="true">📢</span>
-      <span id="scAnnouncementText" class="whitespace-normal break-words leading-relaxed text-center block"></span>
+  <div id="scAnnouncementBanner" role="status" aria-live="polite" class="hidden w-full bg-gradient-to-r from-[#1a1409] via-[#2b200c] to-[#1a1409] border-b border-[#d4af37]/55 whitespace-normal leading-snug text-center px-2.5 py-1 shadow-[0_4px_14px_rgba(0,0,0,0.6)]">
+    <div class="max-w-lg mx-auto flex items-start justify-center gap-1.5 text-[11px] sm:text-[12px] font-extrabold text-[#f7e29c] whitespace-normal leading-snug text-center">
+      <span class="shrink-0 text-xs pt-0.5" aria-hidden="true">📢</span>
+      <span id="scAnnouncementText" class="whitespace-normal break-words leading-snug text-center block"></span>
     </div>
   </div>
 
   <!-- الرأس والواجهة الرئيسية للمنيو بمقاسات مدمجة متناسقة لإظهار الأصناف فوراً -->
-  <div class="max-w-lg mx-auto px-2.5 pt-1">
+  <div class="max-w-lg mx-auto px-2 pt-0.5">
     <header class="card-surface relative">
       <!-- 1. صورة الغلاف الكاملة بملء العرض + تدرج سفلي محصور خلف الشعار وبيانات المتجر -->
       <div class="sc-cinematic-hero">
-        <div class="sc-hero-cover-wrap w-full h-52 min-h-[210px] sm:h-56 relative overflow-hidden bg-[#0F0F0F] flex flex-col justify-end">
+        <div class="sc-hero-cover-wrap w-full h-[144px] min-h-[144px] sm:h-[208px] sm:min-h-[208px] relative overflow-hidden bg-[#0F0F0F] flex flex-col justify-end">
           <img id="uiHeaderBranchImg" src="./branch-26.jpg" alt="" loading="eager" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[center_28%] opacity-100 block cursor-pointer" style="object-position: center 28%;" onclick="openBranchPhotoLightbox()" onload="delete this.dataset.heroFailed;this.style.display='block';this.style.opacity='1';var fb=document.getElementById('uiBranchHeroFallback');if(fb)fb.classList.add('hidden');" onerror="handleBranchHeroImgError(this)" />
           <div id="uiBranchHeroFallback" class="sc-header-photo-fallback hidden pointer-events-none">
-            <span class="font-en text-2xl font-black text-[#D4AF37] tracking-widest">SWEET CITY</span>
-            <span class="text-[11px] font-extrabold text-[#f5ebd1]">مخبز وحلواني سويت سيتي 1999</span>
+            <span class="font-en text-xl sm:text-2xl font-black text-[#D4AF37] tracking-widest">SWEET CITY</span>
+            <span class="text-[10.5px] font-extrabold text-[#f5ebd1]">مخبز وحلواني سويت سيتي 1999</span>
           </div>
-          <div class="sc-hero-bottom-gradient absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#0F0F0F]/85 via-[#0F0F0F]/45 to-transparent pointer-events-none z-[2]"></div>
-          <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="sc-hero-zoom-btn absolute top-2.5 left-2.5 z-20">
+          <div class="sc-hero-bottom-gradient absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#0F0F0F]/90 via-[#0F0F0F]/50 to-transparent pointer-events-none z-[2]"></div>
+          <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="sc-hero-zoom-btn absolute top-1.5 left-2 z-20">
             <span>🔍</span>
             <span>تكبير</span>
           </button>
 
-          <div class="relative z-10 px-3 pb-2.5 pt-2 flex flex-col gap-1 pointer-events-none">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <button type="button" id="scLogoBtn" title="شعار سويت سيتي 1999" class="pointer-events-auto w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#D4AF37] bg-[#0F0F0F] flex flex-col items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95 overflow-hidden relative">
+          <div class="relative z-10 px-2.5 pb-1.5 pt-1 flex flex-col gap-0.5 pointer-events-none">
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" id="scLogoBtn" title="شعار سويت سيتي 1999" class="pointer-events-auto w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-[#D4AF37] bg-[#0F0F0F] flex flex-col items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95 overflow-hidden relative">
                 <img id="uiHeaderLogoImg" src="./logo.png" alt="سويت سيتي 1999" class="w-full h-full object-cover rounded-full" onerror="handleHeaderLogoError(this)" />
                 <div id="uiHeaderLogoFallback" class="hidden flex-col items-center justify-center">
                   <span class="font-en text-xs font-black text-[#D4AF37] leading-none tracking-wider">SC</span>
@@ -1557,11 +1585,11 @@
                 </div>
               </button>
               <div class="min-w-0 flex-1 text-right">
-                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
-                  <h1 class="text-[15px] sm:text-[18px] font-black sc-hero-gold-title leading-snug">مخبز وحلواني سويت سيتي</h1>
-                  <span id="uiHeaderBranchBadge" class="text-[10.5px] sm:text-xs font-bold text-[#ffe58f] whitespace-nowrap">فرع الـ 26 • منذ 1999</span>
+                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0 min-w-0">
+                  <h1 class="text-[14.5px] sm:text-[18px] font-black sc-hero-gold-title leading-tight">مخبز وحلواني سويت سيتي</h1>
+                  <span id="uiHeaderBranchBadge" class="text-[10px] sm:text-xs font-bold text-[#ffe58f] whitespace-nowrap">فرع الـ 26 • منذ 1999</span>
                 </div>
-                <p class="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] sm:text-[11px] font-bold text-white leading-snug" style="text-shadow: 0 1px 4px rgba(0,0,0,0.85);">
+                <p class="mt-0 flex flex-wrap items-center gap-x-1.5 gap-y-0 text-[10px] sm:text-[11px] font-bold text-white leading-tight" style="text-shadow: 0 1px 4px rgba(0,0,0,0.85);">
                   <span id="uiOpenStatus" class="text-emerald-300 font-bold whitespace-nowrap">🟢 متاح للتحضير</span>
                   <span class="text-stone-400">•</span>
                   <span class="text-[#ffe28a] font-extrabold whitespace-nowrap">⭐ 4.9</span>
@@ -1571,18 +1599,18 @@
               </div>
             </div>
 
-            <div class="flex items-start gap-1.5 min-w-0 pt-1 border-t border-[#D4AF37]/30">
-              <span class="text-[11px] leading-snug shrink-0">📍</span>
-              <p id="uiAddress" class="font-bold text-stone-100 min-w-0 text-[11px] leading-snug" style="text-shadow: 0 1px 4px rgba(0,0,0,0.85);">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</p>
+            <div class="flex items-start gap-1 min-w-0 pt-0.5 border-t border-[#D4AF37]/30">
+              <span class="text-[10.5px] leading-tight shrink-0">📍</span>
+              <p id="uiAddress" class="font-bold text-stone-100 min-w-0 text-[10.5px] leading-tight" style="text-shadow: 0 1px 4px rgba(0,0,0,0.85);">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</p>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 2. لوحة التحكم الهادئة المضغوطة (Compact Action Deck — تبديل الفروع الذكي) -->
-      <div class="sc-action-deck space-y-1">
+      <div class="sc-action-deck space-y-[3px]">
         <!-- الصف الأول: شريط تبديل الفروع الثلاثة + زر الفروع وأرقام الدفع الإلكتروني -->
-        <div class="space-y-1">
+        <div class="space-y-[3px]">
           <div id="scBranchSwitcher" class="sc-branch-switcher" role="group" aria-label="اختر الفرع">
             <button type="button" data-branch-pill="b26" aria-pressed="true" onclick="setActiveBranch('b26', { animate: true })" class="sc-branch-pill active">
               📍 فرع الـ 26 الرئيسي
@@ -1595,7 +1623,7 @@
             </button>
           </div>
 
-          <button type="button" onclick="toggleBranchesPanel()" class="sc-branches-pay-trigger flex-wrap text-[10.5px] sm:text-xs leading-tight py-1">
+          <button type="button" onclick="toggleBranchesPanel()" class="sc-branches-pay-trigger flex-wrap text-[10.5px] sm:text-xs leading-tight">
             <span>📞</span>
             <span class="whitespace-normal">فروعنا وأرقام الدفع الإلكتروني</span>
             <span id="branchesArrow" class="text-[10px] text-[#f3d266]">▼</span>
@@ -1720,7 +1748,7 @@
         <div class="sc-primary-actions-grid">
           <button type="button" ontouchstart="unlockChefAudioPlayback()" onclick="openAiModal()" class="sc-primary-cta-btn sc-chef-hero-btn">
             <span class="sc-chef-avatar-wrap">
-              <svg viewBox="0 0 64 64" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full block shadow-[0_2px_10px_rgba(0,0,0,0.45)]" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full block shadow-[0_2px_10px_rgba(0,0,0,0.45)]" aria-hidden="true">
                 <use href="#scRoyalChefEmblem"/>
               </svg>
               <span class="sc-chef-status-dot" aria-hidden="true"></span>
@@ -1804,8 +1832,8 @@
             id="searchInput"
             type="text"
             oninput="handleSearch(this.value)"
-            placeholder="ابحث في الأصناف (كرواسون، باتيه، تورت، جاتوه...)"
-            class="w-full py-2 pr-3.5 pl-16 rounded-xl bg-[#151515] border border-white/10 focus:border-[#d4af37]/70 text-[16px] text-white placeholder-stone-400 outline-none transition"
+            placeholder="ابحث: كرواسون، باتيه، تورت"
+            class="w-full py-1 pr-3.5 pl-16 rounded-xl bg-[#151515] border border-white/10 focus:border-[#d4af37]/70 text-[16px] text-white placeholder-stone-400 outline-none transition"
           />
           <button type="button" id="clearSearchBtn" onclick="clearSearch()" aria-label="مسح البحث" class="hidden absolute left-10 top-1/2 -translate-y-1/2 text-stone-300 hover:text-white text-base font-bold px-1 cursor-pointer">×</button>
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center opacity-85" aria-hidden="true">
@@ -1830,10 +1858,10 @@
       <div id="categoriesBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
     </div>
 
-    <div id="menuTabPanel" class="mt-1" style="display: block;">
+    <div id="menuTabPanel" class="mt-0.5" style="display: block;">
       <!-- شريط عروض وبوكسات اليوم الأفقي (Horizontal Spotlight Carousel) -->
       <section id="scSpotlightSection" class="sc-spotlight-section" aria-label="عروض وبوكسات اليوم">
-        <div class="flex items-center justify-between gap-2 mb-1 px-0.5">
+        <div class="flex items-center justify-between gap-2 mb-0.5 px-0.5">
           <h2 class="text-[13px] font-black text-white flex items-center gap-1.5">
             <span>🔥</span>
             <span>عروض وبوكسات اليوم</span>
@@ -1887,14 +1915,14 @@
 
   <!-- شريط التنقل السفلي الثابت (Rock-Solid Fixed Bottom Dock) -->
   <nav id="scSpaTabsBar" aria-label="أقسام التطبيق الرئيسية">
-    <div class="max-w-lg mx-auto grid grid-cols-2 gap-2 items-stretch">
-      <button type="button" id="tabBtnMenu" data-tab="menu" aria-selected="true" onclick="switchMainTab('menu')" class="h-[44px] min-h-[44px] py-2 px-2.5 rounded-[14px] bg-[#D4AF37] text-[#0F0F0F] font-bold shadow-lg border border-[#D4AF37] text-[11.5px] sm:text-[13px] leading-none whitespace-nowrap flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
-        <span class="text-sm leading-none shrink-0">🥐</span>
-        <span class="truncate">المنيو / المخبوزات</span>
+    <div class="max-w-lg mx-auto grid grid-cols-[0.9fr_1.1fr] sm:grid-cols-2 gap-1.5 sm:gap-2 items-stretch">
+      <button type="button" id="tabBtnMenu" data-tab="menu" aria-selected="true" onclick="switchMainTab('menu')" class="h-[44px] min-h-[44px] py-2 px-1.5 sm:px-2.5 rounded-[14px] bg-[#D4AF37] text-[#0F0F0F] font-bold shadow-lg border border-[#D4AF37] text-[11px] sm:text-[13px] leading-none whitespace-nowrap flex flex-row items-center justify-center gap-1 sm:gap-1.5 cursor-pointer transition active:scale-[0.97]">
+        <span class="text-[13px] sm:text-sm leading-none shrink-0">🥐</span>
+        <span class="whitespace-nowrap">المنيو / المخبوزات</span>
       </button>
-      <button type="button" id="tabBtnCake" data-tab="cake" aria-selected="false" onclick="switchMainTab('cake')" class="h-[44px] min-h-[44px] py-2 px-2.5 rounded-[14px] bg-[#141414] text-[#D4AF37] border border-[#D4AF37]/40 hover:border-[#D4AF37] font-bold text-[11.5px] sm:text-[13px] leading-none whitespace-nowrap flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
-        <span class="text-sm leading-none shrink-0">🎂</span>
-        <span class="truncate">استوديو التورت الملكي</span>
+      <button type="button" id="tabBtnCake" data-tab="cake" aria-selected="false" onclick="switchMainTab('cake')" class="h-[44px] min-h-[44px] py-2 px-1.5 sm:px-2.5 rounded-[14px] bg-[#141414] text-[#D4AF37] border border-[#D4AF37]/40 hover:border-[#D4AF37] font-bold text-[11px] sm:text-[13px] leading-none whitespace-nowrap flex flex-row items-center justify-center gap-1 sm:gap-1.5 cursor-pointer transition active:scale-[0.97]">
+        <span class="text-[13px] sm:text-sm leading-none shrink-0">🎂</span>
+        <span class="whitespace-nowrap">استوديو التورت الملكي</span>
       </button>
     </div>
   </nav>
@@ -3612,8 +3640,8 @@
       const searchInpEl = document.getElementById('searchInput');
       if (searchInpEl) {
         searchInpEl.placeholder = isDrinksAllowedForBranch(key)
-          ? 'ابحث في الأصناف (كرواسون، باتيه، قهوة، كعك...)'
-          : 'ابحث في الأصناف (كرواسون، باتيه، تورت، جاتوه...)';
+          ? 'ابحث: كرواسون، باتيه، قهوة'
+          : 'ابحث: كرواسون، باتيه، تورت';
       }
 
       // 7. تحديث نافذة المعاينة المكبرة إذا كانت مفتوحة
@@ -4726,6 +4754,7 @@
         imgEl.setAttribute('data-try-idx', String(nextIdx));
         imgEl.src = resolved.candidates[nextIdx];
       } else {
+        if (imgEl.parentElement) imgEl.parentElement.classList.add('sc-spotlight-thumb--fallback');
         imgEl.remove();
       }
     }
@@ -5017,20 +5046,19 @@
         return `
           <div class="sc-spotlight-card">
             <div class="space-y-1.5 min-w-0">
-              <div class="sc-spotlight-thumb">
-                <span style="position:absolute;top:6px;right:6px;z-index:5;pointer-events:none;" class="px-1.5 py-0.5 rounded-md bg-[#D4AF37] text-[#0F0F0F] text-[9px] font-black shadow-sm">${tagText}</span>
-                <div class="w-full h-full flex flex-col items-center justify-center gap-0.5 px-2 text-center" style="position:relative;z-index:1;">
-                  <span class="text-3xl leading-none drop-shadow-[0_3px_10px_rgba(212,175,55,0.4)]">${safeEmoji}</span>
+              <div class="sc-spotlight-thumb${safeImg ? '' : ' sc-spotlight-thumb--fallback'}">
+                <span style="position:absolute;top:5px;right:5px;z-index:5;pointer-events:none;" class="px-1.5 py-0.5 rounded-md bg-[#D4AF37] text-[#0F0F0F] text-[9px] font-black shadow-sm">${tagText}</span>
+                <div class="w-full h-full flex flex-row items-center justify-center gap-1.5 px-2 text-center" style="position:relative;z-index:1;">
+                  <span class="text-2xl leading-none drop-shadow-[0_3px_10px_rgba(212,175,55,0.4)]">${safeEmoji}</span>
                   <span class="text-[9px] font-black text-[#f3d266]/90 tracking-wide">${fallbackLabel}</span>
                 </div>
                 ${safeImg ? `<img src="${safeImg}" alt="${safeName}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-try-idx="0" style="opacity:0;transition:opacity 0.2s ease;" onload="this.style.opacity='1';" onerror="handleSpotlightImgError(this, ${item.id})" />` : ''}
               </div>
               <div class="text-right min-w-0">
-                <div class="text-[11.5px] font-black text-white leading-snug line-clamp-2 min-h-[2.4em]">${safeName}</div>
-                <div class="text-[9.5px] text-stone-400 truncate mt-0.5">${escapeHtml(item.category || '')}</div>
+                <div class="text-[11.5px] font-black text-white leading-[1.3] whitespace-normal break-words">${safeName}</div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-[#D4AF37]/20" id="spotlightCtrl_${item.id}">
+            <div class="mt-auto flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-[#D4AF37]/20" id="spotlightCtrl_${item.id}">
               ${getSpotlightPriceHtml(item)}
               ${buildCardActionControlHtml(item, false, true)}
             </div>
@@ -6385,6 +6413,8 @@
       updateCartBadge(true);
       persistCartToStorage();
       renderCart();
+      if (typeof updateSingleProductCard === 'function') updateSingleProductCard(item.id);
+      if (typeof updateSpotlightCardControl === 'function') updateSpotlightCardControl(item.id);
       showToast(`✨ تمت إضافة «${item.name}» لطلبك بنجاح`);
     }
     window.quickAddUpsellItem = quickAddUpsellItem;
@@ -7507,6 +7537,7 @@
     function speakChefWithBrowserVoice(cleanText, sessionId, msgIdx) {
       if (sessionId !== scSpeakSessionId) return false;
       if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
+        setChefHeaderSpeechActive(false);
         setChefVoiceLoadingUI(false);
         return false;
       }
@@ -7525,13 +7556,37 @@
         utter.volume = 1.0;
         scChefActiveUtterance = utter;
 
+        let speechMonitor = null;
+        const clearSpeechMonitor = () => {
+          if (speechMonitor) {
+            clearInterval(speechMonitor);
+            speechMonitor = null;
+          }
+        };
+
         utter.onstart = () => {
           if (sessionId === scSpeakSessionId) {
             setChefVoiceLoadingUI(false);
             setChefHeaderSpeechActive(true);
+            clearSpeechMonitor();
+            speechMonitor = setInterval(() => {
+              try {
+                if (sessionId !== scSpeakSessionId || !window.speechSynthesis || !window.speechSynthesis.speaking) {
+                  clearSpeechMonitor();
+                  if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
+                  if (sessionId === scSpeakSessionId) {
+                    setChefHeaderSpeechActive(false);
+                    setChefVoiceLoadingUI(false);
+                  }
+                }
+              } catch (err) {
+                clearSpeechMonitor();
+              }
+            }, 450);
           }
         };
         utter.onend = () => {
+          clearSpeechMonitor();
           if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
           if (sessionId === scSpeakSessionId) {
             setChefHeaderSpeechActive(false);
@@ -7539,6 +7594,7 @@
           }
         };
         utter.onerror = () => {
+          clearSpeechMonitor();
           if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
           if (sessionId === scSpeakSessionId) {
             setChefHeaderSpeechActive(false);
@@ -7548,10 +7604,19 @@
         window.speechSynthesis.speak(utter);
         if (sessionId === scSpeakSessionId) {
           setChefVoiceLoadingUI(false);
-          setChefHeaderSpeechActive(true);
+          setTimeout(() => {
+            try {
+              if (sessionId === scSpeakSessionId && (!window.speechSynthesis || !window.speechSynthesis.speaking)) {
+                setChefHeaderSpeechActive(false);
+              }
+            } catch (err) {
+              setChefHeaderSpeechActive(false);
+            }
+          }, 500);
         }
         return true;
       } catch (e) {
+        setChefHeaderSpeechActive(false);
         setChefVoiceLoadingUI(false);
         return false;
       }
@@ -7569,19 +7634,25 @@
       if (cached && cached.dataUrl) {
         const played = await playChefBase64Audio(cached.dataUrl, cached.mimeType, sessionId, msgIdx);
         if (!played && sessionId === scSpeakSessionId) {
-          speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
+          if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
+            setChefHeaderSpeechActive(false);
+          }
         }
         return;
       }
 
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
+        if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
+          setChefHeaderSpeechActive(false);
+        }
         return;
       }
 
       const targetUrl = (typeof SCRIPT_URL === 'string' && SCRIPT_URL) ? SCRIPT_URL : API_URL;
       if (!targetUrl || !targetUrl.startsWith('https://')) {
-        speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
+        if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
+          setChefHeaderSpeechActive(false);
+        }
         return;
       }
 
@@ -7596,7 +7667,9 @@
           if (prefetched && prefetched.dataUrl) {
             const playedPrefetch = await playChefBase64Audio(prefetched.dataUrl, prefetched.mimeType, sessionId, msgIdx);
             if (!playedPrefetch && sessionId === scSpeakSessionId) {
-              speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
+              if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
+                setChefHeaderSpeechActive(false);
+              }
             }
             return;
           }
@@ -7616,12 +7689,16 @@
         if (sessionId !== scSpeakSessionId) return;
         const playedServer = await playChefBase64Audio(entry.dataUrl, entry.mimeType, sessionId, msgIdx);
         if (!playedServer && sessionId === scSpeakSessionId) {
-          speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
+          if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
+            setChefHeaderSpeechActive(false);
+          }
         }
       } catch (err) {
         if (sessionId === scSpeakSessionId) {
           setChefVoiceLoadingUI(false);
-          speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
+          if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
+            setChefHeaderSpeechActive(false);
+          }
         }
       } finally {
         clearTimeout(timeoutId);
@@ -7860,6 +7937,7 @@
       updateCartBadge(true);
       persistCartToStorage();
       if (typeof updateSingleProductCard === 'function') updateSingleProductCard(item.id);
+      if (typeof updateSpotlightCardControl === 'function') updateSpotlightCardControl(item.id);
       showToast('🛒 بالهنا والشفا! "' + item.name + '" اتضاف لسلتك بنجاح', false);
     }
 
@@ -9712,7 +9790,7 @@
   </script>
   <script id="scSpaTabsScript">
     (function initSpaTabsNavigation() {
-      const BASE_TAB_BTN_CLS = 'h-[44px] min-h-[44px] py-2 px-2.5 rounded-[14px] text-[11.5px] sm:text-[13px] leading-none whitespace-nowrap flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]';
+      const BASE_TAB_BTN_CLS = 'h-[44px] min-h-[44px] py-2 px-1.5 sm:px-2.5 rounded-[14px] text-[11px] sm:text-[13px] leading-none whitespace-nowrap flex flex-row items-center justify-center gap-1 sm:gap-1.5 cursor-pointer transition active:scale-[0.97]';
       const ACTIVE_TAB_CLS = BASE_TAB_BTN_CLS + ' bg-[#D4AF37] text-[#0F0F0F] font-bold shadow-lg border border-[#D4AF37]';
       const INACTIVE_TAB_CLS = BASE_TAB_BTN_CLS + ' bg-[#141414] text-[#D4AF37] border border-[#D4AF37]/40 hover:border-[#D4AF37] font-bold';
       let activeBottomTab = 'menu';
