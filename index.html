@@ -44,10 +44,10 @@
       } catch (e) {}
     })();
   </script>
-  <title>حلواني ومخبز سويت سيتي — فرع الـ 26 | SWEET CITY 1999</title>
-  <meta name="description" content="اطلب الآن أشهى المخبوزات الطازجة، الفطائر، الحلو، التورت المستطيلة والمدورة، والجاتوه من حلواني ومخبز سويت سيتي — فرع الـ 26 (العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19). تصفح المنيو واطلب الآن توصيل سريع لباب البيت." />
-  <meta property="og:title" content="حلواني ومخبز سويت سيتي — فرع الـ 26 | SWEET CITY 1999" />
-  <meta property="og:description" content="اطلب الآن أشهى المخبوزات الطازجة، الفطائر، الحلو، التورت المستطيلة والمدورة، والجاتوه من حلواني ومخبز سويت سيتي — فرع الـ 26 (العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19). تصفح المنيو واطلب الآن توصيل سريع لباب البيت." />
+  <title>مخبز وحلواني سويت سيتي — فرع الـ 26 | SWEET CITY 1999</title>
+  <meta name="description" content="اطلب الآن أشهى المخبوزات الطازجة، الفطائر، الحلو، التورت المستطيلة والمدورة، والجاتوه من مخبز وحلواني سويت سيتي — فرع الـ 26 (العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19). تصفح المنيو واطلب الآن توصيل سريع لباب البيت." />
+  <meta property="og:title" content="مخبز وحلواني سويت سيتي — فرع الـ 26 | SWEET CITY 1999" />
+  <meta property="og:description" content="اطلب الآن أشهى المخبوزات الطازجة، الفطائر، الحلو، التورت المستطيلة والمدورة، والجاتوه من مخبز وحلواني سويت سيتي — فرع الـ 26 (العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19). تصفح المنيو واطلب الآن توصيل سريع لباب البيت." />
   <meta property="og:image" content="./logo.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -61,6 +61,10 @@
   <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="dns-prefetch" href="https://script.google.com">
+  <link rel="dns-prefetch" href="https://script.googleusercontent.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -78,7 +82,7 @@
       input, textarea, select, #searchInput, #aiQuestionInput { font-size: 16px !important; }
     }
     button { user-select: none; -webkit-user-select: none; }
-    html { background-color: #0a0a0a; overflow-x: hidden; max-width: 100%; }
+    html { background-color: #0a0a0a; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
     body {
       margin: 0;
       padding: 0;
@@ -89,6 +93,7 @@
       background-color: #0a0a0a;
       color: #f7f2e8;
       overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
@@ -129,16 +134,24 @@
     .sc-hero-cover-wrap {
       position: relative;
       width: 100%;
+      min-height: 210px;
       overflow: hidden;
       background-color: #0F0F0F;
     }
     .sc-hero-cover-wrap > img#uiHeaderBranchImg {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block !important;
-      opacity: 1 !important;
+      z-index: 0;
+      display: block;
+      opacity: 1;
       cursor: pointer;
+    }
+    .sc-hero-cover-wrap > img#uiHeaderBranchImg[data-hero-failed="1"] {
+      display: none !important;
+      opacity: 0 !important;
     }
     .sc-hero-bottom-gradient {
       background-image: linear-gradient(to top, rgba(15, 15, 15, 0.86) 0%, rgba(15, 15, 15, 0.42) 52%, rgba(15, 15, 15, 0) 100%);
@@ -614,15 +627,21 @@
       padding-top: 7px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px 6px;
       min-width: 0;
     }
     .sc-card-price-block {
+      flex: 1 1 auto;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
       text-align: right;
-      line-height: 1.1;
+      line-height: 1.15;
       font-variant-numeric: tabular-nums;
     }
     #productsGrid > .sc-boutique-card [id^="prodFallback_"] { width: 100%; height: 100%; }
@@ -844,14 +863,35 @@
     .sc-primary-cta-btn:active {
       transform: scale(0.97);
     }
+    @keyframes scChefSheen {
+      0%, 72% { transform: translateX(130%) skewX(-20deg); opacity: 0; }
+      80% { opacity: 0.34; }
+      100% { transform: translateX(-160%) skewX(-20deg); opacity: 0; }
+    }
     .sc-chef-hero-btn {
-      background: linear-gradient(135deg, #e8c766 0%, #d4af37 55%, #b88e20 100%);
-      border: 1px solid rgba(255, 240, 185, 0.4);
-      color: #0a0a0a;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.24);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F5D76E 0%, #D4AF37 52%, #B5891E 100%);
+      border: 1px solid rgba(255, 240, 185, 0.72);
+      color: #0A0A0A;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 250, 224, 0.45);
+    }
+    .sc-chef-hero-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+      pointer-events: none;
+      transform: translateX(130%) skewX(-20deg);
+      animation: scChefSheen 5.5s ease-in-out infinite;
     }
     .sc-chef-hero-btn:hover {
       filter: brightness(1.06);
+      border-color: rgba(255, 246, 205, 0.9);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sc-chef-hero-btn::after { animation: none; display: none; }
     }
     .sc-orders-hero-btn {
       background-color: #151515;
@@ -1151,6 +1191,56 @@
       animation: scMicPulse 1.2s ease-in-out infinite;
     }
 
+    /* أفاتار الشيف الملكي + نقطة الاتصال + موجات الصوت النشطة */
+    .sc-chef-avatar-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .sc-chef-status-dot {
+      position: absolute;
+      bottom: -1px;
+      left: -1px;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #4ade80 0%, #d4af37 100%);
+      border: 1.5px solid #0F0F0F;
+      box-shadow: 0 0 6px rgba(74, 222, 128, 0.55);
+      pointer-events: none;
+    }
+    @keyframes scChefWaveBar {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .sc-chef-waves {
+      display: none;
+      align-items: center;
+      gap: 2px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+    .sc-chef-waves.is-speaking {
+      display: inline-flex;
+    }
+    .sc-chef-waves > span {
+      display: block;
+      width: 2px;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #F5D76E 0%, #D4AF37 100%);
+      transform-origin: center bottom;
+      animation: scChefWaveBar 0.72s ease-in-out infinite;
+    }
+    .sc-chef-waves > span:nth-child(2) { animation-delay: 0.14s; }
+    .sc-chef-waves > span:nth-child(3) { animation-delay: 0.28s; }
+    @media (prefers-reduced-motion: reduce) {
+      .sc-chef-waves > span { animation: none; transform: scaleY(0.8); }
+    }
+
     /* =====================================================================
        4. طبقة التحقق الفوري الخالية من الأخطاء في سلة الدفع
        ===================================================================== */
@@ -1166,6 +1256,71 @@
       margin-top: 3px;
       padding-right: 4px;
       line-height: 1.3;
+    }
+
+    @media print {
+      @page { size: 80mm auto; margin: 3mm; }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        width: 100% !important;
+        max-width: 80mm !important;
+        min-width: 58mm !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      body > div.max-w-lg,
+      #scAnnouncementBanner,
+      #scSpaTabsBar,
+      #floatingCartBar,
+      #scBackToTopBtn,
+      #scToast,
+      #scSyncStatusBar,
+      #promoOfferModal,
+      #cartModal,
+      #aiModal,
+      #royalCakeStudioModal,
+      #scIosInstallModal,
+      #branchPhotoLightboxModal {
+        display: none !important;
+      }
+      #thankYouModal:not(.hidden),
+      #ordersModal:not(.hidden) {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #thankYouModal:not(.hidden) > div,
+      #ordersModal:not(.hidden) > div {
+        max-width: 100% !important;
+        max-height: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 4px !important;
+        overflow: visible !important;
+      }
+      #thankYouModal button,
+      #thankYouModal a,
+      #ordersModal button,
+      #ordersModal a {
+        display: none !important;
+      }
+      #tyInvoicePre,
+      #ordersModal pre {
+        color: #000000 !important;
+        background: #ffffff !important;
+        font-size: 11px !important;
+        line-height: 1.45 !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
     }
   </style>
   <script>
@@ -1240,6 +1395,7 @@
       if (!imgEl) return;
       const activeKey = resolveEarlyBranchKey(window.CURRENT_BRANCH);
       imgEl.alt = '';
+      delete imgEl.dataset.heroFailed;
       imgEl.style.display = 'block';
       imgEl.style.opacity = '1';
       const relBranchSrc = BRANCH_HERO_RELATIVE_MAP[activeKey] || './branch-26.jpg';
@@ -1250,7 +1406,7 @@
         imgEl.src = relBranchSrc;
         return;
       }
-      if (imgEl.dataset.fbStep !== 'logo') {
+      if (imgEl.dataset.fbStep !== 'logo' && String(imgEl.getAttribute('src') || '') !== BRANCH_LOGO_PRIMARY_URL) {
         imgEl.dataset.fbStep = 'logo';
         imgEl.className = 'absolute inset-0 w-full h-full object-contain p-4 bg-[#14110b] opacity-100 block cursor-pointer';
         imgEl.style.objectPosition = 'center center';
@@ -1258,6 +1414,7 @@
         return;
       }
       imgEl.onerror = null;
+      imgEl.dataset.heroFailed = '1';
       imgEl.style.display = 'none';
       const heroFb = document.getElementById('uiBranchHeroFallback');
       if (heroFb) heroFb.classList.remove('hidden');
@@ -1292,6 +1449,79 @@
 </head>
 <body class="min-h-[100dvh] sc-has-bottom-nav text-[13px]">
 
+  <!-- تعريف متجهي موحّد لرمز شيف سويت سيتي الملكي (يُعاد استخدامه بدقة عالية في كل الواجهة) -->
+  <svg id="scGlobalSvgDefs" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <linearGradient id="scChefGoldRing" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F5D76E"/>
+        <stop offset="50%" stop-color="#D4AF37"/>
+        <stop offset="100%" stop-color="#9A7214"/>
+      </linearGradient>
+      <radialGradient id="scChefBgDisc" cx="32" cy="28" r="30" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1D1912"/>
+        <stop offset="68%" stop-color="#11100E"/>
+        <stop offset="100%" stop-color="#0F0F0F"/>
+      </radialGradient>
+      <linearGradient id="scChefToqueGrad" x1="20" y1="8" x2="44" y2="29" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFDF8"/>
+        <stop offset="65%" stop-color="#F6F0E3"/>
+        <stop offset="100%" stop-color="#E6DCC6"/>
+      </linearGradient>
+      <linearGradient id="scChefSkinGrad" x1="22" y1="30" x2="42" y2="49" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FAD8BA"/>
+        <stop offset="100%" stop-color="#EAB892"/>
+      </linearGradient>
+      <linearGradient id="scChefCoatGrad" x1="16" y1="48" x2="48" y2="60" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1E1E1E"/>
+        <stop offset="100%" stop-color="#141414"/>
+      </linearGradient>
+      <clipPath id="scChefCircleClip">
+        <circle cx="32" cy="32" r="28.2"/>
+      </clipPath>
+      <symbol id="scRoyalChefEmblem" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="30" fill="url(#scChefBgDisc)" stroke="url(#scChefGoldRing)" stroke-width="2.6"/>
+        <circle cx="32" cy="32" r="27.2" fill="none" stroke="#F5D76E" stroke-opacity="0.24" stroke-width="0.8"/>
+        <g clip-path="url(#scChefCircleClip)">
+          <!-- سترة الشيف السوداء الملكية بياقة مذهبة -->
+          <path d="M13 61C15 52.8 21.8 48.8 32 48.8C42.2 48.8 49 52.8 51 61H13Z" fill="url(#scChefCoatGrad)" stroke="#2F2A20" stroke-width="0.9"/>
+          <path d="M23.5 49.4L32 58.2L40.5 49.4" fill="#F8F3E8" stroke="url(#scChefGoldRing)" stroke-width="1.15" stroke-linejoin="round"/>
+          <path d="M23.5 49.4L27 56.5L32 58.2L37 56.5L40.5 49.4" fill="none" stroke="url(#scChefGoldRing)" stroke-width="1.1" stroke-linejoin="round"/>
+          <circle cx="28.4" cy="59.4" r="1.1" fill="#F5D76E"/>
+          <circle cx="35.6" cy="59.4" r="1.1" fill="#F5D76E"/>
+          <!-- ربطة العنق الذهبية الراقية -->
+          <path d="M27.4 49.6L32 51.7L27.4 53.8C26.7 52.5 26.7 50.9 27.4 49.6Z" fill="url(#scChefGoldRing)" stroke="#FFF2C2" stroke-width="0.6" stroke-linejoin="round"/>
+          <path d="M36.6 49.6L32 51.7L36.6 53.8C37.3 52.5 37.3 50.9 36.6 49.6Z" fill="url(#scChefGoldRing)" stroke="#FFF2C2" stroke-width="0.6" stroke-linejoin="round"/>
+          <circle cx="32" cy="51.7" r="1.8" fill="#F5D76E" stroke="#9A7214" stroke-width="0.7"/>
+          <!-- الرقبة والوجه بملامح متوازنة دافئة -->
+          <rect x="28.5" y="45" width="7" height="5.2" rx="2.5" fill="#E3AD86"/>
+          <circle cx="20.4" cy="37.4" r="2.3" fill="#EEBC96"/>
+          <circle cx="43.6" cy="37.4" r="2.3" fill="#EEBC96"/>
+          <path d="M21.2 29.6H42.8V37.1C42.8 43.3 38 47.6 32 47.6C26 47.6 21.2 43.3 21.2 37.1V29.6Z" fill="url(#scChefSkinGrad)"/>
+          <path d="M21.2 29.6H42.8V31.8C39.2 30.9 24.8 30.9 21.2 31.8V29.6Z" fill="#B67E58" fill-opacity="0.22"/>
+          <!-- العينان والحاجبان -->
+          <path d="M24.2 32.8C25.8 31.7 27.9 31.7 29.3 32.6" stroke="#422C1D" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M34.7 32.6C36.1 31.7 38.2 31.7 39.8 32.8" stroke="#422C1D" stroke-width="1.35" stroke-linecap="round"/>
+          <circle cx="26.8" cy="35.6" r="1.75" fill="#1F1610"/>
+          <circle cx="27.35" cy="35.05" r="0.55" fill="#FFFFFF"/>
+          <circle cx="37.2" cy="35.6" r="1.75" fill="#1F1610"/>
+          <circle cx="37.75" cy="35.05" r="0.55" fill="#FFFFFF"/>
+          <!-- خدود خفيفة وأنف متناسق -->
+          <ellipse cx="24.5" cy="39.1" rx="2.1" ry="1.15" fill="#EA8F7C" fill-opacity="0.45"/>
+          <ellipse cx="39.5" cy="39.1" rx="2.1" ry="1.15" fill="#EA8F7C" fill-opacity="0.45"/>
+          <path d="M32 36.2V38.6C32 39.1 31.4 39.3 30.9 39.1" stroke="#C58A63" stroke-width="1.15" stroke-linecap="round"/>
+          <!-- الشارب الأنيق والابتسامة الواثقة -->
+          <path d="M32 40.5C29.8 39.5 27.2 39.8 25.4 41.3C26.9 41.9 29.5 41.9 32 41.1C34.5 41.9 37.1 41.9 38.6 41.3C36.8 39.8 34.2 39.5 32 40.5Z" fill="#3B271A"/>
+          <path d="M28.6 42.9C30.3 44.5 33.7 44.5 35.4 42.9" stroke="#7A4226" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- قبعة الشيف الملكية العاجية المطوية بشريط ذهبي -->
+          <path d="M21 25.4C16.8 24.4 14.5 20.6 15.9 16.9C17.1 13.6 20.6 12.1 23.8 13.1C25.5 9.7 28.5 8.1 32 8.1C35.5 8.1 38.5 9.7 40.2 13.1C43.4 12.1 46.9 13.6 48.1 16.9C49.5 20.6 47.2 24.4 43 25.4V29.4H21V25.4Z" fill="url(#scChefToqueGrad)" stroke="#DDD1BA" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M25.8 16.2C25.9 19.2 26.2 21.8 26.5 24.5M32 14.1V24.5M38.2 16.2C38.1 19.2 37.8 21.8 37.5 24.5" stroke="#CFC2A8" stroke-width="1.25" stroke-linecap="round"/>
+          <rect x="20.6" y="25.5" width="22.8" height="4.3" rx="1.4" fill="#F8F3E8" stroke="url(#scChefGoldRing)" stroke-width="1.15"/>
+          <path d="M21.4 27.6H42.6" stroke="url(#scChefGoldRing)" stroke-width="1.1"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- شريط التنبيهات العاجلة المباشر (يظهر عند تفعيله من لوحة التحكم فقط) -->
   <div id="scAnnouncementBanner" role="status" aria-live="polite" class="hidden w-full bg-gradient-to-r from-[#1a1409] via-[#2b200c] to-[#1a1409] border-b border-[#d4af37]/55 whitespace-normal leading-relaxed text-center px-3 py-2 shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
     <div class="max-w-lg mx-auto flex items-start justify-center gap-1.5 text-[12px] sm:text-[13px] font-extrabold text-[#f7e29c] whitespace-normal leading-relaxed text-center">
@@ -1306,10 +1536,10 @@
       <!-- 1. صورة الغلاف الكاملة بملء العرض + تدرج سفلي محصور خلف الشعار وبيانات المتجر -->
       <div class="sc-cinematic-hero">
         <div class="sc-hero-cover-wrap w-full h-52 min-h-[210px] sm:h-56 relative overflow-hidden bg-[#0F0F0F] flex flex-col justify-end">
-          <img id="uiHeaderBranchImg" src="./branch-26.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-[center_28%] opacity-100 block cursor-pointer" style="object-position: center 28%;" onclick="openBranchPhotoLightbox()" onerror="handleBranchHeroImgError(this)" />
+          <img id="uiHeaderBranchImg" src="./branch-26.jpg" alt="" loading="eager" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[center_28%] opacity-100 block cursor-pointer" style="object-position: center 28%;" onclick="openBranchPhotoLightbox()" onload="delete this.dataset.heroFailed;this.style.display='block';this.style.opacity='1';var fb=document.getElementById('uiBranchHeroFallback');if(fb)fb.classList.add('hidden');" onerror="handleBranchHeroImgError(this)" />
           <div id="uiBranchHeroFallback" class="sc-header-photo-fallback hidden pointer-events-none">
             <span class="font-en text-2xl font-black text-[#D4AF37] tracking-widest">SWEET CITY</span>
-            <span class="text-[11px] font-extrabold text-[#f5ebd1]">حلواني ومخبز سويت سيتي 1999</span>
+            <span class="text-[11px] font-extrabold text-[#f5ebd1]">مخبز وحلواني سويت سيتي 1999</span>
           </div>
           <div class="sc-hero-bottom-gradient absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#0F0F0F]/85 via-[#0F0F0F]/45 to-transparent pointer-events-none z-[2]"></div>
           <button type="button" id="uiHeaderPhotoCard" onclick="openBranchPhotoLightbox()" aria-label="عرض صورة فرع الـ 26 وتفاصيله بالحجم الكامل" class="sc-hero-zoom-btn absolute top-2.5 left-2.5 z-20">
@@ -1328,7 +1558,7 @@
               </button>
               <div class="min-w-0 flex-1 text-right">
                 <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
-                  <h1 class="text-[15px] sm:text-[18px] font-black sc-hero-gold-title leading-snug">حلواني ومخبز سويت سيتي</h1>
+                  <h1 class="text-[15px] sm:text-[18px] font-black sc-hero-gold-title leading-snug">مخبز وحلواني سويت سيتي</h1>
                   <span id="uiHeaderBranchBadge" class="text-[10.5px] sm:text-xs font-bold text-[#ffe58f] whitespace-nowrap">فرع الـ 26 • منذ 1999</span>
                 </div>
                 <p class="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] sm:text-[11px] font-bold text-white leading-snug" style="text-shadow: 0 1px 4px rgba(0,0,0,0.85);">
@@ -1375,7 +1605,7 @@
         <!-- بطاقة الفروع الثلاثة وأرقام الاتصال والدفع الإلكتروني -->
         <div id="branchesPanel" class="hidden p-3 rounded-2xl bg-[#121212] border border-[#d4af37]/50 space-y-2 text-xs shadow-inner">
           <div class="text-center font-black text-[#e3b938] text-[11px] pb-1 border-b border-[#d4af37]/25">
-            📍 الفرع النشط الآن: <span id="uiPanelActiveBranchName" class="text-[#fff0b3]">حلواني ومخبز سويت سيتي — فرع الـ 26</span>
+            📍 الفرع النشط الآن: <span id="uiPanelActiveBranchName" class="text-[#fff0b3]">مخبز وحلواني سويت سيتي — فرع الـ 26</span>
           </div>
           <div class="px-2.5 py-1.5 rounded-xl bg-[#181818] border border-[#d4af37]/45 text-right space-y-0.5">
             <div class="text-[10px] text-stone-200 font-bold">📍 <span id="uiPanelActiveBranchAddress">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</span></div>
@@ -1387,7 +1617,7 @@
             <div class="flex items-start justify-between gap-2">
               <div class="text-right min-w-0">
                 <div class="font-black text-[#f3d266] text-[11px] sm:text-xs flex items-center gap-1.5 flex-wrap">
-                  <span data-branch-field="title">📍 حلواني ومخبز سويت سيتي — فرع الـ 26</span>
+                  <span data-branch-field="title">📍 مخبز وحلواني سويت سيتي — فرع الـ 26</span>
                 </div>
                 <div data-branch-field="address" class="text-[10px] text-stone-200 leading-snug">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</div>
                 <div data-branch-field="phones" class="text-[#ffe28a] font-bold text-[10.5px] mt-0.5" dir="ltr">01070822845 / 01155778001</div>
@@ -1488,30 +1718,14 @@
 
         <!-- الصف الثاني: ثنائي القوة (50% / 50%) -->
         <div class="sc-primary-actions-grid">
-          <button type="button" onclick="openAiModal()" class="sc-primary-cta-btn sc-chef-hero-btn">
-            <svg viewBox="0 0 64 64" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full shrink-0 shadow-[0_2px_10px_rgba(0,0,0,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="32" cy="32" r="30" fill="#0F0F0F" stroke="#D4AF37" stroke-width="2.4"/>
-              <circle cx="32" cy="32" r="27" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="1"/>
-              <path d="M21 26C16.5 25 14 21 15.5 17C16.8 13.5 20.5 12 23.8 13C25.6 9.5 28.6 8 32 8C35.4 8 38.4 9.5 40.2 13C43.5 12 47.2 13.5 48.5 17C50 21 47.5 25 43 26V29.5H21V26Z" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M26 16.5C26 19.5 26.2 22 26.5 24.5M32 14.5V24.5M38 16.5C38 19.5 37.8 22 37.5 24.5" stroke="#D8D0C0" stroke-width="1.4" stroke-linecap="round"/>
-              <rect x="20.5" y="25.5" width="23" height="4.5" rx="1.5" fill="#F5F2EB" stroke="#D4AF37" stroke-width="1.1"/>
-              <circle cx="19.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
-              <circle cx="44.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
-              <path d="M20.5 30H43.5V37.5C43.5 44.2 38.4 49 32 49C25.6 49 20.5 44.2 20.5 37.5V30Z" fill="#FAD4B4"/>
-              <ellipse cx="24.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
-              <ellipse cx="39.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
-              <circle cx="26.5" cy="35.8" r="1.9" fill="#1F1812"/>
-              <circle cx="27.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
-              <circle cx="37.5" cy="35.8" r="1.9" fill="#1F1812"/>
-              <circle cx="38.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
-              <path d="M24 32.8C25.5 31.8 27.5 31.8 28.8 32.8M35.2 32.8C36.5 31.8 38.5 31.8 40 32.8" stroke="#5A3E28" stroke-width="1.3" stroke-linecap="round"/>
-              <path d="M27.2 42C29 44.3 35 44.3 36.8 42" stroke="#7A4426" stroke-width="1.9" stroke-linecap="round"/>
-              <path d="M17.2 56.8C19.2 52 24.2 49.5 32 49.5C39.8 49.5 44.8 52 46.8 56.8" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1"/>
-              <path d="M23 48.2L30.8 51.5L23 54.8C22.2 53.2 22.2 49.8 23 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
-              <path d="M41 48.2L33.2 51.5L41 54.8C41.8 53.2 41.8 49.8 41 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
-              <circle cx="32" cy="51.5" r="2.4" fill="#F7E29C" stroke="#B88E20" stroke-width="1"/>
-            </svg>
-            <span class="assistant-title whitespace-normal leading-tight text-right">اسأل شيف سويت سيتي</span>
+          <button type="button" ontouchstart="unlockChefAudioPlayback()" onclick="openAiModal()" class="sc-primary-cta-btn sc-chef-hero-btn">
+            <span class="sc-chef-avatar-wrap">
+              <svg viewBox="0 0 64 64" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full block shadow-[0_2px_10px_rgba(0,0,0,0.45)]" aria-hidden="true">
+                <use href="#scRoyalChefEmblem"/>
+              </svg>
+              <span class="sc-chef-status-dot" aria-hidden="true"></span>
+            </span>
+            <span class="assistant-title whitespace-normal leading-tight text-right relative z-[1]">اسأل شيف سويت سيتي</span>
           </button>
           <button type="button" onclick="openOrdersModal()" class="sc-primary-cta-btn sc-orders-hero-btn">
             <span>🛒</span>
@@ -1590,15 +1804,26 @@
             id="searchInput"
             type="text"
             oninput="handleSearch(this.value)"
-            placeholder="ابحث في الأصناف (كرواسون، باتيه، قهوة، كعك...)"
-            class="w-full py-1.5 pr-3.5 pl-14 rounded-xl bg-[#151515] border border-white/10 focus:border-[#d4af37]/70 text-[16px] text-white placeholder-stone-400 outline-none transition"
+            placeholder="ابحث في الأصناف (كرواسون، باتيه، تورت، جاتوه...)"
+            class="w-full py-2 pr-3.5 pl-16 rounded-xl bg-[#151515] border border-white/10 focus:border-[#d4af37]/70 text-[16px] text-white placeholder-stone-400 outline-none transition"
           />
-          <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-9 top-1/2 -translate-y-1/2 text-stone-300 hover:text-white text-base font-bold px-1 cursor-pointer">×</button>
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm opacity-75">🔍</span>
+          <button type="button" id="clearSearchBtn" onclick="clearSearch()" aria-label="مسح البحث" class="hidden absolute left-10 top-1/2 -translate-y-1/2 text-stone-300 hover:text-white text-base font-bold px-1 cursor-pointer">×</button>
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center opacity-85" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#D4AF37" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+            </svg>
+          </span>
         </div>
       </div>
 
     </header>
+
+    <!-- شريط حالة المزامنة الاحتياطي (يظهر فقط عند تعذر جلب المنيو الحي من السيرفر) -->
+    <div id="scSyncStatusBar" role="status" aria-live="polite" style="display:none;" class="hidden mt-1.5 px-2.5 py-1.5 rounded-xl bg-[#0F0F0F] border border-[#D4AF37]/50 items-center justify-between gap-2 text-[11px] font-bold text-[#f3d266] shadow-[0_4px_12px_rgba(0,0,0,0.55)]">
+      <span id="scSyncStatusText" class="truncate">⚠️ تعذر تحديث المنيو المباشر — يتم عرض نسخة احتياطية</span>
+      <button type="button" id="scSyncRetryBtn" onclick="syncFromGoogleSheet(true)" class="px-2.5 py-1 rounded-lg bg-[#D4AF37] text-[#0F0F0F] font-black text-[10.5px] whitespace-nowrap cursor-pointer shrink-0 transition active:scale-95">🔄 إعادة المحاولة</button>
+    </div>
 
     <!-- شريط التصنيفات المثبت ذكياً أثناء التمرير (Sticky Category Bar with Counters) -->
     <div id="scStickyCatBar" class="sc-sticky-catbar">
@@ -1629,7 +1854,7 @@
           تفعيل فرع 18 الآن
         </button>
       </div>
-      <p class="font-semibold text-stone-200">جميع الحقوق محفوظة © حلواني ومخبز سويت سيتي | SWEET CITY 1999</p>
+      <p class="font-semibold text-stone-200">جميع الحقوق محفوظة © مخبز وحلواني سويت سيتي | SWEET CITY 1999</p>
       <p><span id="uiFooterAddressText">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</span> | واتساب وخدمة العملاء: <a id="uiFooterPhone" href="tel:+201070822845" class="text-[#f3d266] font-bold hover:underline" dir="ltr">01070822845 / 01155778001</a></p>
       <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-[11px]">
         <button type="button" onclick="copyActiveBranchWallet()" class="px-2.5 py-1 rounded-full bg-[#17140d] border border-[#d4af37]/30 text-stone-100 hover:border-[#d4af37] transition cursor-pointer">
@@ -1662,14 +1887,14 @@
 
   <!-- شريط التنقل السفلي الثابت (Rock-Solid Fixed Bottom Dock) -->
   <nav id="scSpaTabsBar" aria-label="أقسام التطبيق الرئيسية">
-    <div class="max-w-lg mx-auto grid grid-cols-2 gap-2">
-      <button type="button" id="tabBtnMenu" data-tab="menu" aria-selected="true" onclick="switchMainTab('menu')" class="py-2.5 px-3 rounded-[14px] bg-[#D4AF37] text-[#0F0F0F] font-bold shadow-lg border border-[#D4AF37] text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
-        <span class="text-sm leading-none">🥐</span>
-        <span>المنيو / المخبوزات</span>
+    <div class="max-w-lg mx-auto grid grid-cols-2 gap-2 items-stretch">
+      <button type="button" id="tabBtnMenu" data-tab="menu" aria-selected="true" onclick="switchMainTab('menu')" class="h-[44px] min-h-[44px] py-2 px-2.5 rounded-[14px] bg-[#D4AF37] text-[#0F0F0F] font-bold shadow-lg border border-[#D4AF37] text-[11.5px] sm:text-[13px] leading-none whitespace-nowrap flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
+        <span class="text-sm leading-none shrink-0">🥐</span>
+        <span class="truncate">المنيو / المخبوزات</span>
       </button>
-      <button type="button" id="tabBtnCake" data-tab="cake" aria-selected="false" onclick="switchMainTab('cake')" class="py-2.5 px-3 rounded-[14px] bg-[#141414] text-[#D4AF37] border border-[#D4AF37]/40 hover:border-[#D4AF37] font-bold text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
-        <span class="text-sm leading-none">🎂</span>
-        <span>استوديو التورت الملكي</span>
+      <button type="button" id="tabBtnCake" data-tab="cake" aria-selected="false" onclick="switchMainTab('cake')" class="h-[44px] min-h-[44px] py-2 px-2.5 rounded-[14px] bg-[#141414] text-[#D4AF37] border border-[#D4AF37]/40 hover:border-[#D4AF37] font-bold text-[11.5px] sm:text-[13px] leading-none whitespace-nowrap flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]">
+        <span class="text-sm leading-none shrink-0">🎂</span>
+        <span class="truncate">استوديو التورت الملكي</span>
       </button>
     </div>
   </nav>
@@ -1901,35 +2126,22 @@
   </div>
 
   <!-- نافذة شيف سويت الذكي (واجهة مدمجة فاخرة لشاشة الموبايل الواحدة) -->
-  <div id="aiModal" onclick="if(event.target===this) closeAiModal()" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2 sm:p-3">
+  <div id="aiModal" ontouchstart="unlockChefAudioPlayback()" onclick="if(event.target===this) closeAiModal()" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2 sm:p-3">
     <div class="card-surface w-full max-w-md max-h-[94dvh] rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 border-2 border-[#D4AF37] bg-[#0F0F0F] flex flex-col gap-2 shadow-2xl overflow-hidden">
       <div class="h-[54px] flex items-center justify-between gap-2 pb-1.5 border-b border-[#D4AF37]/25 shrink-0">
-        <div class="flex items-center gap-2 min-w-0 flex-1">
-          <svg viewBox="0 0 64 64" class="w-[38px] h-[38px] rounded-full shrink-0 shadow-[0_2px_10px_rgba(212,175,55,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="32" cy="32" r="30" fill="#0F0F0F" stroke="#D4AF37" stroke-width="2.4"/>
-            <circle cx="32" cy="32" r="27" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="1"/>
-            <path d="M21 26C16.5 25 14 21 15.5 17C16.8 13.5 20.5 12 23.8 13C25.6 9.5 28.6 8 32 8C35.4 8 38.4 9.5 40.2 13C43.5 12 47.2 13.5 48.5 17C50 21 47.5 25 43 26V29.5H21V26Z" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M26 16.5C26 19.5 26.2 22 26.5 24.5M32 14.5V24.5M38 16.5C38 19.5 37.8 22 37.5 24.5" stroke="#D8D0C0" stroke-width="1.4" stroke-linecap="round"/>
-            <rect x="20.5" y="25.5" width="23" height="4.5" rx="1.5" fill="#F5F2EB" stroke="#D4AF37" stroke-width="1.1"/>
-            <circle cx="19.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
-            <circle cx="44.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
-            <path d="M20.5 30H43.5V37.5C43.5 44.2 38.4 49 32 49C25.6 49 20.5 44.2 20.5 37.5V30Z" fill="#FAD4B4"/>
-            <ellipse cx="24.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
-            <ellipse cx="39.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
-            <circle cx="26.5" cy="35.8" r="1.9" fill="#1F1812"/>
-            <circle cx="27.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
-            <circle cx="37.5" cy="35.8" r="1.9" fill="#1F1812"/>
-            <circle cx="38.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
-            <path d="M24 32.8C25.5 31.8 27.5 31.8 28.8 32.8M35.2 32.8C36.5 31.8 38.5 31.8 40 32.8" stroke="#5A3E28" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M27.2 42C29 44.3 35 44.3 36.8 42" stroke="#7A4426" stroke-width="1.9" stroke-linecap="round"/>
-            <path d="M17.2 56.8C19.2 52 24.2 49.5 32 49.5C39.8 49.5 44.8 52 46.8 56.8" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1"/>
-            <path d="M23 48.2L30.8 51.5L23 54.8C22.2 53.2 22.2 49.8 23 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
-            <path d="M41 48.2L33.2 51.5L41 54.8C41.8 53.2 41.8 49.8 41 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
-            <circle cx="32" cy="51.5" r="2.4" fill="#F7E29C" stroke="#B88E20" stroke-width="1"/>
-          </svg>
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <span class="sc-chef-avatar-wrap">
+            <svg viewBox="0 0 64 64" class="w-[38px] h-[38px] rounded-full block shadow-[0_2px_10px_rgba(212,175,55,0.3)]" aria-hidden="true">
+              <use href="#scRoyalChefEmblem"/>
+            </svg>
+            <span class="sc-chef-status-dot" aria-hidden="true"></span>
+          </span>
           <div class="min-w-0 flex-1 text-right">
             <h3 class="text-sm font-black text-[#D4AF37] whitespace-nowrap truncate leading-tight">شيف سويت سيتي</h3>
-            <p class="text-[10px] text-stone-400 whitespace-nowrap truncate leading-tight">ترشيحات ذكية على قد ميزانيتك</p>
+            <div class="flex items-center gap-1.5 min-w-0 mt-0.5">
+              <span id="aiChefHeaderStatusText" class="text-[10px] text-stone-300 whitespace-nowrap truncate leading-tight">متصل • جاهز لمساعدتك</span>
+              <span id="aiChefVoiceWaves" class="sc-chef-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
           </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
@@ -2230,7 +2442,7 @@
       </div>
 
       <div class="p-3 rounded-2xl bg-[#14110b] border border-[#d4af37]/45 space-y-2 text-right">
-        <h3 id="lbBranchTitle" class="text-base font-black text-[#f3d266]">حلواني ومخبز سويت سيتي — فرع الـ 26</h3>
+        <h3 id="lbBranchTitle" class="text-base font-black text-[#f3d266]">مخبز وحلواني سويت سيتي — فرع الـ 26</h3>
         <div class="flex items-start gap-1.5 text-xs text-stone-200 font-semibold">
           <span class="shrink-0">📍</span>
           <p id="lbBranchAddress" class="leading-relaxed">العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19</p>
@@ -2293,7 +2505,7 @@
     // الإعدادات الثابتة وبيانات المتجر المعتمدة
     // ============================================================================
     let STORE_SETTINGS = {
-      storeNameAr: "حلواني ومخبز سويت سيتي — فرع الـ 26",
+      storeNameAr: "مخبز وحلواني سويت سيتي — فرع الـ 26",
       storeNameEn: "SWEET CITY",
       subtitleEn: "Bakery, Pastry & Cafe — Since 1999",
       branchAddress: "العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19",
@@ -2388,8 +2600,8 @@
         key: 'b26',
         BranchID: 'Branch_26',
         sheetBranchId: 'Branch_26',
-        BranchName: 'حلواني ومخبز سويت سيتي — فرع الـ 26',
-        name: 'حلواني ومخبز سويت سيتي — فرع الـ 26',
+        BranchName: 'مخبز وحلواني سويت سيتي — فرع الـ 26',
+        name: 'مخبز وحلواني سويت سيتي — فرع الـ 26',
         badgeTag: 'فرع الـ 26 • منذ 1999',
         Address: 'العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19',
         address: 'العاشر من رمضان - مجاورة 26 أمام مفارق المجاورة 19',
@@ -2705,36 +2917,151 @@
       return cfg;
     }
 
-    // تنظيف مفاتيح الكاش القديمة ثم الاسترجاع الفوري من الكاش المعتمد في 0ms (Stale-While-Revalidate Boot)
-    try {
-      purgeLegacyMenuCaches();
-      const swrCache = localStorage.getItem(MENU_CACHE_KEY);
-      if (swrCache) {
-        const parsedCache = JSON.parse(swrCache);
-        if (parsedCache && Array.isArray(parsedCache.branches) && parsedCache.branches.length > 0) {
-          applyRemoteBranches(parsedCache.branches);
-        }
-        if (parsedCache && Array.isArray(parsedCache.offers)) {
-          LIVE_OFFERS = parsedCache.offers;
-        }
-        if (parsedCache && Array.isArray(parsedCache.items) && parsedCache.items.length > 0) {
-          setItems(parsedCache.items);
-        }
-        if (parsedCache && parsedCache.settings && typeof parsedCache.settings === 'object') {
-          delete parsedCache.settings.adminPin;
-          delete parsedCache.settings.admin_pin;
-          if (parsedCache.settings.loyaltyEnabled !== undefined) {
-            parsedCache.settings.loyaltyEnabled = parseSheetBoolClient(parsedCache.settings.loyaltyEnabled, false);
+    window.__scUsingFallbackData = false;
+
+    function setSyncStatusBar(show, message) {
+      const bar = document.getElementById('scSyncStatusBar');
+      const txt = document.getElementById('scSyncStatusText');
+      const btn = document.getElementById('scSyncRetryBtn');
+      if (txt && message) txt.textContent = message;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🔄 إعادة المحاولة';
+      }
+      if (!bar) return;
+      if (show) {
+        bar.classList.remove('hidden');
+        bar.style.display = 'flex';
+      } else {
+        bar.classList.add('hidden');
+        bar.style.display = 'none';
+      }
+    }
+    window.setSyncStatusBar = setSyncStatusBar;
+
+    function hydrateInitialStorefrontSnapshot() {
+      let restoredFromCache = false;
+      try {
+        const swrCache = localStorage.getItem(MENU_CACHE_KEY);
+        if (swrCache) {
+          const parsedCache = JSON.parse(swrCache);
+          if (parsedCache && Array.isArray(parsedCache.branches) && parsedCache.branches.length > 0) {
+            applyRemoteBranches(parsedCache.branches);
           }
-          if (parsedCache.settings.logoUrl && /raw\.githubusercontent\.com/i.test(String(parsedCache.settings.logoUrl))) {
-            parsedCache.settings.logoUrl = './logo.png';
+          if (parsedCache && Array.isArray(parsedCache.offers)) {
+            LIVE_OFFERS = parsedCache.offers;
           }
-          STORE_SETTINGS = { ...STORE_SETTINGS, ...parsedCache.settings };
+          if (parsedCache && parsedCache.settings && typeof parsedCache.settings === 'object') {
+            const cleanSettings = { ...parsedCache.settings };
+            delete cleanSettings.adminPin;
+            delete cleanSettings.admin_pin;
+            const parsedZones = typeof normalizeRemoteDeliveryZones === 'function'
+              ? normalizeRemoteDeliveryZones(cleanSettings.deliveryZones)
+              : null;
+            if (parsedZones) {
+              cleanSettings.deliveryZones = parsedZones;
+            } else {
+              delete cleanSettings.deliveryZones;
+            }
+            if (cleanSettings.isStoreOpen !== undefined) {
+              cleanSettings.isStoreOpen = parseSheetBoolClient(cleanSettings.isStoreOpen, true);
+            }
+            if (cleanSettings.loyaltyEnabled !== undefined) {
+              cleanSettings.loyaltyEnabled = parseSheetBoolClient(cleanSettings.loyaltyEnabled, false);
+            }
+            if (cleanSettings.promoPopupEnabled !== undefined) {
+              cleanSettings.promoPopupEnabled = parseSheetBoolClient(cleanSettings.promoPopupEnabled, true);
+            }
+            if (cleanSettings.announcementActive !== undefined) {
+              cleanSettings.announcementActive = parseSheetBoolClient(cleanSettings.announcementActive, false);
+            }
+            if (cleanSettings.logoUrl && /raw\.githubusercontent\.com/i.test(String(cleanSettings.logoUrl))) {
+              cleanSettings.logoUrl = './logo.png';
+            }
+            STORE_SETTINGS = { ...STORE_SETTINGS, ...cleanSettings };
+          }
+          if (parsedCache && Array.isArray(parsedCache.items) && parsedCache.items.length > 0) {
+            setItems(parsedCache.items);
+            restoredFromCache = true;
+          }
+        }
+      } catch (e) {
+        console.warn('[SweetCity Boot] SWR cache read skipped:', e);
+      }
+
+      if (!Array.isArray(RAW) || RAW.length === 0) {
+        if (Array.isArray(FACTORY_RAW) && FACTORY_RAW.length > 0) {
+          setItems(FACTORY_RAW);
         }
       }
+
       STORE_SETTINGS.loyaltyEnabled = STORE_SETTINGS.loyaltyEnabled === true;
       syncBranchesArrayFromConfig();
       syncBranchToSettings(STORE_SETTINGS);
+      window.__scUsingFallbackData = false;
+      window.__scMenuLoadFailed = false;
+      window.__scBootHydratedSource = restoredFromCache ? 'cache' : 'factory';
+      setSyncStatusBar(false);
+      return restoredFromCache;
+    }
+
+    function applyFallbackMenuData(reasonMsg) {
+      let restoredFromCache = window.__scBootHydratedSource === 'cache';
+      if (!Array.isArray(RAW) || RAW.length === 0) {
+        try {
+          const swrCache = localStorage.getItem(MENU_CACHE_KEY);
+          if (swrCache) {
+            const parsedCache = JSON.parse(swrCache);
+            if (parsedCache && Array.isArray(parsedCache.branches) && parsedCache.branches.length > 0) {
+              applyRemoteBranches(parsedCache.branches);
+            }
+            if (parsedCache && Array.isArray(parsedCache.offers)) {
+              LIVE_OFFERS = parsedCache.offers;
+            }
+            if (parsedCache && parsedCache.settings && typeof parsedCache.settings === 'object') {
+              delete parsedCache.settings.adminPin;
+              delete parsedCache.settings.admin_pin;
+              if (parsedCache.settings.loyaltyEnabled !== undefined) {
+                parsedCache.settings.loyaltyEnabled = parseSheetBoolClient(parsedCache.settings.loyaltyEnabled, false);
+              }
+              if (parsedCache.settings.logoUrl && /raw\.githubusercontent\.com/i.test(String(parsedCache.settings.logoUrl))) {
+                parsedCache.settings.logoUrl = './logo.png';
+              }
+              STORE_SETTINGS = { ...STORE_SETTINGS, ...parsedCache.settings };
+            }
+            if (parsedCache && Array.isArray(parsedCache.items) && parsedCache.items.length > 0) {
+              setItems(parsedCache.items);
+              restoredFromCache = true;
+            }
+          }
+        } catch (e) {
+          console.error('[SweetCity Fallback] Cache read error:', e);
+        }
+      }
+
+      if (!Array.isArray(RAW) || RAW.length === 0) {
+        if (Array.isArray(FACTORY_RAW) && FACTORY_RAW.length > 0) {
+          setItems(FACTORY_RAW);
+        }
+      }
+
+      STORE_SETTINGS.loyaltyEnabled = STORE_SETTINGS.loyaltyEnabled === true;
+      syncBranchesArrayFromConfig();
+      syncBranchToSettings(STORE_SETTINGS);
+      window.__scUsingFallbackData = true;
+      window.__scMenuLoadFailed = true;
+
+      const defaultMsg = restoredFromCache
+        ? '⚠️ تعذر المزامنة المباشرة — يتم عرض آخر نسخة محفوظة'
+        : '⚠️ تعذر الاتصال بالسيرفر — يتم عرض القائمة الاحتياطية';
+      setSyncStatusBar(true, reasonMsg || defaultMsg);
+      return restoredFromCache;
+    }
+
+    // تنظيف مفاتيح الكاش القديمة ثم العرض الفوري خلال 0ms من آخر نسخة محفوظة (أو FACTORY_RAW عند أول زيارة) بدون أي حجب
+    try {
+      purgeLegacyMenuCaches();
+      hydrateInitialStorefrontSnapshot();
     } catch (e) {}
 
     let activeCategory = 'الكل';
@@ -3024,30 +3351,45 @@
       const targetPos = BRANCH_HERO_POSITION_CSS_MAP[activeKey] || branchProfile.imagePosition || 'center 28%';
 
       imgEl.className = targetCls;
-      imgEl.style.display = 'block';
-      imgEl.style.opacity = '1';
+      imgEl.style.objectPosition = targetPos;
       imgEl.alt = '';
 
       const currentAttr = imgEl.getAttribute('src') || '';
-      if (currentAttr === targetSrc) {
-        imgEl.style.objectPosition = targetPos;
+      if (currentAttr === targetSrc && imgEl.dataset.heroFailed !== '1') {
+        if (imgEl.complete && imgEl.naturalWidth === 0) {
+          handleBranchHeroImgError(imgEl);
+          return;
+        }
+        delete imgEl.dataset.heroFailed;
+        imgEl.style.display = 'block';
+        imgEl.style.opacity = '1';
+        const heroFb = document.getElementById('uiBranchHeroFallback');
+        if (heroFb) heroFb.classList.add('hidden');
         return;
       }
 
       clearTimeout(branchHeroFadeTimer);
       delete imgEl.dataset.fbStep;
+      delete imgEl.dataset.heroFailed;
+      imgEl.style.display = 'block';
+      imgEl.style.opacity = '1';
       const heroFb = document.getElementById('uiBranchHeroFallback');
       if (heroFb) heroFb.classList.add('hidden');
-      imgEl.style.objectPosition = targetPos;
       imgEl.onload = () => {
         imgEl.alt = '';
+        delete imgEl.dataset.heroFailed;
         imgEl.className = getBranchHeroImgClass(activeKey);
         imgEl.style.objectPosition = targetPos;
         imgEl.style.display = 'block';
         imgEl.style.opacity = '1';
+        const fb = document.getElementById('uiBranchHeroFallback');
+        if (fb) fb.classList.add('hidden');
       };
       imgEl.onerror = function () { handleBranchHeroImgError(this); };
       imgEl.src = targetSrc;
+      if (imgEl.complete && imgEl.naturalWidth === 0) {
+        handleBranchHeroImgError(imgEl);
+      }
     }
 
     function syncLightboxWithBranch(branch) {
@@ -3089,6 +3431,7 @@
       if (!modal) return;
       syncLightboxWithBranch(getActiveBranchProfile());
       modal.classList.remove('hidden');
+      if (typeof syncModalBodyScrollLock === 'function') syncModalBodyScrollLock();
       if (typeof scPushModalHistory === 'function') scPushModalHistory('branchPhotoLightboxModal');
     }
     window.openBranchPhotoLightbox = openBranchPhotoLightbox;
@@ -3096,13 +3439,10 @@
     function closeBranchPhotoLightbox() {
       const modal = document.getElementById('branchPhotoLightboxModal');
       if (modal) modal.classList.add('hidden');
+      if (typeof syncModalBodyScrollLock === 'function') syncModalBodyScrollLock();
       if (typeof scPopModalHistoryOnUiClose === 'function') scPopModalHistoryOnUiClose();
     }
     window.closeBranchPhotoLightbox = closeBranchPhotoLightbox;
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeBranchPhotoLightbox();
-    });
 
     function syncBranchesPanelCards() {
       ['b26', 'b18', 'b31'].forEach(k => {
@@ -3269,6 +3609,13 @@
         cafeNoticeEl.classList.toggle('hidden', isDrinksAllowedForBranch(key));
       }
 
+      const searchInpEl = document.getElementById('searchInput');
+      if (searchInpEl) {
+        searchInpEl.placeholder = isDrinksAllowedForBranch(key)
+          ? 'ابحث في الأصناف (كرواسون، باتيه، قهوة، كعك...)'
+          : 'ابحث في الأصناف (كرواسون، باتيه، تورت، جاتوه...)';
+      }
+
       // 7. تحديث نافذة المعاينة المكبرة إذا كانت مفتوحة
       const lightboxModal = document.getElementById('branchPhotoLightboxModal');
       if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
@@ -3398,12 +3745,79 @@
       sheetId: STORE_SETTINGS.sheetId || ''
     };
 
+    function parseRemoteNumber(val, fallback) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : (fallback || 0);
+      if (val === null || val === undefined || val === '') return fallback || 0;
+      const cleanStr = normalizeDigits(String(val)).replace(/[,،\s]/g, '');
+      const direct = Number(cleanStr);
+      if (Number.isFinite(direct)) return direct;
+      const match = cleanStr.match(/-?\d+(?:\.\d+)?/);
+      if (match) {
+        const extracted = Number(match[0]);
+        if (Number.isFinite(extracted)) return extracted;
+      }
+      return fallback || 0;
+    }
+
+    function extractAppsScriptPayload(parsed) {
+      if (!parsed) throw new Error('EMPTY_JSON_RESPONSE');
+      if (Array.isArray(parsed)) {
+        return { ok: true, items: parsed, branches: null, offers: null, settings: null };
+      }
+      if (typeof parsed !== 'object') {
+        throw new Error('UNEXPECTED_JSON_TYPE');
+      }
+      if (parsed.ok === false) {
+        throw new Error(String(parsed.error || parsed.message || 'SERVER_RETURNED_OK_FALSE'));
+      }
+
+      const candidates = [parsed];
+      if (parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data)) candidates.push(parsed.data);
+      if (parsed.result && typeof parsed.result === 'object' && !Array.isArray(parsed.result)) candidates.push(parsed.result);
+      if (parsed.payload && typeof parsed.payload === 'object' && !Array.isArray(parsed.payload)) candidates.push(parsed.payload);
+
+      const pickArray = (keys) => {
+        for (const src of candidates) {
+          for (const k of keys) {
+            if (Array.isArray(src[k])) return src[k];
+          }
+        }
+        return null;
+      };
+      const pickObj = (keys) => {
+        for (const src of candidates) {
+          for (const k of keys) {
+            if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) return src[k];
+          }
+        }
+        return null;
+      };
+
+      const items = pickArray(['items', 'products', 'Products', 'menu', 'Menu']) || (Array.isArray(parsed.data) ? parsed.data : (Array.isArray(parsed.result) ? parsed.result : (Array.isArray(parsed.payload) ? parsed.payload : null)));
+      const branches = pickArray(['branches', 'Branches']);
+      const offers = pickArray(['offers', 'Offers']);
+      const settings = pickObj(['settings', 'Settings']);
+
+      if (!items && !branches && !offers && !settings && parsed.ok !== true) {
+        throw new Error('UNRECOGNIZED_SERVER_PAYLOAD');
+      }
+
+      return {
+        ...parsed,
+        ok: true,
+        items: items,
+        branches: branches,
+        offers: offers,
+        settings: settings
+      };
+    }
+
     async function fetchAppsScriptGet(targetUrl) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
       try {
         const sep = targetUrl.includes('?') ? '&' : '?';
-        const res = await fetch(targetUrl + sep + 't=' + Date.now(), {
+        const res = await fetch(targetUrl + sep + '_t=' + Date.now(), {
           method: 'GET',
           cache: 'no-store',
           redirect: 'follow',
@@ -3413,11 +3827,14 @@
           throw new Error('HTTP_' + res.status);
         }
         const raw = await res.text();
-        const parsed = JSON.parse(raw);
-        if (!parsed || parsed.ok !== true) {
-          throw new Error('INVALID_RESPONSE');
+        let parsed = null;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (parseErr) {
+          console.error('[SweetCity Sync] Non-JSON response from API_URL:', parseErr, raw ? raw.slice(0, 240) : '');
+          throw new Error('NON_JSON_RESPONSE');
         }
-        return parsed;
+        return extractAppsScriptPayload(parsed);
       } finally {
         clearTimeout(timeoutId);
       }
@@ -3425,7 +3842,7 @@
 
     async function fetchAppsScriptPost(targetUrl, payload, signal) {
       const ownController = signal ? null : new AbortController();
-      const ownTimeoutId = ownController ? setTimeout(() => ownController.abort(), 8000) : null;
+      const ownTimeoutId = ownController ? setTimeout(() => ownController.abort(), 12000) : null;
       try {
         const fetchOpts = {
           method: 'POST',
@@ -3442,6 +3859,7 @@
         try {
           return JSON.parse(raw);
         } catch (e) {
+          console.error('[SweetCity POST] Non-JSON response:', e, raw ? raw.slice(0, 200) : '');
           return { ok: false, error: 'NON_JSON_RESPONSE', raw: raw };
         }
       } finally {
@@ -3467,18 +3885,18 @@
 
     function isItemAvailable(item) {
       if (!item) return false;
-      if (item.available === false) return false;
-      const v = String(item.available).trim().toLowerCase();
-      if (v === 'false' || v === '0' || v === 'no') return false;
-      return true;
+      if (item.available === false || item.available === 0) return false;
+      const rawAvail = item.available !== undefined ? item.available : item.Available;
+      if (rawAvail === false || rawAvail === 0) return false;
+      if (rawAvail === undefined || rawAvail === null || String(rawAvail).trim() === '') return true;
+      return parseSheetBoolClient(rawAvail, true);
     }
 
     function isItemPopular(item) {
       if (!item) return false;
       if (item.badge && String(item.badge).trim().length > 0) return true;
-      if (item.popular === true || Number(item.popular) === 1) return true;
-      const v = String(item.popular || '').trim().toLowerCase();
-      if (v === 'true' || v === '1' || v === 'yes' || v === 'نعم') return true;
+      const rawPop = item.popular !== undefined ? item.popular : item.Popular;
+      if (parseSheetBoolClient(rawPop, false)) return true;
       if (item.category === 'الأكثر طلباً 🔥') return true;
       return false;
     }
@@ -3487,11 +3905,15 @@
       if (!Array.isArray(RAW)) return;
       RAW.sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
       RAW.forEach(item => {
-        item.unitType = normalizeUnitType(item.unitType, item.category, item.id, item.name, item.by_weight);
+        item.id = parseRemoteNumber(item.id !== undefined ? item.id : item.ID, 0);
+        item.price = parseRemoteNumber(item.price !== undefined ? item.price : item.Price, 0);
+        item.unitType = normalizeUnitType(item.unitType || item.UnitType, item.category || item.Category, item.id, item.name || item.Name, item.by_weight);
         item.by_weight = item.unitType === 'weight';
-        if (!item.desc && item.description) item.desc = String(item.description).trim();
-        if (!item.img && (item.image || item.ImageURL)) item.img = String(item.image || item.ImageURL).trim();
-        if (!item.oldPrice && (item.old_price || item.OldPrice)) item.oldPrice = Number(item.old_price || item.OldPrice) || 0;
+        if (!item.desc) item.desc = String(item.description || item.Description || 'مخبوز طازج يومياً').trim();
+        if (!item.img && (item.image || item.ImageURL || item.imageUrl || item.Image || item.imgUrl || item.photo)) {
+          item.img = String(item.image || item.ImageURL || item.imageUrl || item.Image || item.imgUrl || item.photo).trim();
+        }
+        if (!item.oldPrice && (item.old_price || item.OldPrice)) item.oldPrice = parseRemoteNumber(item.old_price || item.OldPrice, 0);
         const isDrink = isDrinkItem(item);
         const b26Raw = item.branch_26 !== undefined ? item.branch_26 : item.Branch_26;
         const b18Raw = item.branch_18 !== undefined ? item.branch_18 : item.Branch_18;
@@ -3509,6 +3931,93 @@
 
     let _scIsSyncingSheet = false;
     let _scLastSyncTime = 0;
+    let _scCurrentSyncSeq = 0;
+
+    function scHashString(str) {
+      const s = String(str || '');
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    }
+
+    function getItemsSignature(list) {
+      return scHashString(JSON.stringify(
+        (Array.isArray(list) ? list : [])
+          .map(i => {
+            const idNum = parseRemoteNumber(i && (i.id !== undefined ? i.id : i.ID), 0);
+            const nameStr = String((i && (i.name || i.Name)) || '').trim();
+            const catStr = String((i && (i.category || i.Category)) || 'الحلو').trim();
+            const priceNum = parseRemoteNumber(i && (i.price !== undefined ? i.price : i.Price), 0);
+            const oldRaw = parseRemoteNumber(i && (i.oldPrice !== undefined ? i.oldPrice : (i.old_price !== undefined ? i.old_price : i.OldPrice)), 0);
+            const oldPriceNum = oldRaw > priceNum ? oldRaw : 0;
+            const unitStr = normalizeUnitType(i && (i.unitType || i.UnitType), catStr, idNum, nameStr, i && i.by_weight);
+            const descStr = String((i && (i.desc || i.description || i.Description)) || 'مخبوز طازج يومياً').trim();
+            const emojiStr = String((i && i.emoji) || '').trim();
+            const imgStr = String((i && (i.img || i.image || i.ImageURL || i.imageUrl || i.Image || i.imgUrl || i.photo)) || '').trim();
+            return [
+              idNum,
+              nameStr,
+              catStr,
+              priceNum,
+              oldPriceNum,
+              unitStr,
+              descStr,
+              emojiStr,
+              isItemAvailable(i),
+              getItemBranchFlag(i, 'b26'),
+              getItemBranchFlag(i, 'b18'),
+              getItemBranchFlag(i, 'b31'),
+              imgStr,
+              isItemPopular(i)
+            ];
+          })
+          .sort((a, b) => a[0] - b[0])
+      ));
+    }
+
+    function getBranchesSignature() {
+      const ordered = ['b26', 'b18', 'b31'].map(k => {
+        const b = BRANCHES_CONFIG[k] || {};
+        const out = {};
+        Object.keys(b).sort().forEach(key => { out[key] = b[key]; });
+        return out;
+      });
+      return scHashString(JSON.stringify(ordered));
+    }
+
+    function getSettingsSignature(cfg) {
+      if (!cfg || typeof cfg !== 'object') return '0';
+      const clean = { ...cfg };
+      delete clean.adminPin;
+      delete clean.admin_pin;
+      delete clean.branchAddress;
+      delete clean.mapUrl;
+      delete clean.phone;
+      delete clean.phonesDisplay;
+      delete clean.whatsapp;
+      delete clean.vodafoneCash;
+      delete clean.instaPay;
+      const ordered = {};
+      Object.keys(clean).sort().forEach(k => { ordered[k] = clean[k]; });
+      return scHashString(JSON.stringify(ordered));
+    }
+
+    function getSyncStateHashes() {
+      const itemsHash = getItemsSignature(RAW);
+      const offersHash = scHashString(JSON.stringify(Array.isArray(LIVE_OFFERS) ? LIVE_OFFERS : []));
+      const branchesHash = getBranchesSignature();
+      const settingsHash = getSettingsSignature(STORE_SETTINGS);
+      return {
+        itemsHash,
+        offersHash,
+        branchesHash,
+        settingsHash,
+        combined: `${itemsHash}|${offersHash}|${branchesHash}|${settingsHash}`
+      };
+    }
 
     function normalizeRemoteDeliveryZones(rawZones) {
       let arr = rawZones;
@@ -3529,7 +4038,7 @@
         if (!z || typeof z !== 'object') return null;
         const zName = String(z.name || z.zoneName || z.title || '').trim();
         if (!zName) return null;
-        const rawFee = Number(z.fee !== undefined ? z.fee : (z.deliveryFee !== undefined ? z.deliveryFee : 15));
+        const rawFee = parseRemoteNumber(z.fee !== undefined ? z.fee : (z.deliveryFee !== undefined ? z.deliveryFee : 15), 15);
         const zFee = Number.isFinite(rawFee) && rawFee >= 0 ? rawFee : 15;
         return {
           id: String(z.id || ('zone-' + (idx + 1))).trim(),
@@ -3542,43 +4051,33 @@
 
     async function syncFromGoogleSheet(showNotification) {
       if (_scIsSyncingSheet && !showNotification) return;
+      const syncSeq = ++_scCurrentSyncSeq;
       _scIsSyncingSheet = true;
       _scLastSyncTime = Date.now();
       window.__scMenuLoadFailed = false;
+      const retryBtn = document.getElementById('scSyncRetryBtn');
+      if (showNotification && retryBtn) {
+        retryBtn.disabled = true;
+        retryBtn.textContent = '⏳ جاري التحديث...';
+      }
+      let liveSyncedOk = false;
       try {
       const activeScriptUrl = getCloudApiUrl();
       const activeSheetId = (STORE_SETTINGS.sheetId || GOOGLE_SHEETS_CONFIG.sheetId || '').trim();
-      const getItemsSignature = (list) => JSON.stringify(
-        (Array.isArray(list) ? list : [])
-          .map(i => [
-            Number(i.id) || 0,
-            String(i.name || '').trim(),
-            String(i.category || '').trim(),
-            Number(i.price) || 0,
-            Number(i.oldPrice || i.old_price || i.OldPrice) || 0,
-            normalizeUnitType(i.unitType, i.category, i.id, i.name, i.by_weight),
-            String(i.desc || i.description || '').trim(),
-            String(i.emoji || '').trim(),
-            isItemAvailable(i),
-            getItemBranchFlag(i, 'b26'),
-            getItemBranchFlag(i, 'b18'),
-            getItemBranchFlag(i, 'b31'),
-            String(i.img || i.image || i.ImageURL || '').trim(),
-            isItemPopular(i)
-          ])
-          .sort((a, b) => a[0] - b[0])
-      );
 
       if (activeScriptUrl && activeScriptUrl.startsWith('https://script.google.com/')) {
         try {
           const data = await fetchAppsScriptGet(activeScriptUrl);
+          if (syncSeq !== _scCurrentSyncSeq) return;
 
           if (data) {
+            const beforeHashes = getSyncStateHashes();
             let branchesChanged = false;
             let offersChanged = false;
             let itemsChanged = false;
             let settingsChanged = false;
             const prevActiveDrinks = isDrinksAllowedForBranch(window.CURRENT_BRANCH);
+            const wasUsingFallback = Boolean(window.__scUsingFallbackData);
 
             if (Array.isArray(data.branches) && data.branches.length > 0) {
               if (applyRemoteBranches(data.branches)) {
@@ -3586,7 +4085,8 @@
               }
             }
             if (Array.isArray(data.offers)) {
-              if (JSON.stringify(LIVE_OFFERS) !== JSON.stringify(data.offers)) {
+              const incomingOffersHash = scHashString(JSON.stringify(data.offers));
+              if (incomingOffersHash !== beforeHashes.offersHash) {
                 LIVE_OFFERS = data.offers;
                 offersChanged = true;
               }
@@ -3600,13 +4100,13 @@
               } else {
                 const incomingItems = data.items
                   .map(item => {
-                    const idNum = Number(item && (item.id !== undefined ? item.id : item.ID)) || 0;
-                    const priceNum = Number(item && (item.price !== undefined ? item.price : item.Price)) || 0;
-                    const oldPriceNum = Number(item && (item.oldPrice !== undefined ? item.oldPrice : (item.old_price !== undefined ? item.old_price : item.OldPrice))) || 0;
+                    const idNum = parseRemoteNumber(item && (item.id !== undefined ? item.id : item.ID), 0);
+                    const priceNum = parseRemoteNumber(item && (item.price !== undefined ? item.price : item.Price), 0);
+                    const oldPriceNum = parseRemoteNumber(item && (item.oldPrice !== undefined ? item.oldPrice : (item.old_price !== undefined ? item.old_price : item.OldPrice)), 0);
                     const nameStr = String((item && (item.name || item.Name)) || '').trim();
                     const catStr = String((item && (item.category || item.Category)) || 'الحلو').trim();
                     const descStr = String((item && (item.desc || item.description || item.Description)) || 'مخبوز طازج يومياً').trim();
-                    const imgStr = String((item && (item.img || item.image || item.ImageURL)) || '').trim();
+                    const imgStr = String((item && (item.img || item.image || item.ImageURL || item.imageUrl || item.Image || item.imgUrl || item.photo)) || '').trim();
                     const uType = normalizeUnitType(item && (item.unitType || item.UnitType), catStr, idNum, nameStr, item && item.by_weight);
                     const isDrink = isDrinkItem({ id: idNum, category: catStr });
                     const b26Raw = item && (item.branch_26 !== undefined ? item.branch_26 : item.Branch_26);
@@ -3643,15 +4143,17 @@
                   })
                   .filter(item => item.id > 0 && item.name.length > 0 && item.name.toLowerCase() !== 'name')
                   .sort((a, b) => a.id - b.id);
-                if (incomingItems.length > 0 && getItemsSignature(incomingItems) !== getItemsSignature(RAW)) {
-                  setItems(incomingItems);
-                  itemsChanged = true;
+                if (incomingItems.length > 0) {
+                  const sigChanged = getItemsSignature(incomingItems) !== beforeHashes.itemsHash;
+                  if (sigChanged || RAW.length === 0) {
+                    setItems(incomingItems);
+                    itemsChanged = true;
+                  }
                 }
               }
             }
 
             if (data.settings && typeof data.settings === 'object') {
-              const prevSettingsSnapshot = JSON.stringify(STORE_SETTINGS);
               const incomingSettings = { ...data.settings };
               delete incomingSettings.adminPin;
               delete incomingSettings.admin_pin;
@@ -3677,11 +4179,11 @@
                 incomingSettings.announcementActive = parseSheetBoolClient(incomingSettings.announcementActive, false);
               }
               if (incomingSettings.freeDeliveryThreshold !== undefined) {
-                const ft = Number(incomingSettings.freeDeliveryThreshold);
+                const ft = parseRemoteNumber(incomingSettings.freeDeliveryThreshold, 250);
                 incomingSettings.freeDeliveryThreshold = (Number.isFinite(ft) && ft > 0) ? ft : 250;
               }
               if (incomingSettings.unifiedDeliveryFee !== undefined) {
-                const uf = Number(incomingSettings.unifiedDeliveryFee);
+                const uf = parseRemoteNumber(incomingSettings.unifiedDeliveryFee, 0);
                 incomingSettings.unifiedDeliveryFee = (Number.isFinite(uf) && uf > 0) ? uf : 0;
               }
               const nextSettings = {
@@ -3690,34 +4192,55 @@
                 webhookUrl: incomingSettings.webhookUrl || STORE_SETTINGS.webhookUrl || activeScriptUrl
               };
               syncBranchToSettings(nextSettings);
-              if (JSON.stringify(nextSettings) !== prevSettingsSnapshot) {
+              if (getSettingsSignature(nextSettings) !== beforeHashes.settingsHash) {
                 STORE_SETTINGS = nextSettings;
                 GOOGLE_SHEETS_CONFIG.scriptUrl = nextSettings.webhookUrl;
                 settingsChanged = true;
+              } else {
+                STORE_SETTINGS = nextSettings;
               }
             } else if (branchesChanged) {
               syncBranchToSettings(STORE_SETTINGS);
             }
 
-            const hasChanges = branchesChanged || offersChanged || itemsChanged || settingsChanged;
-            if (hasChanges) {
+            liveSyncedOk = Array.isArray(RAW) && RAW.length > 0;
+            if (liveSyncedOk) {
+              window.__scUsingFallbackData = false;
+              window.__scMenuLoadFailed = false;
+              setSyncStatusBar(false);
               saveMenuCacheToLocal();
             }
+
+            const afterHashes = getSyncStateHashes();
+            const hasStateDiff = afterHashes.combined !== beforeHashes.combined;
+            const hasChanges = branchesChanged || offersChanged || itemsChanged || settingsChanged || hasStateDiff;
 
             if (hasChanges || showNotification) {
               const savedScrollY = window.scrollY;
               const prevRendered = !showNotification ? scRenderedCount : 0;
               const activeDrinksChanged = prevActiveDrinks !== isDrinksAllowedForBranch(window.CURRENT_BRANCH);
-              const shouldRefreshMenu = itemsChanged || activeDrinksChanged || Boolean(showNotification);
+              const shouldRefreshMenu = itemsChanged || activeDrinksChanged || offersChanged || Boolean(showNotification);
 
-              if (itemsChanged) {
+              if (itemsChanged || activeDrinksChanged) {
                 reconcileCartWithMenu();
+                if (activeCategory !== 'الكل' && activeCategory !== 'الأكثر طلباً 🔥' && activeCategory !== 'عروض وخصومات 🎁' && !getCategories().includes(activeCategory)) {
+                  activeCategory = 'الكل';
+                }
+                if (typeof aiChatHistory !== 'undefined' && Array.isArray(aiChatHistory) && aiChatHistory.length <= 1 && !aiIsTyping && typeof getDefaultAiWelcomeMessage === 'function') {
+                  aiChatHistory = [getDefaultAiWelcomeMessage()];
+                  const aiModalEl = document.getElementById('aiModal');
+                  if (aiModalEl && !aiModalEl.classList.contains('hidden') && typeof renderAiMessages === 'function') {
+                    renderAiMessages();
+                  }
+                }
               }
-              if (branchesChanged || settingsChanged || showNotification) {
+              if (branchesChanged || settingsChanged || showNotification || wasUsingFallback) {
                 applyStoreSettingsToUI(false, { skipMenuRender: true });
               }
               if (shouldRefreshMenu) {
                 initApp(prevRendered, { skipCustomerFormOverwrite: true, skipBranchSync: true });
+              } else if (branchesChanged || settingsChanged) {
+                syncRoyalStudioPricesFromRaw();
               }
               if (typeof updateBranchItemsCounter === 'function') {
                 updateBranchItemsCounter();
@@ -3742,23 +4265,24 @@
             if (typeof scheduleSmartPromoModal === 'function') {
               scheduleSmartPromoModal();
             }
-            return;
+            if (liveSyncedOk) return;
           }
         } catch (err) {
+          console.error('[SweetCity Sync] API_URL fetch failed:', err);
           if (showNotification) {
-            showToast('⚠️ تعذر الاتصال برابط Apps Script، تأكد من نشر السكربت بصلاحية Anyone.', true);
+            showToast('⚠️ تعذر الاتصال بالسيرفر المباشر — جاري عرض النسخة الاحتياطية.', true);
           }
         }
       }
 
       if (activeSheetId && activeSheetId.length > 10) {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
         try {
           const match = activeSheetId.match(/\/d\/([a-zA-Z0-9-_]+)/);
           const cleanId = match ? match[1] : activeSheetId;
-          const gvizUrl = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:json&sheet=Products&t=${Date.now()}`;
-          const res = await fetch(gvizUrl, { method: 'GET', redirect: 'follow', signal: controller.signal });
+          const gvizUrl = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:json&sheet=Products&_t=${Date.now()}`;
+          const res = await fetch(gvizUrl, { method: 'GET', redirect: 'follow', cache: 'no-store', signal: controller.signal });
           const text = await res.text();
           const jsonStart = text.indexOf('{');
           const jsonEnd = text.lastIndexOf('}');
@@ -3782,11 +4306,11 @@
                 const i = colMap[key1] !== undefined ? colMap[key1] : (key2 && colMap[key2] !== undefined ? colMap[key2] : fallbackIdx);
                 return (i >= 0 && c[i] && c[i].v !== undefined && c[i].v !== null) ? c[i].v : '';
               };
-              const idVal = Number(cell('id', '', 0)) || (idx + 1);
+              const idVal = parseRemoteNumber(cell('id', '', 0), idx + 1) || (idx + 1);
               const nameVal = String(cell('name', '', isNewGviz ? 1 : 2) || '').trim();
               if (!nameVal || nameVal.toLowerCase() === 'name') return;
               const catVal = String(cell('category', '', isNewGviz ? 2 : 1) || 'الحلو').trim();
-              const priceVal = Number(cell('price', '', isNewGviz ? 3 : 4)) || 0;
+              const priceVal = parseRemoteNumber(cell('price', '', isNewGviz ? 3 : 4), 0);
               const unitTypeCol = String(cell('unittype', 'unit_type', isNewGviz ? 4 : 10) || '').trim();
               const descVal = String(cell('description', 'desc', isNewGviz ? 5 : 3) || 'مخبوز طازج يومياً').trim();
               const emojiCol = String(cell('emoji', '', isNewGviz ? 6 : 11) || '🥐').trim();
@@ -3797,7 +4321,7 @@
               const b18Raw = isNewGviz ? cell('branch_18', 'branch18', 9) : '';
               const b31Raw = isNewGviz ? cell('branch_31', 'branch31', 10) : '';
               const imgVal = String(cell('imageurl', 'image', isNewGviz ? 11 : 6) || '').trim();
-              const oldPriceVal = Number(cell('oldprice', 'old_price', isNewGviz ? 12 : 5)) || 0;
+              const oldPriceVal = parseRemoteNumber(cell('oldprice', 'old_price', isNewGviz ? 12 : 5), 0);
               const popRaw = isNewGviz ? cell('popular', '', 13) : cell('badge', '', 9);
               const isPop = parseSheetBoolClient(popRaw, false) || (typeof popRaw === 'string' && popRaw.trim().length > 0 && popRaw.trim().toLowerCase() !== 'false');
               const resolvedUnit = normalizeUnitType(unitTypeCol, catVal, idVal, nameVal, unitTypeCol === 'weight');
@@ -3833,16 +4357,19 @@
                 popular: isItemPopular(item)
               })).sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
               if (getItemsSignature(normalizedPulled) !== getItemsSignature(RAW)) {
-                RAW = normalizedPulled;
-                sortRawById();
-                saveMenuCacheToLocal();
+                setItems(normalizedPulled);
                 hasChanges = true;
               }
+              liveSyncedOk = true;
+              window.__scUsingFallbackData = false;
+              window.__scMenuLoadFailed = false;
+              setSyncStatusBar(false);
+              saveMenuCacheToLocal();
               if (hasChanges || showNotification) {
                 const savedScrollY = window.scrollY;
                 const prevRendered = !showNotification ? scRenderedCount : 0;
                 reconcileCartWithMenu();
-                initApp(prevRendered);
+                initApp(prevRendered, { skipCustomerFormOverwrite: true, skipBranchSync: true });
                 if (!showNotification && savedScrollY > 0) {
                   window.scrollTo(0, savedScrollY);
                 }
@@ -3851,16 +4378,41 @@
             }
           }
         } catch (err) {
+          console.error('[SweetCity Sync] Gviz fallback failed:', err);
           if (showNotification) showToast('⚠️ تعذر قراءة الجدول، تأكد أن إعداد مشاركة الشيت (Anyone with the link).', true);
         } finally {
           clearTimeout(timeoutId);
         }
       }
+
+      if (!liveSyncedOk && syncSeq === _scCurrentSyncSeq) {
+        const beforeFailHash = getItemsSignature(RAW);
+        applyFallbackMenuData();
+        const afterFailHash = getItemsSignature(RAW);
+        reconcileCartWithMenu();
+        const gridEl = document.getElementById('productsGrid');
+        if (afterFailHash !== beforeFailHash || !gridEl || gridEl.children.length === 0) {
+          const savedScrollY = window.scrollY;
+          initApp(scRenderedCount > 0 ? scRenderedCount : 0, { skipCustomerFormOverwrite: true, skipBranchSync: true });
+          if (savedScrollY > 0) window.scrollTo(0, savedScrollY);
+        } else {
+          applyStoreSettingsToUI(false, { skipMenuRender: true });
+        }
+      }
       } finally {
-        _scIsSyncingSheet = false;
+        if (syncSeq === _scCurrentSyncSeq) {
+          _scIsSyncingSheet = false;
+          _scLastSyncTime = Date.now();
+        }
+        const btn = document.getElementById('scSyncRetryBtn');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🔄 إعادة المحاولة';
+        }
         if (!Array.isArray(RAW) || RAW.length === 0) {
-          window.__scMenuLoadFailed = true;
+          applyFallbackMenuData();
           if (typeof updateBranchItemsCounter === 'function') updateBranchItemsCounter();
+          if (typeof renderCategories === 'function') renderCategories();
           if (typeof renderProducts === 'function') renderProducts();
         }
       }
@@ -4031,39 +4583,71 @@
     }
 
     function setItemWeight(itemId, weight) {
-      const item = RAW.find(i => i.id === itemId);
+      const numId = Number(itemId);
+      const item = RAW.find(i => Number(i.id) === numId);
       const mode = item ? getItemUnitMode(item) : 'weight';
       const clean = mode === 'weight'
         ? Math.max(0, Math.round((Number(weight) || 0) * 100) / 100)
         : Math.max(0, Math.round(Number(weight) || 0));
-      selectedWeights[itemId] = clean;
-      updateSingleProductCard(itemId);
+      selectedWeights[item ? item.id : itemId] = clean;
+      updateSingleProductCard(item ? item.id : itemId);
     }
 
     function adjustItemWeight(itemId, delta) {
-      const item = RAW.find(i => i.id === itemId);
+      const numId = Number(itemId);
+      const item = RAW.find(i => Number(i.id) === numId);
       const mode = item ? getItemUnitMode(item) : 'weight';
-      const current = selectedWeights[itemId] !== undefined ? selectedWeights[itemId] : 0;
+      const weightKey = item ? item.id : itemId;
+      const current = selectedWeights[weightKey] !== undefined ? selectedWeights[weightKey] : 0;
       const next = mode === 'weight'
         ? Math.max(0, Math.round((current + delta) * 100) / 100)
         : Math.max(0, Math.round(current + delta));
-      selectedWeights[itemId] = next;
-      updateSingleProductCard(itemId);
+      selectedWeights[weightKey] = next;
+      updateSingleProductCard(weightKey);
     }
 
     function isSafeImageUrl(url) {
-      const s = String(url || '').trim();
+      let s = String(url || '').trim().replace(/^["']|["']$/g, '');
       if (!s) return false;
+      if (s.startsWith('//')) s = 'https:' + s;
       if (isSafeHttpUrl(s)) return true;
-      if (/^[a-z][a-z0-9+.-]*:/i.test(s) || s.startsWith('//')) return false;
+      if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(s)) return true;
+      if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return false;
       return true;
+    }
+
+    function normalizeRemoteImageCandidates(rawUrl) {
+      let s = String(rawUrl || '').trim().replace(/^["']|["']$/g, '');
+      if (!s) return [];
+      if (s.startsWith('//')) s = 'https:' + s;
+      if (!isSafeImageUrl(s)) return [];
+      const candidates = [];
+      const pushUnique = (u) => {
+        const clean = String(u || '').trim();
+        if (clean && !candidates.includes(clean)) candidates.push(clean);
+      };
+      if (/drive\.google\.com|googleusercontent\.com/i.test(s)) {
+        const m = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/) || s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (m && m[1]) {
+          const fid = m[1];
+          pushUnique(`https://lh3.googleusercontent.com/d/${fid}=w800`);
+          pushUnique(`https://drive.google.com/thumbnail?id=${fid}&sz=w800`);
+          pushUnique(`https://drive.google.com/uc?export=view&id=${fid}`);
+        }
+      }
+      pushUnique(s);
+      if (/\s/.test(s)) {
+        try { pushUnique(encodeURI(s)); } catch (e) {}
+      }
+      return candidates;
     }
 
     function resolveProductImage(item) {
       if (!item) return { primary: '', candidates: [] };
-      const rawManualImg = String(item.img || '').trim();
-      const manualImg = isSafeImageUrl(rawManualImg) ? rawManualImg : '';
-      const all = manualImg ? [manualImg] : [];
+      const rawManualImg = String(
+        item.img || item.image || item.ImageURL || item.imageUrl || item.Image || item.imgUrl || item.photo || ''
+      ).trim();
+      const all = normalizeRemoteImageCandidates(rawManualImg);
       return {
         primary: all[0] || '',
         candidates: all
@@ -4072,31 +4656,43 @@
 
     const SC_BLANK_IMG = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
+    function activateLazyProductImg(img) {
+      if (!img || img.dataset.imgFailed === '1') return;
+      if (img.dataset.src && (img.dataset.unloaded === '1' || img.getAttribute('src') === SC_BLANK_IMG)) {
+        img.dataset.unloaded = '0';
+        img.src = img.dataset.src;
+      }
+    }
+
     const scImgObserver = (typeof IntersectionObserver !== 'undefined') ? new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const img = entry.target;
         if (!img || img.dataset.imgFailed === '1') return;
         if (entry.isIntersecting) {
-          if (img.dataset.src && (img.dataset.unloaded === '1' || img.getAttribute('src') === SC_BLANK_IMG)) {
-            img.dataset.unloaded = '0';
-            img.src = img.dataset.src;
-          }
+          activateLazyProductImg(img);
           scImgObserver.unobserve(img);
         }
       });
-    }, { rootMargin: '1200px 0px' }) : null;
+    }, { rootMargin: '1400px 0px' }) : null;
 
     function observeProductImages(rootEl) {
       const container = rootEl || document.getElementById('productsGrid');
       if (!container) return;
+      const vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 900;
       const imgs = container.querySelectorAll('img[data-src]:not([data-observed="1"])');
       imgs.forEach((img) => {
         img.dataset.observed = '1';
-        if (scImgObserver) {
+        let isNearViewport = !scImgObserver;
+        if (!isNearViewport && typeof img.getBoundingClientRect === 'function') {
+          const rect = img.getBoundingClientRect();
+          if (rect.top < vh + 1200 && rect.bottom > -400) {
+            isNearViewport = true;
+          }
+        }
+        if (isNearViewport) {
+          activateLazyProductImg(img);
+        } else if (scImgObserver) {
           scImgObserver.observe(img);
-        } else {
-          img.dataset.unloaded = '0';
-          img.src = img.dataset.src;
         }
       });
     }
@@ -4104,7 +4700,7 @@
     function handleProductImgError(imgEl) {
       if (!imgEl || imgEl.dataset.unloaded === '1' || imgEl.getAttribute('src') === SC_BLANK_IMG) return;
       const itemId = Number(imgEl.getAttribute('data-item-id'));
-      const item = RAW.find(i => i.id === itemId);
+      const item = RAW.find(i => Number(i.id) === itemId);
       const resolved = resolveProductImage(item);
       const nextIdx = (Number(imgEl.getAttribute('data-try-idx')) || 0) + 1;
       if (nextIdx < resolved.candidates.length) {
@@ -4120,6 +4716,20 @@
         }
       }
     }
+
+    function handleSpotlightImgError(imgEl, itemId) {
+      if (!imgEl) return;
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
+      const resolved = resolveProductImage(item);
+      const nextIdx = (Number(imgEl.getAttribute('data-try-idx')) || 0) + 1;
+      if (nextIdx < resolved.candidates.length) {
+        imgEl.setAttribute('data-try-idx', String(nextIdx));
+        imgEl.src = resolved.candidates[nextIdx];
+      } else {
+        imgEl.remove();
+      }
+    }
+    window.handleSpotlightImgError = handleSpotlightImgError;
 
     let scFilteredItems = [];
     let scRenderedCount = 0;
@@ -4159,18 +4769,33 @@
     ];
 
     function cardStepCartQty(itemId, delta) {
-      const item = RAW.find(i => i.id === itemId);
+      const stepDelta = Number(delta) || 0;
+      if (!stepDelta) return;
+      const activeKey = typeof resolveBranchKey === 'function' ? resolveBranchKey(window.CURRENT_BRANCH) : window.CURRENT_BRANCH;
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
       if (!item || !isItemAvailable(item)) return;
+      if (stepDelta > 0) {
+        if (typeof getItemBranchFlag === 'function' && !getItemBranchFlag(item, activeKey)) {
+          showToast('⚠️ هذا الصنف غير متاح في الفرع المختار حالياً', true);
+          return;
+        }
+        if (typeof isDrinksAllowedForBranch === 'function' && typeof isDrinkItem === 'function' && !isDrinksAllowedForBranch(activeKey) && isDrinkItem(item)) {
+          showToast('⚠️ المشروبات متاحة حصرياً في فرع 18', true);
+          return;
+        }
+      }
       const mode = getItemUnitMode(item);
       const key = getItemCartKeyForCard(item);
       const idx = cart.findIndex(c => c.key === key);
+      const rawPriceNum = Number(item.price);
+      const itemBasePrice = (Number.isFinite(rawPriceNum) && rawPriceNum > 0) ? rawPriceNum : 0;
 
-      if (delta > 0) {
+      if (stepDelta > 0) {
         if (idx !== -1) {
-          cart[idx].qty += delta;
+          cart[idx].qty = (Number(cart[idx].qty) || 0) + stepDelta;
         } else if (mode === 'weight') {
           const w = getCardActiveWeight(item);
-          const exactPrice = Math.round((Number(item.price) || 0) * w);
+          const exactPrice = Math.round(itemBasePrice * w);
           cart.push({
             key,
             itemId: item.id,
@@ -4179,9 +4804,9 @@
             unitMode: 'weight',
             weightFactor: w,
             weightLabel: formatQuantityArabic(w, 'weight'),
-            baseKiloPrice: item.price,
+            baseKiloPrice: itemBasePrice,
             unitPrice: exactPrice,
-            qty: delta
+            qty: stepDelta
           });
         } else {
           cart.push({
@@ -4192,17 +4817,17 @@
             unitMode: mode,
             weightFactor: 1,
             weightLabel: getUnitArabicWord(mode),
-            baseKiloPrice: item.price,
-            unitPrice: item.price,
-            qty: delta
+            baseKiloPrice: itemBasePrice,
+            unitPrice: Number(itemBasePrice.toFixed(2)) || 0,
+            qty: stepDelta
           });
         }
-      } else if (delta < 0 && idx !== -1) {
-        cart[idx].qty += delta;
+      } else if (stepDelta < 0 && idx !== -1) {
+        cart[idx].qty = (Number(cart[idx].qty) || 0) + stepDelta;
         if (cart[idx].qty <= 0) cart.splice(idx, 1);
       }
 
-      updateCartBadge(delta > 0);
+      updateCartBadge(stepDelta > 0);
       persistCartToStorage();
       updateSingleProductCard(itemId);
       updateSpotlightCardControl(itemId);
@@ -4210,14 +4835,14 @@
     window.cardStepCartQty = cardStepCartQty;
 
     function buildCardActionControlHtml(item, unavailable, compactSpotlight) {
-      const sizeCls = compactSpotlight ? 'w-[78px] h-9' : 'w-[90px] h-10';
+      const sizeCls = compactSpotlight ? 'w-[76px] h-9' : 'w-[82px] sm:w-[90px] h-9 sm:h-10';
       if (unavailable) {
         return `<button type="button" disabled class="${sizeCls} rounded-xl bg-[#2a2a2a] text-stone-400 text-xs font-black flex items-center justify-center opacity-50 cursor-not-allowed shrink-0">نفد</button>`;
       }
       const qtyInCart = getItemCartQtyForCard(item);
       if (qtyInCart > 0) {
         return `
-          <div class="${compactSpotlight ? 'w-[78px] h-9' : 'w-[90px] h-10'} grid grid-cols-3 items-center bg-[#1A1A1A] border border-[#D4AF37] rounded-xl overflow-hidden shrink-0" style="font-variant-numeric:tabular-nums;">
+          <div class="${sizeCls} grid grid-cols-3 items-center bg-[#1A1A1A] border border-[#D4AF37] rounded-xl overflow-hidden shrink-0" style="font-variant-numeric:tabular-nums;">
             <button type="button" aria-label="إنقاص الكمية" onclick="cardStepCartQty(${item.id}, -1)" class="h-full flex items-center justify-center text-sm font-black text-[#D4AF37] hover:bg-[#D4AF37]/15 cursor-pointer transition active:scale-90">−</button>
             <span class="h-full flex items-center justify-center text-xs font-black text-[#D4AF37] select-none">${qtyInCart}</span>
             <button type="button" aria-label="زيادة الكمية" onclick="cardStepCartQty(${item.id}, 1)" class="h-full flex items-center justify-center text-sm font-black bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 cursor-pointer transition active:scale-90">+</button>
@@ -4231,9 +4856,11 @@
       const mode = getItemUnitMode(item);
       const isWeight = mode === 'weight';
       const activeW = isWeight ? getCardActiveWeight(item) : 1;
-      const displayPrice = isWeight ? Math.round((Number(item.price) || 0) * activeW) : item.price;
-      const hasDiscount = Number(item.oldPrice) > Number(item.price) && Number(item.oldPrice) > 0;
-      const displayOldPrice = isWeight ? Math.round((Number(item.oldPrice) || 0) * activeW) : item.oldPrice;
+      const basePrice = Number(item.price) || 0;
+      const baseOldPrice = Number(item.oldPrice) || 0;
+      const displayPrice = isWeight ? Math.round(basePrice * activeW) : Number(basePrice.toFixed(2));
+      const hasDiscount = baseOldPrice > basePrice && baseOldPrice > 0;
+      const displayOldPrice = isWeight ? Math.round(baseOldPrice * activeW) : Number(baseOldPrice.toFixed(2));
 
       const weightPillsHtml = isWeight ? `
         <div class="sc-weight-row grid grid-cols-3 gap-1.5 w-full" aria-label="اختيار الوزن">
@@ -4251,8 +4878,8 @@
         ${weightPillsHtml}
         <div class="sc-card-bottom-row">
           <div class="sc-card-price-block">
-            ${hasDiscount ? `<del class="block text-[9.5px] text-stone-500 font-bold leading-none mb-0.5">${displayOldPrice} ج.م</del>` : ''}
-            <span class="text-[13px] font-black text-[#e5c158] leading-none">${displayPrice} <span class="text-[10px] font-extrabold">ج.م</span></span>
+            ${hasDiscount ? `<del class="block text-[9.5px] text-stone-400 font-bold leading-none whitespace-nowrap">${displayOldPrice} ج.م</del>` : ''}
+            <span class="text-[12.5px] sm:text-[13px] font-black text-[#e5c158] leading-none whitespace-nowrap">${displayPrice} <span class="text-[9.5px] font-extrabold">ج.م</span></span>
           </div>
           ${buildCardActionControlHtml(item, unavailable, false)}
         </div>
@@ -4268,8 +4895,9 @@
     }
     window.quickDirectAddToCart = quickDirectAddToCart;
 
-    function buildProductCardHtml(item, eagerLoad) {
+    function buildProductCardHtml(item, eagerLoad, highPriority) {
       const unavailable = !isItemAvailable(item);
+      const safeId = Number(item.id) || 0;
       const hasDiscount = Number(item.oldPrice) > Number(item.price) && Number(item.oldPrice) > 0;
       const discountPct = hasDiscount ? Math.round(((Number(item.oldPrice) - Number(item.price)) / Number(item.oldPrice)) * 100) : 0;
       const isOfferCategory = String(item.category || '').includes('عروض') || String(item.category || '').toLowerCase().includes('offers');
@@ -4293,15 +4921,15 @@
       const safeImgPrimary = escapeHtml(resolvedImg.primary);
 
       return `
-        <article id="productCard_${item.id}" class="sc-boutique-card h-full flex flex-col justify-between relative ${unavailable ? 'opacity-60 grayscale' : ''}">
+        <article id="productCard_${safeId}" class="sc-boutique-card h-full flex flex-col justify-between relative ${unavailable ? 'opacity-60 grayscale' : ''}">
           <div class="min-w-0">
             <div class="sc-card-img-wrap">
               ${promoBadgeHtml}
-              <button type="button" onclick="shareProductWhatsApp(${item.id})" aria-label="مشاركة ${safeName}" title="مشاركة الصنف" class="sc-card-share-btn">
+              <button type="button" onclick="shareProductWhatsApp(${safeId})" aria-label="مشاركة ${safeName}" title="مشاركة الصنف" class="sc-card-share-btn">
                 <span>📤</span>
               </button>
-              ${safeImgPrimary ? `<img src="${eagerLoad ? safeImgPrimary : SC_BLANK_IMG}" data-src="${safeImgPrimary}" data-unloaded="${eagerLoad ? '0' : '1'}" width="300" height="300" loading="lazy" decoding="async" data-item-id="${item.id}" data-try-idx="0" alt="${safeName}" onerror="handleProductImgError(this)" />` : ''}
-              <div id="prodFallback_${item.id}" class="flex flex-col items-center justify-center" style="${safeImgPrimary ? 'display:none;' : 'display:flex;'}">
+              ${safeImgPrimary ? `<img src="${eagerLoad ? safeImgPrimary : SC_BLANK_IMG}" data-src="${safeImgPrimary}" data-unloaded="${eagerLoad ? '0' : '1'}" width="300" height="300" loading="${eagerLoad ? 'eager' : 'lazy'}"${highPriority ? ' fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" data-item-id="${safeId}" data-try-idx="0" alt="${safeName}" onload="if(this.dataset.unloaded!=='1'){this.style.display='block';this.style.opacity='1';var fb=document.getElementById('prodFallback_'+this.getAttribute('data-item-id'));if(fb)fb.style.display='none';}" onerror="handleProductImgError(this)" />` : ''}
+              <div id="prodFallback_${safeId}" class="flex flex-col items-center justify-center" style="${safeImgPrimary ? 'display:none;' : 'display:flex;'}">
                 <div class="text-3xl mb-1">${safeEmoji}</div>
                 <span class="font-en text-[10px] tracking-[0.16em] text-[#d4af37] font-bold">SWEET CITY</span>
               </div>
@@ -4326,14 +4954,14 @@
       const picks = [];
       const seen = new Set();
       const pushUnique = (item) => {
-        if (!item || seen.has(item.id) || picks.length >= 10) return;
-        seen.add(item.id);
+        if (!item || seen.has(Number(item.id)) || picks.length >= 10) return;
+        seen.add(Number(item.id));
         picks.push(item);
       };
       // 1. العروض والخصومات والبوكسات أولاً
       available.filter(i => (Number(i.oldPrice) > Number(i.price) && Number(i.oldPrice) > 0) || String(i.category || '').includes('عروض') || getItemUnitMode(i) === 'box').forEach(pushUnique);
       // 2. الأكثر طلباً لتكملة الشريط بـ 10 أصناف مميزة
-      popIds.forEach(id => pushUnique(available.find(i => i.id === id)));
+      popIds.forEach(id => pushUnique(available.find(i => Number(i.id) === Number(id))));
       available.slice(0, 10).forEach(pushUnique);
       return picks;
     }
@@ -4341,14 +4969,16 @@
     function getSpotlightPriceHtml(item) {
       const mode = getItemUnitMode(item);
       const activeW = mode === 'weight' ? getCardActiveWeight(item) : 1;
-      const priceDisplay = mode === 'weight' ? Math.round((Number(item.price) || 0) * activeW) : item.price;
-      const hasDiscount = Number(item.oldPrice) > Number(item.price) && Number(item.oldPrice) > 0;
-      const oldPriceDisplay = mode === 'weight' ? Math.round((Number(item.oldPrice) || 0) * activeW) : item.oldPrice;
+      const basePrice = Number(item.price) || 0;
+      const baseOldPrice = Number(item.oldPrice) || 0;
+      const priceDisplay = mode === 'weight' ? Math.round(basePrice * activeW) : Number(basePrice.toFixed(2));
+      const hasDiscount = baseOldPrice > basePrice && baseOldPrice > 0;
+      const oldPriceDisplay = mode === 'weight' ? Math.round(baseOldPrice * activeW) : Number(baseOldPrice.toFixed(2));
 
       return `
-        <div class="text-right min-w-0 leading-tight" style="font-variant-numeric:tabular-nums;">
-          ${hasDiscount ? `<del class="block text-[9.5px] text-stone-400 font-bold leading-none mb-0.5">${oldPriceDisplay} ج.م</del>` : ''}
-          <span class="text-[12.5px] font-black text-[#D4AF37] leading-none">${priceDisplay} <span class="text-[9.5px] font-extrabold">ج.م</span></span>
+        <div class="flex-1 min-w-0 flex flex-col items-start gap-0.5 text-right leading-tight" style="font-variant-numeric:tabular-nums;">
+          ${hasDiscount ? `<del class="block text-[9.5px] text-stone-400 font-bold leading-none whitespace-nowrap">${oldPriceDisplay} ج.م</del>` : ''}
+          <span class="text-[12px] sm:text-[12.5px] font-black text-[#D4AF37] leading-none whitespace-nowrap">${priceDisplay} <span class="text-[9.5px] font-extrabold">ج.م</span></span>
         </div>
       `;
     }
@@ -4393,25 +5023,28 @@
                   <span class="text-3xl leading-none drop-shadow-[0_3px_10px_rgba(212,175,55,0.4)]">${safeEmoji}</span>
                   <span class="text-[9px] font-black text-[#f3d266]/90 tracking-wide">${fallbackLabel}</span>
                 </div>
-                ${safeImg ? `<img src="${safeImg}" alt="${safeName}" loading="eager" decoding="async" style="opacity:0;transition:opacity 0.2s ease;" onload="this.style.opacity='1';" onerror="this.remove();" />` : ''}
+                ${safeImg ? `<img src="${safeImg}" alt="${safeName}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-try-idx="0" style="opacity:0;transition:opacity 0.2s ease;" onload="this.style.opacity='1';" onerror="handleSpotlightImgError(this, ${item.id})" />` : ''}
               </div>
               <div class="text-right min-w-0">
                 <div class="text-[11.5px] font-black text-white leading-snug line-clamp-2 min-h-[2.4em]">${safeName}</div>
                 <div class="text-[9.5px] text-stone-400 truncate mt-0.5">${escapeHtml(item.category || '')}</div>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-[#D4AF37]/20" id="spotlightCtrl_${item.id}">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-[#D4AF37]/20" id="spotlightCtrl_${item.id}">
               ${getSpotlightPriceHtml(item)}
               ${buildCardActionControlHtml(item, false, true)}
             </div>
           </div>
         `;
       }).join('');
+      track.querySelectorAll('img').forEach(img => {
+        if (img.complete && img.naturalWidth > 0) img.style.opacity = '1';
+      });
     }
 
     function updateSpotlightCardControl(itemId) {
       const ctrl = document.getElementById('spotlightCtrl_' + itemId);
-      const item = RAW.find(i => i.id === itemId);
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
       if (!ctrl || !item) return;
       ctrl.innerHTML = `${getSpotlightPriceHtml(item)}${buildCardActionControlHtml(item, !isItemAvailable(item), true)}`;
     }
@@ -4433,7 +5066,7 @@
     window.refreshAllVisibleCardControls = refreshAllVisibleCardControls;
 
     function shareProductWhatsApp(itemId) {
-      const item = RAW.find(i => i.id === itemId);
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
       if (!item) return;
       const mode = getItemUnitMode(item);
       const unitLabel = mode === 'weight' ? 'للكيلو' : (mode === 'cup' ? 'للكوب' : (mode === 'box' ? 'للبوكس' : 'للقطعة'));
@@ -4458,15 +5091,19 @@
     function appendNextProductsBatch(customBatchSize, eagerLoad) {
       const grid = document.getElementById('productsGrid');
       if (!grid || scRenderedCount >= scFilteredItems.length) return;
+      const isInitialTopBatch = scRenderedCount === 0;
       const step = (Number(customBatchSize) > 0) ? Number(customBatchSize) : SC_BATCH_SIZE;
       const batch = scFilteredItems.slice(scRenderedCount, scRenderedCount + step);
       scRenderedCount += batch.length;
-      grid.insertAdjacentHTML('beforeend', batch.map(item => buildProductCardHtml(item, Boolean(eagerLoad))).join(''));
+      grid.insertAdjacentHTML('beforeend', batch.map((item, idx) => {
+        const isFirstViewportCard = isInitialTopBatch && idx < 4;
+        return buildProductCardHtml(item, isFirstViewportCard, isFirstViewportCard);
+      }).join(''));
       observeProductImages(grid);
     }
 
     function updateSingleProductCard(itemId) {
-      const item = RAW.find(i => i.id === itemId);
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
       const cardEl = document.getElementById('productCard_' + itemId);
       if (!item || !cardEl) return;
       const capsuleEl = cardEl.querySelector('[data-role="card-action-capsule"]') || cardEl.children[2];
@@ -4578,10 +5215,19 @@
     }
 
     function addToCart(itemId) {
-      const item = RAW.find(i => i.id === itemId);
+      const activeKey = typeof resolveBranchKey === 'function' ? resolveBranchKey(window.CURRENT_BRANCH) : window.CURRENT_BRANCH;
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
       if (!item || !isItemAvailable(item)) return;
+      if (typeof getItemBranchFlag === 'function' && !getItemBranchFlag(item, activeKey)) {
+        showToast('⚠️ هذا الصنف غير متاح في الفرع المختار حالياً', true);
+        return;
+      }
+      if (typeof isDrinksAllowedForBranch === 'function' && typeof isDrinkItem === 'function' && !isDrinksAllowedForBranch(activeKey) && isDrinkItem(item)) {
+        showToast('⚠️ المشروبات متاحة حصرياً في فرع 18', true);
+        return;
+      }
       const mode = getItemUnitMode(item);
-      const w = selectedWeights[item.id] !== undefined ? selectedWeights[item.id] : 0;
+      const w = Number(selectedWeights[item.id]) || 0;
       if (w <= 0) {
         const msg = mode === 'weight'
           ? 'يرجى تحديد الوزن بالكيلو أولاً باستخدام أزرار (+0.25 أو +0.5)'
@@ -4591,13 +5237,14 @@
         showToast('⚠️ ' + msg, true);
         return;
       }
+      const itemBasePrice = Number(item.price) || 0;
 
       if (mode === 'cup' || mode === 'piece' || mode === 'box') {
         const count = Math.max(1, Math.round(w));
         const key = `${item.id}_${mode}`;
         const existing = cart.find(c => c.key === key);
         if (existing) {
-          existing.qty += count;
+          existing.qty = (Number(existing.qty) || 0) + count;
         } else {
           cart.push({
             key,
@@ -4607,8 +5254,8 @@
             unitMode: mode,
             weightFactor: 1,
             weightLabel: getUnitArabicWord(mode),
-            baseKiloPrice: item.price,
-            unitPrice: item.price,
+            baseKiloPrice: itemBasePrice,
+            unitPrice: Number(itemBasePrice.toFixed(2)) || 0,
             qty: count
           });
         }
@@ -4621,10 +5268,10 @@
       }
 
       const key = `${item.id}_${w}`;
-      const exactPrice = Math.round((Number(item.price) || 0) * w);
+      const exactPrice = Math.round(itemBasePrice * w);
       const existing = cart.find(c => c.key === key);
       if (existing) {
-        existing.qty += 1;
+        existing.qty = (Number(existing.qty) || 0) + 1;
       } else {
         const weightLabel = formatQuantityArabic(w, 'weight');
         cart.push({
@@ -4635,7 +5282,7 @@
           unitMode: 'weight',
           weightFactor: w,
           weightLabel,
-          baseKiloPrice: item.price,
+          baseKiloPrice: itemBasePrice,
           unitPrice: exactPrice,
           qty: 1
         });
@@ -4648,10 +5295,12 @@
     }
 
     function changeCartQty(key, delta) {
+      const safeDelta = Number(delta) || 0;
+      if (!safeDelta) return;
       const idx = cart.findIndex(c => c.key === key);
       if (idx === -1) return;
       const targetItemId = cart[idx].itemId;
-      cart[idx].qty += delta;
+      cart[idx].qty = (Number(cart[idx].qty) || 0) + safeDelta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       updateCartBadge();
       persistCartToStorage();
@@ -4673,7 +5322,7 @@
       if (Array.isArray(cart)) {
         cart.forEach(c => {
           if (!c) return;
-          const lineTotal = safeMoneyNum(c.unitPrice) * safeMoneyNum(c.qty);
+          const lineTotal = Number((safeMoneyNum(c.unitPrice) * safeMoneyNum(c.qty)).toFixed(2)) || 0;
           const keyStr = String(c.key || '');
           const isCustomCake = Boolean(c.isCustomCake || keyStr.startsWith('CUSTOM_CAKE_'));
           if (isCustomCake) customCakeSubtotal += lineTotal;
@@ -4735,14 +5384,19 @@
 
     function reconcileCartWithMenu() {
       if (!Array.isArray(cart) || cart.length === 0 || !Array.isArray(RAW) || RAW.length === 0) return;
+      const activeKey = typeof resolveBranchKey === 'function' ? resolveBranchKey(window.CURRENT_BRANCH) : window.CURRENT_BRANCH;
       const removedNames = [];
       let pricesUpdated = false;
       const kept = [];
 
       cart.forEach(c => {
-        if (!c) return;
+        if (!c || typeof c !== 'object') return;
         const keyStr = String(c.key || '');
         const idStr = String(c.itemId || '');
+        c.qty = Math.max(1, Math.round(Number(c.qty) || 1));
+        c.weightFactor = (Number(c.weightFactor) > 0 && Number.isFinite(Number(c.weightFactor))) ? Number(c.weightFactor) : 1;
+        c.unitPrice = Math.max(0, Number(c.unitPrice) || 0);
+        c.baseKiloPrice = Math.max(0, Number(c.baseKiloPrice) || c.unitPrice);
         if (keyStr.startsWith('CUSTOM_CAKE_') || idStr.startsWith('BOX-')) {
           kept.push(c);
           return;
@@ -4752,18 +5406,23 @@
           removedNames.push(c.name || ('صنف #' + c.itemId));
           return;
         }
-        if (!isItemAvailable(liveItem) || (typeof getItemBranchFlag === 'function' && !getItemBranchFlag(liveItem, window.CURRENT_BRANCH))) {
+        const unavailableInBranch = !isItemAvailable(liveItem)
+          || (typeof getItemBranchFlag === 'function' && !getItemBranchFlag(liveItem, activeKey))
+          || (typeof isDrinksAllowedForBranch === 'function' && typeof isDrinkItem === 'function' && !isDrinksAllowedForBranch(activeKey) && isDrinkItem(liveItem));
+        if (unavailableInBranch) {
           removedNames.push(c.name || liveItem.name);
           return;
         }
         const livePrice = Number(liveItem.price);
-        const expectedUnitPrice = c.unitMode === 'weight'
-          ? Math.round(livePrice * (Number(c.weightFactor) || 1))
-          : livePrice;
-        if (livePrice > 0 && (livePrice !== Number(c.baseKiloPrice) || expectedUnitPrice !== Number(c.unitPrice))) {
-          c.baseKiloPrice = livePrice;
-          c.unitPrice = expectedUnitPrice;
-          pricesUpdated = true;
+        if (Number.isFinite(livePrice) && livePrice > 0) {
+          const expectedUnitPrice = c.unitMode === 'weight'
+            ? Math.round(livePrice * c.weightFactor)
+            : Number(livePrice.toFixed(2));
+          if (livePrice !== Number(c.baseKiloPrice) || expectedUnitPrice !== Number(c.unitPrice)) {
+            c.baseKiloPrice = livePrice;
+            c.unitPrice = expectedUnitPrice;
+            pricesUpdated = true;
+          }
         }
         kept.push(c);
       });
@@ -5092,6 +5751,15 @@
       });
     }
 
+    function syncModalBodyScrollLock() {
+      try {
+        const locked = hasAnyOpenOverlayModal();
+        if (document.body) document.body.style.overflow = locked ? 'hidden' : '';
+        if (document.documentElement) document.documentElement.style.overflow = locked ? 'hidden' : '';
+      } catch (e) {}
+    }
+    window.syncModalBodyScrollLock = syncModalBodyScrollLock;
+
     let _scHasPushedModalState = false;
     let _scSuppressNextPop = 0;
     let _scPendingHistoryBackTimer = null;
@@ -5138,13 +5806,13 @@
     function scCloseTopmostOpenModal() {
       const checks = [
         ['branchPhotoLightboxModal', closeBranchPhotoLightbox],
+        ['promoOfferModal', closePromoOfferModal],
         ['scIosInstallModal', window.scCloseIosInstallModal],
         ['thankYouModal', closeThankYouModal],
-        ['promoOfferModal', closePromoOfferModal],
-        ['ordersModal', closeOrdersModal],
+        ['royalCakeStudioModal', closeRoyalCakeStudio],
         ['aiModal', closeAiModal],
-        ['cartModal', closeCartModal],
-        ['royalCakeStudioModal', closeRoyalCakeStudio]
+        ['ordersModal', closeOrdersModal],
+        ['cartModal', closeCartModal]
       ];
       for (let i = 0; i < checks.length; i++) {
         const el = document.getElementById(checks[i][0]);
@@ -5175,6 +5843,7 @@
         menuPanel.classList.remove('hidden');
         menuPanel.style.display = 'block';
       }
+      syncModalBodyScrollLock();
     }
     window.returnToMenuFromModal = returnToMenuFromModal;
 
@@ -5199,7 +5868,10 @@
           }
         } finally {
           _scClosingFromPopstate = false;
+          syncModalBodyScrollLock();
         }
+      } else {
+        syncModalBodyScrollLock();
       }
     });
 
@@ -5264,6 +5936,7 @@
       }
       if (codeEl) codeEl.textContent = code;
       modal.classList.remove('hidden');
+      syncModalBodyScrollLock();
       scPushModalHistory('promoOfferModal');
     }
 
@@ -5271,6 +5944,7 @@
       clearTimeout(_scPromoTimer);
       _scPromoTimer = null;
       document.getElementById('promoOfferModal')?.classList.add('hidden');
+      syncModalBodyScrollLock();
       scPopModalHistoryOnUiClose();
     }
     window.closePromoOfferModal = closePromoOfferModal;
@@ -5383,12 +6057,21 @@
       const tid = setTimeout(() => controller.abort(), 8000);
       try {
         const sep = apiUrl.includes('?') ? '&' : '?';
-        const res = await fetch(`${apiUrl}${sep}action=getCustomerPoints&phone=${encodeURIComponent(cleanPhone)}&t=${Date.now()}`, {
+        const res = await fetch(`${apiUrl}${sep}action=getCustomerPoints&phone=${encodeURIComponent(cleanPhone)}&_t=${Date.now()}`, {
           method: 'GET',
+          cache: 'no-store',
           redirect: 'follow',
           signal: controller.signal
         });
-        const data = await res.json();
+        if (!res.ok) throw new Error('HTTP_' + res.status);
+        const rawTxt = await res.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawTxt);
+        } catch (parseErr) {
+          console.error('[SweetCity Loyalty] Non-JSON response:', parseErr, rawTxt ? rawTxt.slice(0, 200) : '');
+          throw parseErr;
+        }
         if (data && data.ok === true && LOYALTY_STATE.phone === cleanPhone) {
           LOYALTY_STATE.found = Boolean(data.found);
           LOYALTY_STATE.name = String(data.name || '').trim();
@@ -5521,6 +6204,7 @@
       renderZonesDropdown();
       renderCart();
       document.getElementById('cartModal')?.classList.remove('hidden');
+      syncModalBodyScrollLock();
       scPushModalHistory('cartModal');
       if (SC_PENDING_PROMO_CODE && !APPLIED_PROMO && getCartSubtotal() > 0) {
         const promoInp = document.getElementById('promoCodeInput');
@@ -5549,6 +6233,7 @@
       }
       saveCustomerInfoToLocal();
       document.getElementById('cartModal')?.classList.add('hidden');
+      syncModalBodyScrollLock();
       scPopModalHistoryOnUiClose();
     }
 
@@ -5641,7 +6326,7 @@
                 <div class="text-[9.5px] font-bold text-[#f3d266]">${unitPrice} ج.م <span class="text-stone-400 font-normal">(${unitHint})</span></div>
               </div>
             </div>
-            <button type="button" onclick="quickAddUpsellItem(${item.id})" class="w-full py-1 px-2 rounded-lg bg-gradient-to-r from-[#e3b938] to-[#f3d266] hover:brightness-110 text-[#120d04] font-black text-[10px] cursor-pointer transition active:scale-95">
+            <button type="button" onclick="quickAddUpsellItem(${Number(item.id)})" class="w-full py-1 px-2 rounded-lg bg-gradient-to-r from-[#e3b938] to-[#f3d266] hover:brightness-110 text-[#120d04] font-black text-[10px] cursor-pointer transition active:scale-95">
               + أضف
             </button>
           </div>
@@ -5650,15 +6335,18 @@
     }
 
     function quickAddUpsellItem(itemId) {
-      const item = RAW.find(i => i.id === itemId);
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
       if (!item || !isItemAvailable(item)) return;
       const mode = getItemUnitMode(item);
+      const rawPriceNum = Number(item.price);
+      const basePrice = (Number.isFinite(rawPriceNum) && rawPriceNum > 0) ? rawPriceNum : 0;
       if (mode === 'cup' || mode === 'piece' || mode === 'box') {
         const key = `${item.id}_${mode}`;
         const existing = cart.find(c => c.key === key);
         if (existing) {
-          existing.qty += 1;
+          existing.qty = (Number(existing.qty) || 0) + 1;
         } else {
+          const safeUnit = Number(basePrice.toFixed(2)) || 0;
           cart.push({
             key,
             itemId: item.id,
@@ -5667,18 +6355,18 @@
             unitMode: mode,
             weightFactor: 1,
             weightLabel: getUnitArabicWord(mode),
-            baseKiloPrice: item.price,
-            unitPrice: item.price,
+            baseKiloPrice: safeUnit,
+            unitPrice: safeUnit,
             qty: 1
           });
         }
       } else {
         const w = 0.25;
         const key = `${item.id}_${w}`;
-        const exactPrice = Math.round((Number(item.price) || 0) * w);
+        const exactPrice = Math.round(basePrice * w);
         const existing = cart.find(c => c.key === key);
         if (existing) {
-          existing.qty += 1;
+          existing.qty = (Number(existing.qty) || 0) + 1;
         } else {
           cart.push({
             key,
@@ -5688,7 +6376,7 @@
             unitMode: 'weight',
             weightFactor: w,
             weightLabel: formatQuantityArabic(w, 'weight'),
-            baseKiloPrice: item.price,
+            baseKiloPrice: basePrice,
             unitPrice: exactPrice,
             qty: 1
           });
@@ -5753,7 +6441,7 @@
       const loyaltyInfo = computeLoyaltyBreakdown(subtotalAfterPromo);
       const loyaltyDiscount = Math.max(0, Number(loyaltyInfo?.redeemDiscount) || 0);
       const totalDiscount = Math.max(0, Number((promoDiscount + loyaltyDiscount).toFixed(2)) || 0);
-      const grossTotal = (Number(parts.regularItemsSubtotal) || 0) + (Number(parts.customCakeSubtotal) || 0) + deliveryFee;
+      const grossTotal = Number(((Number(parts.regularItemsSubtotal) || 0) + (Number(parts.customCakeSubtotal) || 0) + deliveryFee).toFixed(2)) || 0;
       const grandTotal = Math.max(0, Number((grossTotal - totalDiscount).toFixed(2)) || 0);
 
       return {
@@ -6256,6 +6944,7 @@
         if (tyInvoiceEl) tyInvoiceEl.textContent = msg;
         if (tyWaBtn) tyWaBtn.href = waUrl;
         document.getElementById('thankYouModal')?.classList.remove('hidden');
+        syncModalBodyScrollLock();
         scPushModalHistory('thankYouModal');
 
         // 1) إرسال الطلب للسيرفر (keepalive POST) فوراً برقم التتبع #SC-... قبل فتح واتساب
@@ -6314,6 +7003,7 @@
 
     function closeThankYouModal() {
       document.getElementById('thankYouModal')?.classList.add('hidden');
+      syncModalBodyScrollLock();
       scPopModalHistoryOnUiClose();
     }
 
@@ -6371,19 +7061,33 @@
       ]);
     }
 
+    function getChefEligibleItems(branchKey) {
+      const activeKey = resolveBranchKey(branchKey || window.CURRENT_BRANCH);
+      const drinksAllowed = isDrinksAllowedForBranch(activeKey);
+      return (Array.isArray(RAW) ? RAW : []).filter(item => {
+        if (!item || !isItemAvailable(item)) return false;
+        if (!getItemBranchFlag(item, activeKey)) return false;
+        if (!drinksAllowed && isDrinkItem(item)) return false;
+        return true;
+      });
+    }
+
     function getDefaultAiWelcomeMessage() {
       const firstName = getCustomerFirstName();
       const nameTag = firstName ? ` يا ${firstName}` : ' يا فندم';
       const activeBranch = getActiveBranchProfile();
       const branchLabel = activeBranch ? activeBranch.name : 'سويت سيتي 1999';
-      const availItems = getActiveBranchItems().filter(i => isItemAvailable(i));
-      const availCount = availItems.length || RAW.length;
-      const popIds = getPopularItemsIds().slice(0, 4);
+      const availItems = getChefEligibleItems();
+      const availCount = availItems.length;
+      const eligibleIdsSet = new Set(availItems.map(i => Number(i.id)));
+      const popIds = getPopularItemsIds().filter(id => eligibleIdsSet.has(Number(id))).slice(0, 4);
       const suggested = popIds.length > 0 ? popIds : availItems.slice(0, 4).map(i => i.id);
       const timeGreet = getEgyptianTimeGreeting();
+      const countPhrase = availCount > 0 ? `أصنافنا الـ ${availCount} المتاحة بالفرع` : 'قائمة الفرع الطازجة';
+      const menuCountLabel = availCount > 0 ? `قائمة الـ ${availCount} صنف المتاحة بالفرع` : 'قائمة الفرع المتاحة';
       const intros = [
-        `${timeGreet}!\nأهلاً بيك${nameTag}، أنا «شيف سويت سيتي — ${branchLabel}» 👨‍🍳💛\nقولّي نفسك في إيه النهاردة؟ «معايا 200 جنيه»، «تورتة لعزومة 10 أفراد»، «نواعم للفطار»، أو «حاجة غرقانة شوكولاتة».. اكتبلي أو اتكلم بالمايك 🎤 وأنا أظبطلك أحلى ترشيح من أصنافنا الـ ${availCount} بضغطة واحدة!`,
-        `${timeGreet}!\nمنورنا${nameTag} في ${branchLabel} 👨‍🍳✨\nأنا شيف سويت وواقفلك في المخبز وجاهز أرشحلك على مزاجك! قولي ميزانيتك أو مناسبتك وهختارلك أحلى المخبوزات والحلويات والتورت الطازجة من قائمة الـ ${availCount} صنف دلوقتي حالاً.`
+        `${timeGreet}!\nأهلاً بيك${nameTag}، أنا «شيف سويت سيتي — ${branchLabel}» 👨‍🍳💛\nقولّي نفسك في إيه النهاردة؟ «معايا 200 جنيه»، «تورتة لعزومة 10 أفراد»، «نواعم للفطار»، أو «حاجة غرقانة شوكولاتة».. اكتبلي أو اتكلم بالمايك 🎤 وأنا أظبطلك أحلى ترشيح من ${countPhrase} بضغطة واحدة!`,
+        `${timeGreet}!\nمنورنا${nameTag} في ${branchLabel} 👨‍🍳✨\nأنا شيف سويت وواقفلك في المخبز وجاهز أرشحلك على مزاجك! قولي ميزانيتك أو مناسبتك وهختارلك أحلى المخبوزات والحلويات والتورت الطازجة من ${menuCountLabel} دلوقتي حالاً.`
       ];
       return {
         role: 'assistant',
@@ -6417,18 +7121,81 @@
     let scChefSpeakAbortController = null;
     let scChefAudioCtx = null;
     let scChefAudioUnlocked = false;
+    let scChefAudioUnlocking = false;
     let scIsChefPlayingAudio = false;
     let scActiveSpeakBtnIdx = null;
+    let scBestArabicVoice = null;
+    let scChefActiveUtterance = null;
     const scChefAudioCache = new Map();
     const scChefAudioPrefetchPromises = new Map();
+
+    function selectBestArabicVoice() {
+      try {
+        if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.speechSynthesis.getVoices !== 'function') {
+          return null;
+        }
+        const voices = window.speechSynthesis.getVoices() || [];
+        const arabicVoices = voices.filter(v => v && /^ar\b/i.test(String(v.lang || '')));
+        if (arabicVoices.length === 0) return null;
+
+        const scoreVoice = (v) => {
+          const lang = String(v.lang || '').toLowerCase();
+          const name = String(v.name || '').toLowerCase();
+          let score = 0;
+          if (lang === 'ar-eg' || lang.startsWith('ar-eg')) score += 45;
+          else if (lang === 'ar-sa' || lang.startsWith('ar-sa')) score += 30;
+          else if (lang === 'ar-ae' || lang.startsWith('ar-')) score += 20;
+          if (/natural|neural|online|enhanced|wavenet|studio/.test(name)) score += 35;
+          if (/google|microsoft|apple|siri/.test(name)) score += 20;
+          if (/salma|hoda|shakir|tarik|maged|mariam|zayd|leila|rana/.test(name)) score += 15;
+          if (v.localService) score += 5;
+          return score;
+        };
+
+        const sorted = arabicVoices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a));
+        scBestArabicVoice = sorted[0] || null;
+        return scBestArabicVoice;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      try {
+        selectBestArabicVoice();
+        if (typeof window.speechSynthesis.addEventListener === 'function') {
+          window.speechSynthesis.addEventListener('voiceschanged', selectBestArabicVoice);
+        } else {
+          window.speechSynthesis.onvoiceschanged = selectBestArabicVoice;
+        }
+      } catch (e) {}
+    }
 
     function getChefAudioPlayer() {
       if (!scChefAudioPlayer) {
         scChefAudioPlayer = new Audio();
         scChefAudioPlayer.preload = 'auto';
         scChefAudioPlayer.playsInline = true;
+        try {
+          scChefAudioPlayer.setAttribute('playsinline', '');
+          scChefAudioPlayer.setAttribute('webkit-playsinline', '');
+        } catch (e) {}
       }
       return scChefAudioPlayer;
+    }
+
+    function setChefHeaderSpeechActive(isSpeaking) {
+      const active = Boolean(isSpeaking);
+      const statusEl = document.getElementById('aiChefHeaderStatusText');
+      const wavesEl = document.getElementById('aiChefVoiceWaves');
+      if (statusEl) {
+        statusEl.textContent = active ? 'يتحدث الآن...' : 'متصل • جاهز لمساعدتك';
+        statusEl.classList.toggle('text-[#F5D76E]', active);
+        statusEl.classList.toggle('text-stone-300', !active);
+      }
+      if (wavesEl) {
+        wavesEl.classList.toggle('is-speaking', active);
+      }
     }
 
     function setChefVoiceLoadingUI(isLoading, msgIdx) {
@@ -6473,6 +7240,7 @@
 
     function unlockChefAudioPlayback() {
       try {
+        selectBestArabicVoice();
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
           if (!scChefAudioCtx) {
@@ -6487,15 +7255,29 @@
           src.connect(scChefAudioCtx.destination);
           if (typeof src.start === 'function') src.start(0);
         }
+        let primedSpeechOnce = window._scChefSpeechUnlocked === true;
+        if (!primedSpeechOnce && typeof window !== 'undefined' && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function' && !window.speechSynthesis.speaking) {
+          try {
+            window._scChefSpeechUnlocked = true;
+            const silentUtter = new window.SpeechSynthesisUtterance(' ');
+            silentUtter.volume = 0;
+            silentUtter.rate = 1.02;
+            silentUtter.pitch = 1.0;
+            silentUtter.lang = 'ar-EG';
+            window.speechSynthesis.speak(silentUtter);
+          } catch (e) {}
+        }
         const player = getChefAudioPlayer();
-        if (!scChefAudioUnlocked && !scIsChefPlayingAudio && player.paused) {
-          scChefAudioUnlocked = true;
+        if (!scChefAudioUnlocked && !scChefAudioUnlocking && !scIsChefPlayingAudio && player.paused) {
+          scChefAudioUnlocking = true;
           const silentWav = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
           player.muted = true;
           player.src = silentWav;
           const unlockPromise = player.play();
           if (unlockPromise && typeof unlockPromise.then === 'function') {
             unlockPromise.then(() => {
+              scChefAudioUnlocking = false;
+              scChefAudioUnlocked = true;
               if (!scIsChefPlayingAudio) {
                 try {
                   player.pause();
@@ -6504,18 +7286,25 @@
                 } catch (e) {}
               }
             }).catch(() => {
+              scChefAudioUnlocking = false;
               player.muted = false;
               scChefAudioUnlocked = false;
             });
           } else {
+            scChefAudioUnlocking = false;
+            scChefAudioUnlocked = true;
             player.muted = false;
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        scChefAudioUnlocking = false;
+      }
     }
 
     function stopChefAudioElement() {
       scIsChefPlayingAudio = false;
+      scChefAudioUnlocking = false;
+      setChefHeaderSpeechActive(false);
       if (scChefAudioPlayer) {
         try {
           scChefAudioPlayer.onended = null;
@@ -6527,6 +7316,16 @@
       }
     }
 
+    function stopChefBrowserSpeech() {
+      scChefActiveUtterance = null;
+      setChefHeaderSpeechActive(false);
+      try {
+        if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.speechSynthesis.cancel === 'function') {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+    }
+
     function stopChefSpeaking() {
       scSpeakSessionId++;
       clearTimeout(scSpeakDelayTimer);
@@ -6535,6 +7334,8 @@
         scChefSpeakAbortController = null;
       }
       stopChefAudioElement();
+      stopChefBrowserSpeech();
+      setChefHeaderSpeechActive(false);
       setChefVoiceLoadingUI(false);
     }
 
@@ -6588,6 +7389,7 @@
         player.onended = () => {
           scIsChefPlayingAudio = false;
           if (sessionId === scSpeakSessionId) {
+            setChefHeaderSpeechActive(false);
             setChefVoiceLoadingUI(false);
           }
           finish(true);
@@ -6595,6 +7397,7 @@
         player.onerror = (ev) => {
           scIsChefPlayingAudio = false;
           if (sessionId === scSpeakSessionId) {
+            setChefHeaderSpeechActive(false);
             setChefVoiceLoadingUI(false);
             console.error('[SweetCity Chef Voice] HTML5 Audio playback failed.', ev);
           }
@@ -6612,10 +7415,12 @@
               }
               scChefAudioUnlocked = true;
               setChefVoiceLoadingUI(false);
+              setChefHeaderSpeechActive(true);
               finish(true);
             }).catch((err) => {
               scIsChefPlayingAudio = false;
               if (sessionId === scSpeakSessionId) {
+                setChefHeaderSpeechActive(false);
                 setChefVoiceLoadingUI(false);
                 if (!err || err.name !== 'AbortError') {
                   console.error('[SweetCity Chef Voice] Audio play() rejected:', err);
@@ -6626,11 +7431,13 @@
           } else {
             scChefAudioUnlocked = true;
             setChefVoiceLoadingUI(false);
+            setChefHeaderSpeechActive(true);
             finish(true);
           }
         } catch (err) {
           scIsChefPlayingAudio = false;
           if (sessionId === scSpeakSessionId) {
+            setChefHeaderSpeechActive(false);
             setChefVoiceLoadingUI(false);
             console.error('[SweetCity Chef Voice] Audio execution error:', err);
           }
@@ -6697,6 +7504,59 @@
     }
     window.prefetchChefVoice = prefetchChefVoice;
 
+    function speakChefWithBrowserVoice(cleanText, sessionId, msgIdx) {
+      if (sessionId !== scSpeakSessionId) return false;
+      if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
+        setChefVoiceLoadingUI(false);
+        return false;
+      }
+      try {
+        stopChefBrowserSpeech();
+        const utter = new window.SpeechSynthesisUtterance(cleanText);
+        const preferredVoice = scBestArabicVoice || selectBestArabicVoice();
+        if (preferredVoice) {
+          utter.voice = preferredVoice;
+          utter.lang = preferredVoice.lang || 'ar-EG';
+        } else {
+          utter.lang = 'ar-EG';
+        }
+        utter.rate = 1.02;
+        utter.pitch = 1.0;
+        utter.volume = 1.0;
+        scChefActiveUtterance = utter;
+
+        utter.onstart = () => {
+          if (sessionId === scSpeakSessionId) {
+            setChefVoiceLoadingUI(false);
+            setChefHeaderSpeechActive(true);
+          }
+        };
+        utter.onend = () => {
+          if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
+          if (sessionId === scSpeakSessionId) {
+            setChefHeaderSpeechActive(false);
+            setChefVoiceLoadingUI(false);
+          }
+        };
+        utter.onerror = () => {
+          if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
+          if (sessionId === scSpeakSessionId) {
+            setChefHeaderSpeechActive(false);
+            setChefVoiceLoadingUI(false);
+          }
+        };
+        window.speechSynthesis.speak(utter);
+        if (sessionId === scSpeakSessionId) {
+          setChefVoiceLoadingUI(false);
+          setChefHeaderSpeechActive(true);
+        }
+        return true;
+      } catch (e) {
+        setChefVoiceLoadingUI(false);
+        return false;
+      }
+    }
+
     async function speakChefReply(rawText, msgIdx) {
       const cleanText = cleanChefTextForSpeech(rawText);
       if (!cleanText) return;
@@ -6704,21 +7564,24 @@
       stopChefSpeaking();
       const sessionId = scSpeakSessionId;
 
-      // 1. تشغيل فوري في 0.01 ثانية من ذاكرة التخزين المؤقت
+      // 1. تشغيل فوري في 0.01 ثانية من ذاكرة التخزين المؤقت عبر نفس عنصر Audio المفتوح
       const cached = scChefAudioCache.get(cleanText);
       if (cached && cached.dataUrl) {
-        await playChefBase64Audio(cached.dataUrl, cached.mimeType, sessionId, msgIdx);
+        const played = await playChefBase64Audio(cached.dataUrl, cached.mimeType, sessionId, msgIdx);
+        if (!played && sessionId === scSpeakSessionId) {
+          speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
+        }
         return;
       }
 
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        console.error('[SweetCity Chef Voice] Offline: cannot fetch human voice from server.');
+        speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
         return;
       }
 
       const targetUrl = (typeof SCRIPT_URL === 'string' && SCRIPT_URL) ? SCRIPT_URL : API_URL;
       if (!targetUrl || !targetUrl.startsWith('https://')) {
-        console.error('[SweetCity Chef Voice] Invalid SCRIPT_URL for speakChef request.');
+        speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
         return;
       }
 
@@ -6731,7 +7594,10 @@
           const prefetched = await inFlightPrefetch;
           if (sessionId !== scSpeakSessionId) return;
           if (prefetched && prefetched.dataUrl) {
-            await playChefBase64Audio(prefetched.dataUrl, prefetched.mimeType, sessionId, msgIdx);
+            const playedPrefetch = await playChefBase64Audio(prefetched.dataUrl, prefetched.mimeType, sessionId, msgIdx);
+            if (!playedPrefetch && sessionId === scSpeakSessionId) {
+              speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
+            }
             return;
           }
         } catch (e) {
@@ -6748,11 +7614,14 @@
       try {
         const entry = await fetchChefVoiceAudioEntry(cleanText, controller.signal);
         if (sessionId !== scSpeakSessionId) return;
-        await playChefBase64Audio(entry.dataUrl, entry.mimeType, sessionId, msgIdx);
+        const playedServer = await playChefBase64Audio(entry.dataUrl, entry.mimeType, sessionId, msgIdx);
+        if (!playedServer && sessionId === scSpeakSessionId) {
+          speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
+        }
       } catch (err) {
         if (sessionId === scSpeakSessionId) {
           setChefVoiceLoadingUI(false);
-          console.error('[SweetCity Chef Voice] Failed to fetch human voice:', err);
+          speakChefWithBrowserVoice(cleanText, sessionId, msgIdx);
         }
       } finally {
         clearTimeout(timeoutId);
@@ -6802,6 +7671,7 @@
     }
 
     function toggleAiVoiceInput() {
+      unlockChefAudioPlayback();
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         showToast('🎙️ الميكروفون الصوتي غير مدعوم في هذا المتصفح — تقدر تكتب للشيف عادي 💛', true);
@@ -6869,6 +7739,7 @@
       }
       renderAiMessages();
       document.getElementById('aiModal')?.classList.remove('hidden');
+      syncModalBodyScrollLock();
       scPushModalHistory('aiModal');
       if (aiAutoSpeakEnabled && aiChatHistory[0] && aiChatHistory[0].text) {
         prefetchChefVoice(aiChatHistory[0].text);
@@ -6888,6 +7759,7 @@
         updateVoiceMicUI(false);
       }
       document.getElementById('aiModal')?.classList.add('hidden');
+      syncModalBodyScrollLock();
       scPopModalHistoryOnUiClose();
     }
 
@@ -6903,10 +7775,22 @@
     function quickAddCustomBoxFromAi(boxKey) {
       const boxObj = aiCustomBoxesMap[boxKey];
       if (!boxObj) return;
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      if (boxObj.branchKey && boxObj.branchKey !== activeKey) {
+        showToast('⚠️ التشكيلة دي كانت لفرع تاني — اسأل الشيف تاني عشان يظبطلك تشكيلة الفرع الحالي', true);
+        return;
+      }
+      const eligibleIds = new Set(getChefEligibleItems(activeKey).map(i => Number(i.id)));
+      if (Array.isArray(boxObj.itemIds) && boxObj.itemIds.some(id => !eligibleIds.has(Number(id)))) {
+        showToast('⚠️ أحد أصناف التشكيلة غير متاح حالياً في هذا الفرع', true);
+        return;
+      }
+      const parsedBoxPrice = Number(boxObj.price);
+      const boxPrice = (Number.isFinite(parsedBoxPrice) && parsedBoxPrice >= 0) ? Number(parsedBoxPrice.toFixed(2)) : 0;
       const key = `${boxObj.id}_box`;
       const existing = cart.find(c => c.key === key);
       if (existing) {
-        existing.qty += 1;
+        existing.qty = (Number(existing.qty) || 0) + 1;
       } else {
         cart.push({
           key,
@@ -6916,8 +7800,8 @@
           unitMode: 'box',
           weightFactor: 1,
           weightLabel: 'بوكس',
-          baseKiloPrice: boxObj.price,
-          unitPrice: boxObj.price,
+          baseKiloPrice: boxPrice,
+          unitPrice: boxPrice,
           qty: 1
         });
       }
@@ -6927,18 +7811,20 @@
     }
 
     function quickAddFromAi(itemId, customWeight) {
-      const item = RAW.find(i => i.id === itemId);
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
       if (!item || !isItemAvailable(item)) return;
-      if (!getItemBranchFlag(item, window.CURRENT_BRANCH)) {
+      if (!getItemBranchFlag(item, activeKey) || (!isDrinksAllowedForBranch(activeKey) && isDrinkItem(item))) {
         showToast('⚠️ هذا الصنف غير متاح في الفرع المختار حالياً', true);
         return;
       }
       const mode = getItemUnitMode(item);
+      const itemBasePrice = Number(item.price) || 0;
 
       if (mode === 'box' || mode === 'cup' || mode === 'piece') {
         const key = `${item.id}_${mode}`;
         const existing = cart.find(c => c.key === key);
-        if (existing) existing.qty += 1;
+        if (existing) existing.qty = (Number(existing.qty) || 0) + 1;
         else cart.push({
           key,
           itemId: item.id,
@@ -6947,17 +7833,17 @@
           unitMode: mode,
           weightFactor: 1,
           weightLabel: getUnitArabicWord(mode),
-          baseKiloPrice: item.price,
-          unitPrice: item.price,
+          baseKiloPrice: itemBasePrice,
+          unitPrice: Number(itemBasePrice.toFixed(2)),
           qty: 1
         });
       } else {
         const parsedW = Number(customWeight);
-        const w = (Number.isFinite(parsedW) && parsedW > 0) ? Math.round(parsedW * 100) / 100 : 0.5;
+        const w = (Number.isFinite(parsedW) && parsedW > 0) ? Number((Math.round(parsedW * 100) / 100).toFixed(2)) : 0.5;
         const key = `${item.id}_${w}`;
-        const exactPrice = Math.round((Number(item.price) || 0) * w);
+        const exactPrice = Math.round(itemBasePrice * w);
         const existing = cart.find(c => c.key === key);
-        if (existing) existing.qty += 1;
+        if (existing) existing.qty = (Number(existing.qty) || 0) + 1;
         else cart.push({
           key,
           itemId: item.id,
@@ -6966,7 +7852,7 @@
           unitMode: 'weight',
           weightFactor: w,
           weightLabel: formatQuantityArabic(w, 'weight'),
-          baseKiloPrice: item.price,
+          baseKiloPrice: itemBasePrice,
           unitPrice: exactPrice,
           qty: 1
         });
@@ -6979,28 +7865,7 @@
 
     function getRoyalChefSvgAvatar(sizeClass) {
       const sz = sizeClass || 'w-8 h-8';
-      return `<svg viewBox="0 0 64 64" class="${sz} rounded-full shrink-0 shadow-[0_2px_10px_rgba(212,175,55,0.24)]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="#0F0F0F" stroke="#D4AF37" stroke-width="2.4"/>
-        <circle cx="32" cy="32" r="27" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="1"/>
-        <path d="M21 26C16.5 25 14 21 15.5 17C16.8 13.5 20.5 12 23.8 13C25.6 9.5 28.6 8 32 8C35.4 8 38.4 9.5 40.2 13C43.5 12 47.2 13.5 48.5 17C50 21 47.5 25 43 26V29.5H21V26Z" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1.2" stroke-linejoin="round"/>
-        <path d="M26 16.5C26 19.5 26.2 22 26.5 24.5M32 14.5V24.5M38 16.5C38 19.5 37.8 22 37.5 24.5" stroke="#D8D0C0" stroke-width="1.4" stroke-linecap="round"/>
-        <rect x="20.5" y="25.5" width="23" height="4.5" rx="1.5" fill="#F5F2EB" stroke="#D4AF37" stroke-width="1.1"/>
-        <circle cx="19.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
-        <circle cx="44.5" cy="37.5" r="2.6" fill="#F6C9A4"/>
-        <path d="M20.5 30H43.5V37.5C43.5 44.2 38.4 49 32 49C25.6 49 20.5 44.2 20.5 37.5V30Z" fill="#FAD4B4"/>
-        <ellipse cx="24.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
-        <ellipse cx="39.5" cy="39.5" rx="2.3" ry="1.4" fill="#F29E8E" fill-opacity="0.65"/>
-        <circle cx="26.5" cy="35.8" r="1.9" fill="#1F1812"/>
-        <circle cx="27.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
-        <circle cx="37.5" cy="35.8" r="1.9" fill="#1F1812"/>
-        <circle cx="38.1" cy="35.2" r="0.6" fill="#FFFFFF"/>
-        <path d="M24 32.8C25.5 31.8 27.5 31.8 28.8 32.8M35.2 32.8C36.5 31.8 38.5 31.8 40 32.8" stroke="#5A3E28" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M27.2 42C29 44.3 35 44.3 36.8 42" stroke="#7A4426" stroke-width="1.9" stroke-linecap="round"/>
-        <path d="M17.2 56.8C19.2 52 24.2 49.5 32 49.5C39.8 49.5 44.8 52 46.8 56.8" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="1"/>
-        <path d="M23 48.2L30.8 51.5L23 54.8C22.2 53.2 22.2 49.8 23 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
-        <path d="M41 48.2L33.2 51.5L41 54.8C41.8 53.2 41.8 49.8 41 48.2Z" fill="#D4AF37" stroke="#F7E29C" stroke-width="0.9" stroke-linejoin="round"/>
-        <circle cx="32" cy="51.5" r="2.4" fill="#F7E29C" stroke="#B88E20" stroke-width="1"/>
-      </svg>`;
+      return `<svg viewBox="0 0 64 64" class="${sz} rounded-full shrink-0 shadow-[0_2px_10px_rgba(212,175,55,0.28)]" aria-hidden="true"><use href="#scRoyalChefEmblem"/></svg>`;
     }
 
     function renderAiMessages() {
@@ -7022,7 +7887,7 @@
                     <span class="text-base leading-none shrink-0">🎁</span>
                     <div class="min-w-0 flex-1">
                       <div class="truncate font-bold text-sm text-white leading-tight">${escapeHtml(cb.name)}</div>
-                      <div class="text-[11px] font-bold text-[#D4AF37] truncate leading-tight">الإجمالي: ${cb.price} ج.م</div>
+                      <div class="text-[11px] font-bold text-[#D4AF37] truncate leading-tight">الإجمالي: ${Number.isFinite(Number(cb.price)) ? Number(Number(cb.price).toFixed(2)) : 0} ج.م</div>
                     </div>
                   </div>
                   <button type="button" data-box-key="${safeBoxKey}" onclick="quickAddCustomBoxFromAi(this.dataset.boxKey)" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#0F0F0F] font-bold text-xs shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">+ أضف</button>
@@ -7041,18 +7906,23 @@
           ? `<div class="mt-2 pt-2 border-t border-[#D4AF37]/20 space-y-1.5">
               <div class="text-[10.5px] font-black text-[#D4AF37]">✨ ترشيحات الشيف — أضف بضغطة:</div>
               ${m.suggestedIds.map(sid => {
-                const sItem = RAW.find(i => i.id === sid);
-                if (!sItem || !isItemAvailable(sItem) || !getItemBranchFlag(sItem, window.CURRENT_BRANCH)) return '';
+                const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+                const sItem = RAW.find(i => Number(i.id) === Number(sid));
+                if (!sItem || !isItemAvailable(sItem) || !getItemBranchFlag(sItem, activeKey) || (!isDrinksAllowedForBranch(activeKey) && isDrinkItem(sItem))) return '';
                 const sMode = getItemUnitMode(sItem);
-                const mappedW = (m.suggestedWeights && m.suggestedWeights[sid]) ? Number(m.suggestedWeights[sid]) : (sMode === 'weight' ? 0.5 : 1);
-                const weightArg = sMode === 'weight' ? mappedW : 1;
-                const displayPrice = sMode === 'weight' ? Math.round((Number(sItem.price) || 0) * weightArg) : Number(sItem.price);
+                const rawSuggestedW = m.suggestedWeights ? (m.suggestedWeights[sid] !== undefined ? m.suggestedWeights[sid] : m.suggestedWeights[Number(sid)]) : undefined;
+                const mappedW = rawSuggestedW !== undefined ? Number(rawSuggestedW) : (sMode === 'weight' ? 0.5 : 1);
+                const weightArg = sMode === 'weight' ? (Number.isFinite(mappedW) && mappedW > 0 ? Number((Math.round(mappedW * 100) / 100).toFixed(2)) : 0.5) : 1;
+                const rawUnitBasePrice = Number(sItem.price);
+                const unitBasePrice = (Number.isFinite(rawUnitBasePrice) && rawUnitBasePrice > 0) ? rawUnitBasePrice : 0;
+                const displayPrice = sMode === 'weight' ? Math.round(unitBasePrice * weightArg) : Number(unitBasePrice.toFixed(2));
                 const weightLabelShort = weightArg === 0.25 ? 'ربع كيلو' : (weightArg === 0.5 ? 'نص كيلو' : (weightArg === 1 ? 'الكيلو' : weightArg + ' كجم'));
                 const priceLine = sMode === 'weight'
                   ? `${weightLabelShort} • ${displayPrice} ج.م`
                   : `${sMode === 'box' ? 'بوكس' : (sMode === 'cup' ? 'كوب' : 'قطعة')} • ${displayPrice} ج.م`;
-                const oldDisplayPrice = (sItem.oldPrice && Number(sItem.oldPrice) > Number(sItem.price))
-                  ? (sMode === 'weight' ? Math.round((Number(sItem.oldPrice) || 0) * weightArg) : Number(sItem.oldPrice))
+                const rawOldPrice = Number(sItem.oldPrice) || 0;
+                const oldDisplayPrice = (rawOldPrice > unitBasePrice)
+                  ? (sMode === 'weight' ? Math.round(rawOldPrice * weightArg) : Number(rawOldPrice.toFixed(2)))
                   : 0;
                 const oldPBadge = oldDisplayPrice > displayPrice
                   ? `<span class="line-through text-stone-400 font-normal mr-1.5">${oldDisplayPrice} ج</span>`
@@ -7066,7 +7936,7 @@
                         <div class="text-[11px] font-bold text-[#D4AF37] truncate leading-tight">${priceLine}${oldPBadge}</div>
                       </div>
                     </div>
-                    <button type="button" onclick="quickAddFromAi(${sItem.id}, ${weightArg})" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#0F0F0F] font-bold text-xs shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">+ أضف</button>
+                    <button type="button" onclick="quickAddFromAi(${Number(sItem.id)}, ${weightArg})" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#0F0F0F] font-bold text-xs shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">+ أضف</button>
                   </div>
                 `;
               }).join('')}
@@ -7114,8 +7984,10 @@
     function formatAiItemLine(item) {
       const m = getItemUnitMode(item);
       const uText = m === 'box' ? 'البوكس' : (m === 'cup' ? 'الكوب' : (m === 'weight' ? 'الكيلو' : 'القطعة'));
-      const hasD = item.oldPrice && Number(item.oldPrice) > Number(item.price);
-      return `• ${item.name}: ${item.price} ج.م${hasD ? ` (بدل ${item.oldPrice} ج.م 🔥)` : ''} — (${uText})`;
+      const priceNum = Number((Number(item.price) || 0).toFixed(2));
+      const oldNum = Number((Number(item.oldPrice) || 0).toFixed(2));
+      const hasD = oldNum > priceNum;
+      return `• ${item.name}: ${priceNum} ج.م${hasD ? ` (بدل ${oldNum} ج.م 🔥)` : ''} — (${uText})`;
     }
 
     function getChefAiItemOrderCost(item) {
@@ -7125,6 +7997,16 @@
       const mode = getItemUnitMode(item);
       if (mode === 'weight') return Math.round(p * 0.5);
       return Number(p.toFixed(2));
+    }
+
+    function calcChefRequestedUnitCost(item, weightOrQty, isWeightMode) {
+      if (!item) return 0;
+      const basePrice = Number(item.price);
+      if (!Number.isFinite(basePrice) || basePrice <= 0) return 0;
+      const factor = Number(weightOrQty);
+      if (!Number.isFinite(factor) || factor <= 0) return Number(basePrice.toFixed(2));
+      if (isWeightMode) return Math.round(basePrice * factor);
+      return Number((basePrice * factor).toFixed(2));
     }
 
     function shuffleChefArray(arr) {
@@ -7139,24 +8021,28 @@
     }
 
     function padChefSuggestions(itemsList, branchItems, minCount, maxCount) {
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      const drinksAllowed = isDrinksAllowedForBranch(activeKey);
+      const isChefSafe = (it) => Boolean(it && isItemAvailable(it) && getItemBranchFlag(it, activeKey) && (drinksAllowed || !isDrinkItem(it)));
       const targetMin = minCount || 4;
       const targetMax = maxCount || 6;
       const seen = new Set();
       const out = [];
       (itemsList || []).forEach(it => {
-        if (it && isItemAvailable(it) && !seen.has(it.id)) {
-          seen.add(it.id);
+        if (isChefSafe(it) && !seen.has(Number(it.id))) {
+          seen.add(Number(it.id));
           out.push(it);
         }
       });
       if (out.length < targetMin) {
+        const safePool = (Array.isArray(branchItems) ? branchItems : getChefEligibleItems(activeKey)).filter(isChefSafe);
         const popIds = getPopularItemsIds();
-        const popPool = popIds.map(id => branchItems.find(i => i.id === id && isItemAvailable(i))).filter(Boolean);
-        const fallbackPool = popPool.concat(shuffleChefArray(branchItems.filter(i => isItemAvailable(i))));
+        const popPool = popIds.map(id => safePool.find(i => Number(i.id) === Number(id))).filter(Boolean);
+        const fallbackPool = popPool.concat(shuffleChefArray(safePool));
         for (const cand of fallbackPool) {
           if (out.length >= Math.min(targetMax, targetMin + 1)) break;
-          if (cand && !seen.has(cand.id)) {
-            seen.add(cand.id);
+          if (cand && !seen.has(Number(cand.id))) {
+            seen.add(Number(cand.id));
             out.push(cand);
           }
         }
@@ -7165,18 +8051,19 @@
     }
 
     function buildHappinessBoxSuggestion(budgetNum) {
-      const avail = getActiveBranchItems().filter(i => isItemAvailable(i) && Number(i.price) > 0);
-      const activeBranch = getActiveBranchProfile();
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      const avail = getChefEligibleItems(activeKey).filter(i => Number(i.price) > 0);
+      const activeBranch = getActiveBranchProfile(activeKey);
       const parsedBudget = Number(budgetNum);
       const hasExplicitBudget = Number.isFinite(parsedBudget) && parsedBudget > 0;
       const targetBudget = hasExplicitBudget ? Number(parsedBudget.toFixed(2)) : 200;
 
-      // نبني خيارات الحصص بدقة حسابية 100%: للميزانيات الصغيرة والمتوسطة نتيح ربع ونص كيلو عشان نجمع 4-6 أصناف متنوعة
+      // حساب حصص الأوزان والقطع بدقة JavaScript 100% دون تجاوز الميزانية
       const preferredWeight = targetBudget <= 380 ? 0.25 : 0.5;
       const buildEntry = (item, weightOverride) => {
         const mode = getItemUnitMode(item);
         const p = Number(item.price) || 0;
-        const w = mode === 'weight' ? (weightOverride || preferredWeight) : 1;
+        const w = mode === 'weight' ? Number(weightOverride || preferredWeight) : 1;
         const unitCost = mode === 'weight' ? Math.round(p * w) : Number(p.toFixed(2));
         const qtyText = mode === 'weight'
           ? (w === 0.25 ? 'ربع كيلو' : (w === 0.5 ? 'نص كيلو' : w + ' كجم'))
@@ -7203,14 +8090,13 @@
       const catPriority = targetBudget >= 480
         ? ['التورت المدورة', 'التورت', 'الحلو', 'الجاتوه والمخبوزات الحلوة', 'نواعم وكعك وبسكويت', 'مخبوزات وفطائر', 'بقسماط ومقرمشات']
         : ['الحلو', 'الجاتوه والمخبوزات الحلوة', 'مخبوزات وفطائر', 'نواعم وكعك وبسكويت', 'بقسماط ومقرمشات'];
-      if (isDrinksAllowedForBranch()) {
+      if (isDrinksAllowedForBranch(activeKey)) {
         catPriority.push(...DRINK_CATEGORIES.slice(0, 3));
       }
 
       const maxItems = 6;
       const minTargetItems = 4;
-      // سقف متوسط للصنف في الجولة الأولى لضمان ترك مساحة لـ 4 إلى 6 أصناف متنوعة
-      const perItemCap = targetBudget >= 480 ? targetBudget * 0.6 : targetBudget * 0.42;
+      const perItemCap = Number((targetBudget >= 480 ? targetBudget * 0.6 : targetBudget * 0.42).toFixed(2));
 
       // الجولة 1: صنف مختلف من كل فئة مع ترك هامش لتنوع 4-6 أصناف
       for (const catName of catPriority) {
@@ -7250,7 +8136,7 @@
         }
       }
 
-      // الجولة 3: لو لسه فيه فائض ملحوظ ومسموح بترقية حصة وزن من ربع لنص كيلو في حدود الميزانية
+      // الجولة 3: ترقية حصة وزن من ربع لنص كيلو في حدود الميزانية
       for (let i = 0; i < picks.length; i++) {
         const p = picks[i];
         if (p.mode === 'weight' && p.weightFactor === 0.25) {
@@ -7287,13 +8173,15 @@
         };
       }
 
-      const finalPrice = Number(picks.reduce((acc, p) => acc + p.unitCost, 0).toFixed(2));
-      const remain = Number(Math.max(0, targetBudget - finalPrice).toFixed(2));
+      const finalPrice = Number(picks.reduce((acc, p) => Number((acc + Number(p.unitCost || 0)).toFixed(2)), 0).toFixed(2));
+      const remain = Number(Math.max(0, Number((targetBudget - finalPrice).toFixed(2))).toFixed(2));
       const boxKey = 'hbox_' + Date.now() + '_' + Math.floor(100 + Math.random() * 900);
       const contentsSummary = picks.map(p => `${p.qtyText} ${p.item.name}`).join(' + ');
 
       aiCustomBoxesMap[boxKey] = {
         id: 'BOX-' + boxKey,
+        branchKey: activeKey,
+        itemIds: picks.map(p => p.item.id),
         name: `تشكيلة الشيف (${contentsSummary})`,
         price: finalPrice,
         unitType: 'box'
@@ -7320,25 +8208,27 @@
     }
 
     function buildOccasionRecommendation(guestCount) {
-      const avail = getActiveBranchItems().filter(i => isItemAvailable(i));
-      const activeBranch = getActiveBranchProfile();
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      const avail = getChefEligibleItems(activeKey);
+      const activeBranch = getActiveBranchProfile(activeKey);
       const cakes = avail.filter(i => normalizeSearchText(i.category).includes('تورت') || normalizeSearchText(i.name).includes('تورت'));
       const gateaux = avail.filter(i => normalizeSearchText(i.category).includes('جاتو') || normalizeSearchText(i.name).includes('جاتو'));
       const sweets = avail.filter(i => normalizeSearchText(i.category).includes('الحلو') || normalizeSearchText(i.category).includes('مخبوزات') || normalizeSearchText(i.category).includes('نواعم'));
 
       const picks = [];
       let sizeAdvice = 'تورتة مقاس 25/25 أو مدورة مقاس 24 ومعاها جاتوه لوكس أو نص كيلو سواريه يشرفك قدام ضيوفك';
-      if (guestCount > 0) {
-        if (guestCount <= 8) {
-          sizeAdvice = `تورتة 20/20 أو تورتة مدورة مقاس 22 هتكفي الـ ${guestCount} أفراد وزيادة، ومعاها بيتي فور أو كوكيز لذيذ`;
-        } else if (guestCount <= 15) {
-          sizeAdvice = `تورتة 25/25 أو 30/30 هتشرفك قدام الـ ${guestCount} ضيف، وزود جنبها كيلو سواريه أو قطع جاتوه سوبر لوكس للضيافة`;
+      const numericGuests = Number(guestCount) || 0;
+      if (numericGuests > 0) {
+        if (numericGuests <= 8) {
+          sizeAdvice = `تورتة 20/20 أو تورتة مدورة مقاس 22 هتكفي الـ ${numericGuests} أفراد وزيادة، ومعاها بيتي فور أو كوكيز لذيذ`;
+        } else if (numericGuests <= 15) {
+          sizeAdvice = `تورتة 25/25 أو 30/30 هتشرفك قدام الـ ${numericGuests} ضيف، وزود جنبها كيلو سواريه أو قطع جاتوه سوبر لوكس للضيافة`;
         } else {
-          sizeAdvice = `تورتة 40/30 أو 40/40 أو دورين من استوديو التورت الملكي عشان تكفي الـ ${guestCount} فرد بالراحة ومعاها كيلو سواريه`;
+          sizeAdvice = `تورتة 40/30 أو 40/40 أو دورين من استوديو التورت الملكي عشان تكفي الـ ${numericGuests} فرد بالراحة ومعاها كيلو سواريه`;
         }
       }
 
-      if (cakes.length > 0) picks.push(cakes[Math.min(cakes.length - 1, guestCount > 15 ? 3 : 0)]);
+      if (cakes.length > 0) picks.push(cakes[Math.min(cakes.length - 1, numericGuests > 15 ? 3 : 0)]);
       if (cakes.length > 1) picks.push(cakes[Math.min(cakes.length - 1, 2)]);
       if (gateaux.length > 0) picks.push(gateaux[0]);
       if (gateaux.length > 1) picks.push(gateaux[1]);
@@ -7354,7 +8244,7 @@
       ]);
 
       return {
-        replyText: `${header}\n👑 نصيحة الشيف${guestCount > 0 ? ` لـ ${guestCount} أفراد` : ''}: ${sizeAdvice}.\n\nودي أصناف جاهزة وطازجة تقدر تطلبها دلوقتي:\n${lines}\n\nولو حابب تورتة مكتوب عليها الاسم ومصممة على ذوقك افتح «استوديو التورت الملكي» من هنا 👇`,
+        replyText: `${header}\n👑 نصيحة الشيف${numericGuests > 0 ? ` لـ ${numericGuests} أفراد` : ''}: ${sizeAdvice}.\n\nودي أصناف جاهزة وطازجة تقدر تطلبها دلوقتي:\n${lines}\n\nولو حابب تورتة مكتوب عليها الاسم ومصممة على ذوقك افتح «استوديو التورت الملكي» من هنا 👇`,
         suggestedIds: uniq.map(i => i.id),
         showRoyalStudioCta: true
       };
@@ -7362,44 +8252,101 @@
 
     function getInstantAiReply(q) {
       sortRawById();
-      const branchItems = getActiveBranchItems();
-      const activeBranch = getActiveBranchProfile();
-      const drinksEnabled = isDrinksAllowedForBranch();
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      const branchItems = getChefEligibleItems(activeKey);
+      const activeBranch = getActiveBranchProfile(activeKey);
+      const drinksEnabled = isDrinksAllowedForBranch(activeKey);
       const rawText = String(q || '').trim();
       const normalizedDigitsText = normalizeDigits(rawText);
       const norm = normalizeSearchText(normalizedDigitsText);
       const firstName = getCustomerFirstName();
       const nameTag = firstName ? ` يا ${firstName}` : '';
 
-      // 0. السؤال عن المشروبات أو الكافيه (مفعل فقط في فرع مول تن بوينت 18 ومخفي في فرع 26 و 31)
+      // 0. فحص حساب السلة الحالية والإجمالي والتوصيل والخصومات ونقاط الولاء (عند التفعيل) بدقة JS 100%
+      const isCartTotalAsk = (
+        norm.includes('السله') || norm.includes('سلتي') || norm.includes('سلتى') ||
+        norm.includes('فاتورت') || norm.includes('حسابي') || norm.includes('حساب السله') ||
+        norm.includes('إجمالي') || norm.includes('اجمالي') || norm.includes('كم الحساب') ||
+        norm.includes('نقاط') || norm.includes('الولاء') || norm.includes('رصيدي')
+      );
+      if (isCartTotalAsk && typeof computeCartPricingSummary === 'function') {
+        const pricing = computeCartPricingSummary();
+        const subtotal = Number((Number(pricing.subtotal) || 0).toFixed(2));
+        const promoDisc = Number((Number(pricing.promoDiscount) || 0).toFixed(2));
+        const loyaltyDisc = Number((Number(pricing.loyaltyDiscount) || 0).toFixed(2));
+        const deliveryFee = Number((Number(pricing.deliveryFee) || 0).toFixed(2));
+        const grandTotal = Number((Number(pricing.grandTotal) || 0).toFixed(2));
+        const threshold = Number((Number(pricing.threshold) || 250).toFixed(2));
+        const remainForFree = Number(Math.max(0, Number((threshold - subtotal).toFixed(2))).toFixed(2));
+        const cartCount = Array.isArray(cart) ? cart.reduce((s, c) => s + Math.max(0, Number(c.qty) || 0), 0) : 0;
+
+        let loyaltyNote = '';
+        if (STORE_SETTINGS.loyaltyEnabled === true && pricing.loyaltyInfo) {
+          const pts = Math.max(0, Number(pricing.loyaltyInfo.availPts) || 0);
+          const ptsVal = Number((Number(pricing.loyaltyInfo.fullEgpValue) || 0).toFixed(2));
+          loyaltyNote = `\n🎁 نقاط الولاء المتاحة: ${pts} نقطة (بقيمة ${ptsVal} ج.م${loyaltyDisc > 0 ? ` — مخصوم منها ${loyaltyDisc} ج.م حالياً` : ''})`;
+        }
+
+        if (cartCount === 0) {
+          const popItems = padChefSuggestions(
+            getPopularItemsIds().map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
+            branchItems,
+            4,
+            4
+          );
+          return {
+            replyText: `سلتك لسه فاضية${nameTag} 🛒✨\nتقدر تبدأ بإضافة أي صنف من ${activeBranch.name}، والتوصيل بيكون مجاني لو الطلب وصل ${threshold} ج.م.${loyaltyNote}\nدي أشهر ترشيحاتنا دلوقتي:`,
+            suggestedIds: popItems.map(i => i.id)
+          };
+        }
+
+        const feeText = pricing.isPickup
+          ? '0 ج.م (استلام من الفرع)'
+          : (pricing.isFreeByThreshold ? '0 ج.م (توصيل مجاني 🎉)' : (deliveryFee > 0 ? `${deliveryFee} ج.م` : 'يُحدد مع المندوب'));
+        const freeHint = (!pricing.isPickup && !pricing.isFreeByThreshold && remainForFree > 0)
+          ? `\n💡 باقي ${remainForFree} ج.م بس وتاخد توصيل مجاني!`
+          : '';
+        return {
+          replyText: `حساب سلتك الحالية في ${activeBranch.name}${nameTag} (${cartCount} قطعة/صنف) محسوب بالظبط:\n• مجموع الأصناف: ${subtotal} ج.م${promoDisc > 0 ? `\n• خصم الكود (${pricing.appliedPromoCode}): -${promoDisc} ج.م` : ''}${loyaltyDisc > 0 ? `\n• خصم نقاط الولاء: -${loyaltyDisc} ج.م` : ''}\n• التوصيل: ${feeText}\n💰 الإجمالي النهائي: ${grandTotal} ج.م${freeHint}${loyaltyNote}`,
+          suggestedIds: []
+        };
+      }
+
+      // 1. السؤال عن المشروبات أو الكافيه (مفعل فقط في فرع مول تن بوينت 18 ومخفي في فرع 26 و 31)
       const isDrinkAsk = norm.includes('قهو') || norm.includes('مشروب') || norm.includes('كافيه') || norm.includes('عصير') || norm.includes('لاتيه') || norm.includes('شاي') || norm.includes('سموذي') || norm.includes('فرابيه') || norm.includes('موهيتو') || norm.includes('ميلك شيك') || norm.includes('ماتشا') || norm.includes('اسبريسو') || norm.includes('كابتشينو') || norm.includes('موكا') || norm.includes('هوت شوكليت');
       if (isDrinkAsk) {
         if (!drinksEnabled) {
           const popIds = getPopularItemsIds().slice(0, 4);
-          const popItems = popIds.map(id => branchItems.find(i => i.id === id && isItemAvailable(i))).filter(Boolean);
+          const popItems = padChefSuggestions(
+            popIds.map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
+            branchItems,
+            4,
+            4
+          );
           return {
-            replyText: `منورنا${nameTag} في ${activeBranch.name} 💛\n☕ قسم المشروبات والكافيه متاح في فرع مجاورة 18 مول تن بوينت (تقدر تختار «فرع 18 (تن بوينت)» من أعلى الصفحة لتصفح قائمة الكافيه الكاملة).\nأما في ${activeBranch.name} فمتخصصين في أشهى المخبوزات والحلويات والتورت والجاتوه الطازجة يومياً! شوف أحلى اختياراتنا دلوقتي:\n${popItems.map(i => formatAiItemLine(i)).join('\n')}`,
+            replyText: `منورنا${nameTag} في ${activeBranch.name} 💛\n☕ قسم المشروبات والكافيه متاح حصرياً في فرع مجاورة 18 مول تن بوينت (تقدر تختار «فرع 18 (تن بوينت)» من أعلى الصفحة لتصفح قائمة الكافيه الكاملة).\nأما في ${activeBranch.name} فمتخصصين في أشهى المخبوزات والحلويات والتورت والجاتوه الطازجة يومياً! شوف أحلى اختياراتنا دلوقتي:\n${popItems.map(i => formatAiItemLine(i)).join('\n')}`,
             suggestedIds: popItems.map(i => i.id)
           };
         }
         const matchedDrinks = branchItems.filter(item => {
-          if (!isItemAvailable(item) || !isDrinkItem(item)) return false;
+          if (!isDrinkItem(item)) return false;
           const hay = normalizeSearchText(`${item.name} ${item.desc} ${item.category}`);
           return hay.includes(norm) || norm.split(/\s+/).some(w => w.length >= 3 && hay.includes(w));
         }).slice(0, 6);
+        const drinksPool = branchItems.filter(i => isDrinkItem(i));
         const topDrinks = padChefSuggestions(
-          matchedDrinks.length > 0 ? matchedDrinks : branchItems.filter(i => isItemAvailable(i) && isDrinkItem(i)),
-          branchItems.filter(i => isItemAvailable(i) && isDrinkItem(i)),
+          matchedDrinks.length > 0 ? matchedDrinks : drinksPool,
+          drinksPool,
           4,
           6
         );
         return {
-          replyText: `أحلى مزاج في كافيه فرع مول تن بوينت 18${nameTag} ☕✨ شوف ألذ مشروباتنا الطازجة دلوقتي:\n${topDrinks.map(i => formatAiItemLine(i)).join('\n')}\nاضغط (أضف للسلة +) على أي مشروب وهنجهزهولك فوراً!`,
+          replyText: `أحلى مزاج في كافيه فرع مول تن بوينت 18${nameTag} ☕✨ شوف ألذ مشروباتنا الطازجة دلوقتي:\n${topDrinks.map(i => formatAiItemLine(i)).join('\n')}\nاضغط (+ أضف) على أي مشروب وهنجهزهولك فوراً!`,
           suggestedIds: topDrinks.map(i => i.id)
         };
       }
 
-      // 1. استخراج الميزانية بدقة متناهية (يعمل مع "معايا 200 جنيه"، "رشحلي حاجات بـ 350"، "ب350"، إلخ)
+      // 2. استخراج الميزانية بدقة متناهية (يعمل مع "معايا 200 جنيه"، "رشحلي حاجات بـ 350"، "ب350"، إلخ)
       const cleanedForBudget = normalizedDigitsText
         .replace(/\b01[0125]\d{8}\b/g, ' ')
         .replace(/\b\d+\s*\/\s*\d+\b/g, ' ')
@@ -7409,7 +8356,7 @@
       const isBudgetAsk = Boolean(budgetMatch) || norm.includes('ميزانيه') || norm.includes('معايا') || norm.includes('في حدود') || norm.includes('اقل من') || norm.includes('رخيص') || norm.includes('على قد');
       if (isBudgetAsk && !norm.includes('فرد') && !norm.includes('افراد') && !norm.includes('ضيوف')) {
         const budgetVal = budgetMatch ? Number(budgetMatch[1]) : 0;
-        if (budgetVal >= 10) {
+        if (Number.isFinite(budgetVal) && budgetVal >= 10) {
           return buildHappinessBoxSuggestion(budgetVal);
         }
         const b = buildHappinessBoxSuggestion(200);
@@ -7421,11 +8368,10 @@
         };
       }
 
-      // 2. لعشاق الشوكولاتة
+      // 3. لعشاق الشوكولاتة
       const isChocoLoverAsk = norm.includes('عشاق الشوكولا') || norm.includes('شوكولا') || norm.includes('شيكولا') || norm.includes('نوتيلا') || norm.includes('كاكاو') || norm.includes('مولتن') || norm.includes('مولتو');
       if (isChocoLoverAsk) {
         const chocoItems = shuffleChefArray(branchItems.filter(item => {
-          if (!isItemAvailable(item)) return false;
           const hay = normalizeSearchText(`${item.name} ${item.desc} ${item.category}`);
           return hay.includes('شوكولا') || hay.includes('شيكولا') || hay.includes('نوتيلا') || hay.includes('مولتن') || hay.includes('مولتو') || hay.includes('دونات') || hay.includes('كوكيز') || hay.includes('بيتي فور');
         })).slice(0, 6);
@@ -7435,18 +8381,18 @@
           `مفيش أحلى من الشوكولاتة تعدل المزاج${nameTag} 🍫💛 شوف القمر ده من فرن ${activeBranch.name}:`
         ]);
         return {
-          replyText: `${intro}\n${finalChoco.map(i => formatAiItemLine(i)).join('\n')}\nاختار اللي يفتح نفسك واضغط (أضف للسلة +) فوراً!`,
+          replyText: `${intro}\n${finalChoco.map(i => formatAiItemLine(i)).join('\n')}\nاختار اللي يفتح نفسك واضغط (+ أضف) فوراً!`,
           suggestedIds: finalChoco.map(i => i.id)
         };
       }
 
-      // 3. نواعم ومخبوزات للفطار
+      // 4. نواعم ومخبوزات للفطار
       const isBreakfastAsk = norm.includes('فطار') || norm.includes('نواعم') || norm.includes('مخبوزات') || norm.includes('صباح') || norm.includes('كحك') || norm.includes('كعك') || norm.includes('قرص') || norm.includes('بقسماط') || norm.includes('كرواسون') || norm.includes('باتيه');
       if (isBreakfastAsk) {
         const bkCats = ['مخبوزات وفطائر', 'نواعم وكعك وبسكويت', 'بقسماط ومقرمشات'];
         const bkPicked = [];
         bkCats.forEach(c => {
-          const list = shuffleChefArray(branchItems.filter(i => isItemAvailable(i) && i.category === c));
+          const list = shuffleChefArray(branchItems.filter(i => i.category === c));
           if (list[0]) bkPicked.push(list[0]);
           if (list[1]) bkPicked.push(list[1]);
         });
@@ -7461,45 +8407,53 @@
         };
       }
 
-      // 4. استخراج عدد الأفراد / العزومات وتورت وجاتوه المناسبات
+      // 5. استخراج عدد الأفراد / العزومات وتورت وجاتوه المناسبات
       const guestMatch = normalizedDigitsText.match(/(\d{1,3})\s*(فرد|أفراد|افراد|شخص|أشخاص|اشخاص|ضيف|ضيوف|نفر)/i);
       const isOccasion = Boolean(guestMatch) || norm.includes('مناسبه') || norm.includes('عزومه') || norm.includes('عيد ميلاد') || norm.includes('خطوبه') || norm.includes('فرح') || norm.includes('حفله') || norm.includes('ضيوف') || (norm.includes('تورت') && norm.includes('جاتو'));
       if (isOccasion) {
-        const guests = guestMatch ? Math.min(200, Math.max(2, Number(guestMatch[1]))) : 0;
+        const guests = guestMatch ? Math.min(200, Math.max(2, Number(guestMatch[1]) || 0)) : 0;
         return buildOccasionRecommendation(guests);
       }
 
-      // 5. الأكثر مبيعاً
+      // 6. الأكثر مبيعاً
       const isBestSellers = norm.includes('الاكثر') || norm.includes('مبيعا') || norm.includes('تريند') || norm.includes('اشهر') || norm.includes('مميز');
       if (isBestSellers) {
         const popIds = getPopularItemsIds().slice(0, 6);
-        const popItems = popIds.map(id => branchItems.find(i => i.id === id && isItemAvailable(i))).filter(Boolean);
-        const finalPop = popItems.length > 0 ? popItems : branchItems.filter(i => isItemAvailable(i)).slice(0, 5);
+        const popItems = padChefSuggestions(
+          popIds.map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
+          branchItems,
+          4,
+          6
+        );
         const intro = pickRandomChef([
           `دي أكتر حاجات زبايننا بيخطفوها النهاردة في ${activeBranch.name}${nameTag} 🔥👑:`,
           `لو عايز المضمون اللي كل الناس بتشكر فيه${nameTag}.. بص التريندات بتاعتنا النهاردة 🔥✨:`
         ]);
         return {
-          replyText: `${intro}\n${finalPop.map(i => formatAiItemLine(i)).join('\n')}\nاضغط (أضف للسلة +) على أي صنف وهيجيلك طازج فوراً!`,
-          suggestedIds: finalPop.map(i => i.id)
+          replyText: `${intro}\n${popItems.map(i => formatAiItemLine(i)).join('\n')}\nاضغط (+ أضف) على أي صنف وهيجيلك طازج فوراً!`,
+          suggestedIds: popItems.map(i => i.id)
         };
       }
 
-      // 6. بوكسات التوفير والعروض وأكواد الخصم
+      // 7. بوكسات التوفير والعروض وأكواد الخصم
       const isOfferOrBox = norm.includes('عرض') || norm.includes('عروض') || norm.includes('خصم') || norm.includes('خصومات') || norm.includes('بوكس') || norm.includes('توفير') || norm.includes('هدايا') || norm.includes('هديه');
       if (isOfferOrBox) {
         const isBoxFocus = norm.includes('بوكس') || norm.includes('توفير');
-        const boxOrOfferItems = branchItems.filter(i => isItemAvailable(i) && (
+        const boxOrOfferItems = branchItems.filter(i => (
           isBoxFocus ? (isAiBoxItem(i) || i.category === 'عروض وخصومات 🎁' || i.category === 'الحلو') :
-          ((i.oldPrice && Number(i.oldPrice) > Number(i.price)) || String(i.category || '').includes('عروض') || isItemPopular(i))
+          ((Number(i.oldPrice) > Number(i.price)) || String(i.category || '').includes('عروض') || isItemPopular(i))
         ));
         const listToUse = padChefSuggestions(shuffleChefArray(boxOrOfferItems).slice(0, 5), branchItems, 4, 6);
-        const activeBranchSheet = getActiveSheetBranchId();
+        const activeBranchSheet = getActiveSheetBranchId(activeKey);
         const activeOffers = Array.isArray(LIVE_OFFERS)
-          ? LIVE_OFFERS.filter(o => o.active !== false && (!o.branchScope || o.branchScope === 'ALL' || o.branchScope === activeBranchSheet)).slice(0, 3)
+          ? LIVE_OFFERS.filter(o => o && o.active !== false && (!o.branchScope || o.branchScope === 'ALL' || o.branchScope === activeBranchSheet)).slice(0, 3)
           : [];
         const activePromoLines = activeOffers.length > 0
-          ? '\n🎟️ ومعانا كمان أكواد خصم شغالة دلوقتي تكتبها في السلة:\n' + activeOffers.map(o => `• كود (${o.code}): خصم ${o.discountType === 'fixed' ? o.discountValue + ' ج.م' : o.discountValue + '%'}${o.minOrder > 0 ? ' للطلبات من ' + o.minOrder + ' ج.م' : ''}`).join('\n')
+          ? '\n🎟️ ومعانا كمان أكواد خصم شغالة دلوقتي تكتبها في السلة:\n' + activeOffers.map(o => {
+              const discVal = Number(o.discountValue) || 0;
+              const minOrd = Number(o.minOrder) || 0;
+              return `• كود (${o.code}): خصم ${o.discountType === 'fixed' ? discVal + ' ج.م' : discVal + '%'}${minOrd > 0 ? ' للطلبات من ' + minOrd + ' ج.م' : ''}`;
+            }).join('\n')
           : '';
         const boxSuggestion = buildHappinessBoxSuggestion(isBoxFocus ? 250 : 200);
         return {
@@ -7509,7 +8463,7 @@
         };
       }
 
-      // 7. بيانات الفروع الثلاثة والتوصيل والدفع
+      // 8. بيانات الفروع الثلاثة والتوصيل والدفع
       const isBranch = norm.includes('فرع') || norm.includes('فروع') || norm.includes('عنوان') || norm.includes('مكان') || norm.includes('توصيل') || norm.includes('دفع') || norm.includes('فودافون') || norm.includes('انستا') || norm.includes('مواعيد');
       if (isBranch) {
         const b26 = getActiveBranchProfile('b26');
@@ -7518,18 +8472,56 @@
         const rawThresh = STORE_SETTINGS.freeDeliveryThreshold;
         const freeThresh = (rawThresh !== undefined && rawThresh !== null && rawThresh !== '' && !isNaN(Number(rawThresh)) && Number(rawThresh) > 0) ? Number(rawThresh) : 250;
         const rawUnifiedFee = Number(STORE_SETTINGS.unifiedDeliveryFee || 0);
-        const unifiedFee = (Number.isFinite(rawUnifiedFee) && rawUnifiedFee > 0) ? rawUnifiedFee : 0;
+        const unifiedFee = (Number.isFinite(rawUnifiedFee) && rawUnifiedFee > 0) ? Number(rawUnifiedFee.toFixed(2)) : 0;
         const deliveryFeeNote = unifiedFee > 0
           ? `رسوم التوصيل الموحدة: ${unifiedFee} ج.م`
           : 'رسوم التوصيل: تُحدد مع المندوب عند الاستلام';
+        const branchPop = padChefSuggestions(
+          getPopularItemsIds().map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
+          branchItems,
+          4,
+          4
+        );
         return {
           replyText: `تشرفنا في أي وقت في فروعنا الثلاثة بالعاشر من رمضان${nameTag}! 📍\n\n1️⃣ ${b26.BranchName || b26.name}:\n• ${b26.Address || b26.address}\n• 📞 ${b26.Phone || b26.phones} | 📱 كاش: ${b26.VodafoneCash || b26.cash} | 🏦 إنستا باي: ${b26.InstaPay || b26.instapay}\n\n2️⃣ ${b18.BranchName || b18.name} (يشمل الكافيه والمشروبات ☕):\n• ${b18.Address || b18.address}\n• 📞 ${b18.Phone || b18.phones} | 📱 كاش: ${b18.VodafoneCash || b18.cash} | 🏦 إنستا باي: ${b18.InstaPay || b18.instapay}\n\n3️⃣ ${b31.BranchName || b31.name}:\n• ${b31.Address || b31.address}\n• 📞 ${b31.Phone || b31.phones} | 📱 كاش: ${b31.VodafoneCash || b31.cash} | 🏦 إنستا باي: ${b31.InstaPay || b31.instapay}\n\n🛵 ${deliveryFeeNote} — والتوصيل مجاني لأي طلب من ${freeThresh} ج.م وطالع 🎁`,
-          suggestedIds: padChefSuggestions(getPopularItemsIds().map(id => branchItems.find(i => i.id === id && isItemAvailable(i))).filter(Boolean), branchItems, 4, 4).map(i => i.id)
+          suggestedIds: branchPop.map(i => i.id)
         };
       }
 
-      // 8. محرك البحث الذكي في أصناف الفرع النشط فقط (لا يقترح مشروبات خارج فرع 18)
-      const stopWords = ['رشح', 'لي', 'عايز', 'عاوز', 'محتاج', 'افضل', 'احسن', 'في', 'من', 'عندكم', 'بكام', 'سعر', 'اسعار', 'ترشيحات', 'اقترح', 'قسم', 'حاجه', 'حاجة', 'طعم', 'نكهة'];
+      // 9. استخراج وزن أو كمية مطلوبة (ربع كيلو / نص كيلو / كيلو / عدد قطع) لحسابها بدقة JS
+      let requestedWeight = null;
+      let requestedWeightLabel = '';
+      if (norm.includes('ربع كيلو') || norm.includes('ربع كجم') || /(?:\s|^)0\.25(?:\s|$)/.test(normalizedDigitsText)) {
+        requestedWeight = 0.25;
+        requestedWeightLabel = 'ربع كيلو';
+      } else if (norm.includes('كيلو الا ربع') || norm.includes('تلات ارباع') || /(?:\s|^)0\.75(?:\s|$)/.test(normalizedDigitsText)) {
+        requestedWeight = 0.75;
+        requestedWeightLabel = 'كيلو إلا ربع';
+      } else if (norm.includes('كيلو ونص') || norm.includes('كيلو ونصف') || /(?:\s|^)1\.5(?:\s|$)/.test(normalizedDigitsText)) {
+        requestedWeight = 1.5;
+        requestedWeightLabel = 'كيلو ونص';
+      } else if (norm.includes('نص كيلو') || norm.includes('نصف كيلو') || /(?:\s|^)0\.5(?:\s|$)/.test(normalizedDigitsText)) {
+        requestedWeight = 0.5;
+        requestedWeightLabel = 'نص كيلو';
+      } else {
+        const multiKgMatch = normalizedDigitsText.match(/(\d+(?:\.\d+)?)\s*(?:كيلو|كجم)/);
+        if (multiKgMatch) {
+          const parsedKg = Number(multiKgMatch[1]);
+          if (Number.isFinite(parsedKg) && parsedKg > 0 && parsedKg <= 20) {
+            requestedWeight = Number(parsedKg.toFixed(2));
+            requestedWeightLabel = requestedWeight === 1 ? 'كيلو' : `${requestedWeight} كيلو`;
+          }
+        } else if (norm.includes('كيلو')) {
+          requestedWeight = 1;
+          requestedWeightLabel = 'كيلو';
+        }
+      }
+
+      const qtyPrefixMatch = !requestedWeight ? normalizedDigitsText.match(/(?:^|\s)(\d{1,2})(?:\s+(?:قطعه|قطعة|قطع|بوكس|كوب|علبه|علبة|حبه|حبة|من)|\s+)/) : null;
+      const requestedCount = qtyPrefixMatch ? Math.min(50, Math.max(2, Number(qtyPrefixMatch[1]) || 1)) : 1;
+
+      // 10. محرك البحث الذكي في أصناف الفرع النشط فقط (لا يقترح مشروبات خارج فرع 18)
+      const stopWords = ['رشح', 'لي', 'عايز', 'عاوز', 'محتاج', 'افضل', 'احسن', 'في', 'من', 'عندكم', 'بكام', 'سعر', 'اسعار', 'ترشيحات', 'اقترح', 'قسم', 'حاجه', 'حاجة', 'طعم', 'نكهة', 'كيلو', 'ربع', 'نص', 'نصف', 'كم'];
       const keywords = norm
         .replace(/[؟?!.,،]/g, ' ')
         .split(/\s+/)
@@ -7539,7 +8531,6 @@
 
       const scored = [];
       branchItems.forEach(item => {
-        if (!isItemAvailable(item)) return;
         const hayName = normalizeSearchText(item.name);
         const hayCat = normalizeSearchText(item.category);
         const hayDesc = normalizeSearchText(item.desc);
@@ -7562,7 +8553,20 @@
       if (scored.length > 0) {
         scored.sort((a, b) => b.score - a.score);
         const topItems = padChefSuggestions(scored.slice(0, 6).map(s => s.item), branchItems, 4, 6);
-        const lines = topItems.map(i => formatAiItemLine(i)).join('\n');
+        const suggestedWeights = {};
+        const lines = topItems.map(i => {
+          const mode = getItemUnitMode(i);
+          if (mode === 'weight' && requestedWeight) {
+            suggestedWeights[i.id] = requestedWeight;
+            const calcCost = calcChefRequestedUnitCost(i, requestedWeight, true);
+            return `• ${i.name}: ${requestedWeightLabel} = ${calcCost} ج.م (سعر الكيلو ${Number(i.price)} ج.م)`;
+          }
+          if (mode !== 'weight' && requestedCount > 1) {
+            const calcMulti = calcChefRequestedUnitCost(i, requestedCount, false);
+            return `• ${i.name}: ${requestedCount} ${getUnitArabicWord(mode)} = ${calcMulti} ج.م (${Number(i.price)} ج.م للواحدة)`;
+          }
+          return formatAiItemLine(i);
+        }).join('\n');
         const foundIntro = pickRandomChef([
           `اختيارك ذوقه عالي أوي${nameTag}! ✨ بص أحلى حاجات عندنا في ${activeBranch.name} لطلبك دلوقتي:`,
           `من عيوني الاتنين${nameTag} 👨‍🍳💛 جبتلك أحلى ترشيحات طازجة من ${activeBranch.name}:`
@@ -7570,12 +8574,18 @@
         return {
           replyText: `${foundIntro}\n${lines}\nضيف اللي يفتح نفسك للسلة بضغطة واحدة!`,
           suggestedIds: topItems.map(i => i.id),
+          suggestedWeights: Object.keys(suggestedWeights).length > 0 ? suggestedWeights : null,
           showRoyalStudioCta: isCakeQuery
         };
       }
 
       const popularIds = getPopularItemsIds().slice(0, 5);
-      const popItems = popularIds.map(id => branchItems.find(i => i.id === id && isItemAvailable(i))).filter(Boolean);
+      const popItems = padChefSuggestions(
+        popularIds.map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
+        branchItems,
+        4,
+        5
+      );
       return {
         replyText: `منورني${nameTag} 👨‍🍳✨ قولي بس إنت نفسك في إيه (مثلاً: «معايا 200 جنيه»، «عزومة 10 أفراد»، «حاجة بالشوكولاتة»، أو «كرواسون وفطير») وهظبطك فوراً!\nلحد ما تقرر، شوف أحلى أصناف طالعالنا طازجة دلوقتي في ${activeBranch.name}:`,
         suggestedIds: popItems.map(i => i.id)
@@ -7586,18 +8596,22 @@
       const pricing = typeof computeCartPricingSummary === 'function' ? computeCartPricingSummary() : {
         subtotal: 0, totalDiscount: 0, deliveryFee: 0, grandTotal: 0
       };
-      const resolvedDiscount = Number(pricing.totalDiscount !== undefined ? pricing.totalDiscount : (pricing.discount || 0)) || 0;
-      const resolvedTotal = Number(pricing.grandTotal !== undefined ? pricing.grandTotal : (pricing.total || 0)) || 0;
-      const resolvedSubtotal = Number(pricing.subtotal || 0) || 0;
-      const resolvedDeliveryFee = Number(pricing.deliveryFee || 0) || 0;
-      const items = (Array.isArray(cart) ? cart : []).map(c => ({
-        id: c.itemId,
-        name: c.name,
-        qty: c.qty,
-        weightLabel: c.weightLabel || '',
-        unitPrice: Number(c.unitPrice || 0),
-        lineTotal: Number(((Number(c.unitPrice || 0)) * (Number(c.qty || 1))).toFixed(2))
-      }));
+      const resolvedDiscount = Number((Number(pricing.totalDiscount !== undefined ? pricing.totalDiscount : (pricing.discount || 0)) || 0).toFixed(2));
+      const resolvedTotal = Number((Number(pricing.grandTotal !== undefined ? pricing.grandTotal : (pricing.total || 0)) || 0).toFixed(2));
+      const resolvedSubtotal = Number((Number(pricing.subtotal || 0) || 0).toFixed(2));
+      const resolvedDeliveryFee = Number((Number(pricing.deliveryFee || 0) || 0).toFixed(2));
+      const items = (Array.isArray(cart) ? cart : []).map(c => {
+        const uPrice = Number(c.unitPrice) || 0;
+        const qtyNum = Number(c.qty) || 1;
+        return {
+          id: c.itemId,
+          name: c.name,
+          qty: qtyNum,
+          weightLabel: c.weightLabel || '',
+          unitPrice: Number(uPrice.toFixed(2)),
+          lineTotal: Number((uPrice * qtyNum).toFixed(2))
+        };
+      });
       const summaryText = items.length === 0
         ? 'السلة فارغة حالياً'
         : items.map(i => `${i.qty} × ${i.name}${i.weightLabel ? ` (${i.weightLabel})` : ''} = ${i.lineTotal} ج.م`).join(' | ') + ` — الإجمالي: ${resolvedTotal} ج.م`;
@@ -7613,34 +8627,43 @@
     }
 
     function buildChefGeminiPrompt(activeBranchProfile, availItems, cartSummaryObj, customerFirstName) {
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      const safeItems = Array.isArray(availItems) && availItems.length > 0 ? availItems : getChefEligibleItems(activeKey);
       const branchLabel = activeBranchProfile ? activeBranchProfile.name : 'سويت سيتي 1999';
-      const drinksEnabled = isDrinksAllowedForBranch();
+      const drinksEnabled = isDrinksAllowedForBranch(activeKey);
       const customerRef = customerFirstName ? `اسم العميل: ${customerFirstName}. ` : '';
-      const compactMenu = (availItems || []).slice(0, 250).map(it => {
-        const mode = getItemUnitMode(it);
-        const unitAr = mode === 'weight' ? 'بالكيلو (متاح ربع=0.25، نص=0.5، كيلو=1)' : (mode === 'box' ? 'بوكس' : (mode === 'cup' ? 'كوب' : 'قطعة'));
-        return `[#${it.id}] ${it.name} (${it.category}) — ${it.price} ج.م (${unitAr})`;
-      }).join('\n');
+      const compactMenu = safeItems
+        .filter(it => isItemAvailable(it) && getItemBranchFlag(it, activeKey) && (drinksEnabled || !isDrinkItem(it)))
+        .slice(0, 250)
+        .map(it => {
+          const mode = getItemUnitMode(it);
+          const unitAr = mode === 'weight' ? 'بالكيلو (متاح ربع=0.25، نص=0.5، كيلو=1)' : (mode === 'box' ? 'بوكس' : (mode === 'cup' ? 'كوب' : 'قطعة'));
+          return `[#${it.id}] ${it.name} (${it.category}) — ${Number(it.price)} ج.م (${unitAr})`;
+        }).join('\n');
 
       return [
-        `أنت شيف حلواني ومخبز بشري حقيقي وخبير في "حلواني ومخبز سويت سيتي 1999" (الفرع النشط: ${branchLabel}).`,
+        `أنت شيف مخبز وحلواني بشري حقيقي وخبير في "مخبز وحلواني سويت سيتي 1999" (الفرع النشط: ${branchLabel}).`,
         `${customerRef}حالة السلة الحالية للعميل: ${cartSummaryObj.summaryText}.`,
         `التعليمات الإلزامية:`,
         `1) تحدث كإنسان مصري حقيقي ودود ولبق باللهجة المصرية الدافئة، واستخدم عبارات ترحيبية دافئة طبيعية مثل: "أهلاً بيك يا فندم"، "من عيوني"، "عندنا النهاردة حاجة طازة لسه طالعة من الفرن".`,
         `2) احسب الميزانية بدقة متناهية (شاملة أوزان الربع كيلو 0.25 والنص كيلو 0.5 للأصناف بالوزن أو القطع والبوكسات) دون أي خطأ حسابي أو تجاوز للميزانية المطلوبة.`,
-        `3) رشح للعميل 4 إلى 6 أصناف متنوعة وحقيقية من منيو الفرع النشط أدناه فقط (ولا ترشح مشروبات كافيه إلا إذا كانت ضمن قائمة هذا الفرع${drinksEnabled ? ' — الكافيه متاح هنا' : ' — الكافيه غير متاح بهذا الفرع'}).`,
+        `3) رشح للعميل 4 إلى 6 أصناف متنوعة وحقيقية من منيو الفرع النشط أدناه فقط بالاسم والسعر الحرفي (ولا ترشح مشروبات كافيه إلا إذا كانت ضمن قائمة هذا الفرع${drinksEnabled ? ' — الكافيه متاح هنا' : ' — الكافيه غير متاح بهذا الفرع'}).`,
         `4) أرجع الرد بصيغة JSON صالحة أو نص عربي واضح يحتوي على { "reply": "...", "suggestedIds": [id1, id2, ...], "suggestedWeights": { "id": 0.5 } } لتظهر أزرار الإضافة الفورية للسلة أسفل كلامك مباشرة.`,
         `\nمنيو الأصناف المتاحة في ${branchLabel}:\n${compactMenu}`
       ].join('\n');
     }
 
     function extractSuggestedIdsFromAiReply(replyText, serverIds, branchItems, fallbackLocal) {
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      const drinksEnabled = isDrinksAllowedForBranch(activeKey);
+      const safeBranchItems = (Array.isArray(branchItems) ? branchItems : getChefEligibleItems(activeKey))
+        .filter(i => i && isItemAvailable(i) && getItemBranchFlag(i, activeKey) && (drinksEnabled || !isDrinkItem(i)));
       const validIds = [];
       const seen = new Set();
       const pushIfValid = (rawId) => {
         const numId = Number(rawId);
         if (!Number.isFinite(numId) || seen.has(numId)) return;
-        const found = branchItems.find(i => Number(i.id) === numId && isItemAvailable(i));
+        const found = safeBranchItems.find(i => Number(i.id) === numId);
         if (found) {
           seen.add(numId);
           validIds.push(numId);
@@ -7653,9 +8676,8 @@
 
       if (validIds.length < 4 && replyText) {
         const normReply = normalizeSearchText(replyText);
-        branchItems.forEach(item => {
+        safeBranchItems.forEach(item => {
           if (validIds.length >= 6) return;
-          if (!isItemAvailable(item)) return;
           const normName = normalizeSearchText(item.name);
           if (normName.length >= 3 && normReply.includes(normName)) {
             pushIfValid(item.id);
@@ -7668,8 +8690,8 @@
       }
 
       const padded = padChefSuggestions(
-        validIds.map(id => branchItems.find(i => i.id === id)).filter(Boolean),
-        branchItems,
+        validIds.map(id => safeBranchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
+        safeBranchItems,
         4,
         6
       );
@@ -7758,11 +8780,13 @@
         }
       }
       document.getElementById('ordersModal')?.classList.remove('hidden');
+      syncModalBodyScrollLock();
       scPushModalHistory('ordersModal');
     }
 
     function closeOrdersModal() {
       document.getElementById('ordersModal')?.classList.add('hidden');
+      syncModalBodyScrollLock();
       scPopModalHistoryOnUiClose();
     }
 
@@ -7770,7 +8794,7 @@
       const shareUrl = window.location.href;
       const activeBranch = getActiveBranchProfile();
       const shareTitle = `منيو ${activeBranch ? activeBranch.name : 'سويت سيتي 1999'}`;
-      const shareText = `تصفح منيو حلواني ومخبز سويت سيتي 1999 واطلب أونلاين الآن 🎂✨`;
+      const shareText = `تصفح منيو مخبز وحلواني سويت سيتي 1999 واطلب أونلاين الآن 🎂✨`;
       const fallbackCopyShare = () => {
         copyTextSafely(
           shareUrl,
@@ -7880,15 +8904,21 @@
       const tr = RCS_CONFIG.tiers.find(x => x.id === RCS_STATE.tier) || RCS_CONFIG.tiers[0];
       const sp = RCS_CONFIG.sponges.find(x => x.id === RCS_STATE.sponge) || RCS_CONFIG.sponges[0];
       const ct = RCS_CONFIG.coatings.find(x => x.id === RCS_STATE.coating) || RCS_CONFIG.coatings[0];
-      const fillSum = RCS_STATE.fillings.reduce((acc, fid) => {
+      const fillSum = (Array.isArray(RCS_STATE.fillings) ? RCS_STATE.fillings : []).reduce((acc, fid) => {
         const f = RCS_CONFIG.fillings.find(x => x.id === fid);
-        return acc + (f ? f.price : 0);
+        return acc + (f ? (Number(f.price) || 0) : 0);
       }, 0);
-      const extraSum = RCS_STATE.extras.reduce((acc, eid) => {
+      const extraSum = (Array.isArray(RCS_STATE.extras) ? RCS_STATE.extras : []).reduce((acc, eid) => {
         const e = RCS_CONFIG.extras.find(x => x.id === eid);
-        return acc + (e ? e.price : 0);
+        return acc + (e ? (Number(e.price) || 0) : 0);
       }, 0);
-      return Number((sz.price + tr.price + sp.price + fillSum + ct.price + extraSum).toFixed(2));
+      const total = (Number(sz?.price) || 0)
+        + (Number(tr?.price) || 0)
+        + (Number(sp?.price) || 0)
+        + fillSum
+        + (Number(ct?.price) || 0)
+        + extraSum;
+      return Math.max(0, Number(total.toFixed(2)) || 0);
     }
 
     function renderRoyalCake3DPreview() {
@@ -8163,6 +9193,7 @@
       renderRoyalCakeStudioUI();
       const modal = document.getElementById('royalCakeStudioModal');
       if (modal) modal.classList.remove('hidden');
+      if (typeof syncModalBodyScrollLock === 'function') syncModalBodyScrollLock();
       const bodyScroll = document.getElementById('rcsBodyScroll');
       if (bodyScroll) bodyScroll.scrollTop = 0;
       if (typeof window.setActiveBottomTab === 'function') {
@@ -8174,6 +9205,7 @@
     function closeRoyalCakeStudio() {
       const modal = document.getElementById('royalCakeStudioModal');
       if (modal) modal.classList.add('hidden');
+      if (typeof syncModalBodyScrollLock === 'function') syncModalBodyScrollLock();
       if (typeof window.setActiveBottomTab === 'function') {
         window.setActiveBottomTab('menu');
       }
@@ -8294,22 +9326,13 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      const thankYouModal = document.getElementById('thankYouModal');
-      const cartModal = document.getElementById('cartModal');
-      const ordersModal = document.getElementById('ordersModal');
-      const aiModal = document.getElementById('aiModal');
-      const royalModal = document.getElementById('royalCakeStudioModal');
-      const promoModal = document.getElementById('promoOfferModal');
-      if (thankYouModal && !thankYouModal.classList.contains('hidden')) closeThankYouModal();
-      if (cartModal && !cartModal.classList.contains('hidden')) closeCartModal();
-      if (ordersModal && !ordersModal.classList.contains('hidden')) closeOrdersModal();
-      if (aiModal && !aiModal.classList.contains('hidden')) closeAiModal();
-      if (royalModal && !royalModal.classList.contains('hidden')) closeRoyalCakeStudio();
-      if (promoModal && !promoModal.classList.contains('hidden')) closePromoOfferModal();
+      if (typeof scCloseTopmostOpenModal === 'function') {
+        scCloseTopmostOpenModal();
+      }
     });
 
     document.addEventListener('DOMContentLoaded', function () {
-      setActiveBranch(window.CURRENT_BRANCH || 'b26', { silent: true, animate: false });
+      setActiveBranch(window.CURRENT_BRANCH || 'b26', { silent: true, animate: false, skipMenuRender: true });
     });
 
     function applyLiveAdminSyncPayload(payload) {
@@ -8415,12 +9438,12 @@
       } catch (e) {}
     });
 
-    initApp();
-    setActiveBranch(window.CURRENT_BRANCH || 'b26', { silent: true, animate: false });
+    setActiveBranch(window.CURRENT_BRANCH || 'b26', { silent: true, animate: false, skipMenuRender: true });
+    initApp(0, { skipBranchSync: true });
     syncFromGoogleSheet(false);
 
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible' && (Date.now() - _scLastSyncTime > 2000)) {
+      if (document.visibilityState === 'visible' && (Date.now() - _scLastSyncTime > 60000)) {
         syncFromGoogleSheet(false);
       }
     });
@@ -8452,6 +9475,29 @@
         } catch (e) {}
       }
 
+      function sanitizeRestoredCartItem(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const key = String(raw.key || '').trim();
+        const name = String(raw.name || '').trim();
+        if (!key || !name) return null;
+        const qty = Math.max(0, Math.round(Number(raw.qty) || 0));
+        const unitPrice = Number(raw.unitPrice);
+        if (!Number.isFinite(qty) || qty <= 0 || !Number.isFinite(unitPrice) || unitPrice < 0) return null;
+        const weightFactorNum = Number(raw.weightFactor);
+        const weightFactor = (Number.isFinite(weightFactorNum) && weightFactorNum > 0) ? weightFactorNum : 1;
+        const baseKiloNum = Number(raw.baseKiloPrice);
+        const baseKiloPrice = (Number.isFinite(baseKiloNum) && baseKiloNum >= 0) ? baseKiloNum : unitPrice;
+        return {
+          ...raw,
+          key,
+          name,
+          qty,
+          unitPrice: Number(unitPrice.toFixed(2)) || 0,
+          baseKiloPrice: Number(baseKiloPrice.toFixed(2)) || 0,
+          weightFactor
+        };
+      }
+
       function restoreCartFromLocalStorage() {
         try {
           if (typeof cart !== 'undefined' && Array.isArray(cart) && cart.length === 0) {
@@ -8459,10 +9505,16 @@
             if (saved) {
               const parsed = JSON.parse(saved);
               if (Array.isArray(parsed) && parsed.length > 0) {
-                cart.push(...parsed);
-                if (typeof updateCartBadge === 'function') updateCartBadge();
-                if (typeof window.reconcileCartWithMenu === 'function') window.reconcileCartWithMenu();
-                if (typeof window.refreshAllVisibleCardControls === 'function') window.refreshAllVisibleCardControls();
+                const sanitized = parsed.map(sanitizeRestoredCartItem).filter(Boolean);
+                if (sanitized.length > 0) {
+                  cart.push(...sanitized);
+                  if (sanitized.length !== parsed.length) syncCartToLocalStorage();
+                  if (typeof updateCartBadge === 'function') updateCartBadge();
+                  if (typeof window.reconcileCartWithMenu === 'function') window.reconcileCartWithMenu();
+                  if (typeof window.refreshAllVisibleCardControls === 'function') window.refreshAllVisibleCardControls();
+                } else {
+                  localStorage.removeItem(CART_STORAGE_KEY);
+                }
               }
             }
           }
@@ -8660,7 +9712,7 @@
   </script>
   <script id="scSpaTabsScript">
     (function initSpaTabsNavigation() {
-      const BASE_TAB_BTN_CLS = 'py-2.5 px-3 rounded-[14px] text-xs sm:text-sm flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]';
+      const BASE_TAB_BTN_CLS = 'h-[44px] min-h-[44px] py-2 px-2.5 rounded-[14px] text-[11.5px] sm:text-[13px] leading-none whitespace-nowrap flex flex-row items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.97]';
       const ACTIVE_TAB_CLS = BASE_TAB_BTN_CLS + ' bg-[#D4AF37] text-[#0F0F0F] font-bold shadow-lg border border-[#D4AF37]';
       const INACTIVE_TAB_CLS = BASE_TAB_BTN_CLS + ' bg-[#141414] text-[#D4AF37] border border-[#D4AF37]/40 hover:border-[#D4AF37] font-bold';
       let activeBottomTab = 'menu';
@@ -8808,12 +9860,14 @@
         if (safariArrowHint) safariArrowHint.classList.toggle('hidden', !isNativeSafari);
         if (copyBtn) copyBtn.innerHTML = '<span>📋 نسخ رابط المنيو</span>';
         modal.classList.remove('hidden');
+        if (typeof window.syncModalBodyScrollLock === 'function') window.syncModalBodyScrollLock();
         if (typeof window.scPushModalHistory === 'function') window.scPushModalHistory('scIosInstallModal');
       };
 
       window.scCloseIosInstallModal = function () {
         const modal = document.getElementById('scIosInstallModal');
         if (modal) modal.classList.add('hidden');
+        if (typeof window.syncModalBodyScrollLock === 'function') window.syncModalBodyScrollLock();
         if (typeof window.scPopModalHistoryOnUiClose === 'function') window.scPopModalHistoryOnUiClose();
       };
 
@@ -8842,12 +9896,6 @@
           onCopyFail();
         }
       };
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          window.scCloseIosInstallModal();
-        }
-      });
 
       function scInitIosInstallVisibility() {
         if ((window.__scDeferredInstallPrompt || scPwaDeferredPrompt || scIsIosDevice()) && !scIsStandalonePwa()) {
