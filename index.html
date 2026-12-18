@@ -1293,32 +1293,41 @@
       pointer-events: none;
     }
     @keyframes scChefWaveBar {
-      0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+      0%, 100% { transform: scaleY(0.28); opacity: 0.6; }
       50% { transform: scaleY(1); opacity: 1; }
     }
     .sc-chef-waves {
-      display: none;
-      align-items: center;
-      gap: 2px;
-      height: 11px;
-      flex-shrink: 0;
-    }
-    .sc-chef-waves.is-speaking {
       display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+      flex-shrink: 0;
     }
     .sc-chef-waves > span {
       display: block;
-      width: 2px;
+      width: 2.5px;
       height: 100%;
       border-radius: 9999px;
       background: linear-gradient(180deg, #F5D76E 0%, #D4AF37 100%);
-      transform-origin: center bottom;
-      animation: scChefWaveBar 0.72s ease-in-out infinite;
+      transform-origin: center center;
+      transform: scaleY(0.28);
+      opacity: 0.48;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
-    .sc-chef-waves > span:nth-child(2) { animation-delay: 0.14s; }
-    .sc-chef-waves > span:nth-child(3) { animation-delay: 0.28s; }
+    .sc-chef-waves > span:nth-child(2),
+    .sc-chef-waves > span:nth-child(4) { transform: scaleY(0.42); }
+    .sc-chef-waves > span:nth-child(3) { transform: scaleY(0.55); }
+    .sc-chef-waves.is-speaking > span {
+      opacity: 1;
+      animation: scChefWaveBar 0.68s ease-in-out infinite;
+    }
+    .sc-chef-waves.is-speaking > span:nth-child(1) { animation-duration: 0.64s; animation-delay: 0s; }
+    .sc-chef-waves.is-speaking > span:nth-child(2) { animation-duration: 0.72s; animation-delay: 0.12s; }
+    .sc-chef-waves.is-speaking > span:nth-child(3) { animation-duration: 0.58s; animation-delay: 0.24s; }
+    .sc-chef-waves.is-speaking > span:nth-child(4) { animation-duration: 0.76s; animation-delay: 0.1s; }
+    .sc-chef-waves.is-speaking > span:nth-child(5) { animation-duration: 0.66s; animation-delay: 0.2s; }
     @media (prefers-reduced-motion: reduce) {
-      .sc-chef-waves > span { animation: none; transform: scaleY(0.8); }
+      .sc-chef-waves.is-speaking > span { animation: none; transform: scaleY(0.8); }
     }
 
     /* =====================================================================
@@ -2066,6 +2075,12 @@
           </div>
 
           <div id="deliveryAddressSection" class="space-y-1">
+            <div class="min-w-0">
+              <select id="custZone" onchange="handleZoneChange()" aria-label="اختر المنطقة السكنية للتوصيل" class="w-full h-[38px] py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#D4AF37]/35 text-[16px] font-bold text-white outline-none focus:border-[#D4AF37]">
+                <option value="">-- اختر المنطقة السكنية للتوصيل * --</option>
+              </select>
+              <p id="errCustZone" class="sc-field-err-msg hidden"></p>
+            </div>
             <div class="flex items-center gap-1">
               <input id="custAddress" type="text" oninput="clearCheckoutFieldError('custAddress')" placeholder="العنوان بالتفصيل (الحي، الشارع، العمارة) *" class="flex-1 min-w-0 h-[38px] py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#D4AF37]/35 text-[16px] text-white outline-none focus:border-[#D4AF37]" />
               <button type="button" onclick="detectGPS()" id="gpsBtn" aria-label="تحديد موقعي للدليفري (GPS)" class="h-[38px] max-w-[136px] py-1.5 px-2.5 rounded-xl border border-dashed border-[#D4AF37]/70 bg-[#272011] text-[#D4AF37] text-[10.5px] font-black flex items-center justify-center gap-1 hover:bg-[#322915] transition cursor-pointer shrink-0">
@@ -2222,42 +2237,43 @@
     </div>
   </div>
 
-  <!-- نافذة شيف سويت الذكي (واجهة مدمجة فاخرة لشاشة الموبايل الواحدة) -->
-  <div id="aiModal" ontouchstart="unlockChefAudioPlayback()" onclick="if(event.target===this) closeAiModal()" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2 sm:p-3">
-    <div class="card-surface w-full max-w-md max-h-[94dvh] rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 border-2 border-[#D4AF37] bg-[#0F0F0F] flex flex-col gap-2 shadow-2xl overflow-hidden">
-      <div class="h-[54px] flex items-center justify-between gap-2 pb-1.5 border-b border-[#D4AF37]/25 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+  <!-- نافذة شيف سويت الذكي (شاشة واحدة مدمجة بلا تمرير 100dvh) -->
+  <div id="aiModal" ontouchstart="unlockChefAudioPlayback()" onclick="if(event.target===this) closeAiModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-1.5 sm:p-3">
+    <div class="card-surface w-full max-w-md h-[min(96dvh,680px)] rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 border-2 border-[#D4AF37] bg-[#0F0F0F] flex flex-col justify-between gap-2 shadow-[0_20px_55px_rgba(0,0,0,0.92)] overflow-hidden">
+      <div class="h-[48px] flex items-center justify-between gap-1.5 pb-1.5 border-b border-[#D4AF37]/25 shrink-0">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
           <span class="sc-chef-avatar-wrap">
-            <svg viewBox="0 0 64 64" class="w-[38px] h-[38px] rounded-full block shadow-[0_2px_10px_rgba(212,175,55,0.3)]" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-[36px] h-[36px] rounded-full block shadow-[0_2px_10px_rgba(212,175,55,0.3)]" aria-hidden="true">
               <use href="#scRoyalChefEmblem"/>
             </svg>
             <span class="sc-chef-status-dot" aria-hidden="true"></span>
           </span>
           <div class="min-w-0 flex-1 text-right">
-            <h3 class="text-sm font-black text-[#D4AF37] whitespace-nowrap truncate leading-tight">شيف سويت سيتي</h3>
-            <div class="flex items-center gap-1.5 min-w-0 mt-0.5">
-              <span id="aiChefHeaderStatusText" class="text-[10px] text-stone-300 whitespace-nowrap truncate leading-tight">متصل • جاهز لمساعدتك</span>
-              <span id="aiChefVoiceWaves" class="sc-chef-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <h3 class="text-[13px] font-black text-[#D4AF37] whitespace-nowrap truncate leading-tight">شيف سويت سيتي</h3>
+              <span id="aiChefVoiceWaves" class="sc-chef-waves" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
             </div>
+            <span id="aiChefHeaderStatusText" class="block text-[10px] text-stone-300 whitespace-nowrap truncate leading-tight mt-0.5">متصل • جاهز لمساعدتك</span>
           </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          <button type="button" id="aiAutoSpeakBtn" onclick="toggleAiAutoSpeak()" title="تفعيل أو إيقاف القراءة الصوتية لردود الشيف" class="h-8 px-2 rounded-lg bg-[#241c0d] border border-[#D4AF37]/75 text-[#D4AF37] text-[11px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">🔊 صوت</button>
-          <button type="button" onclick="resetAiChat()" title="محادثة جديدة" class="h-8 px-2 rounded-lg bg-[#161616] hover:bg-[#222222] border border-[#D4AF37]/45 text-[#D4AF37] text-[11px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">🔄 جديد</button>
+          <button type="button" id="aiHistoryToggleBtn" onclick="toggleAiHistoryView()" title="عرض سجل المحادثة" class="h-8 px-2 rounded-lg bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/45 text-[#f3d266] text-[10.5px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">📜 السجل</button>
+          <button type="button" id="aiAutoSpeakBtn" onclick="toggleAiAutoSpeak()" title="تفعيل أو إيقاف القراءة الصوتية لردود الشيف" class="h-8 px-2 rounded-lg bg-[#241c0d] border border-[#D4AF37]/75 text-[#D4AF37] text-[10.5px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">🔊 صوت</button>
+          <button type="button" onclick="resetAiChat()" title="محادثة جديدة" class="h-8 px-2 rounded-lg bg-[#161616] hover:bg-[#222222] border border-[#D4AF37]/45 text-[#D4AF37] text-[10.5px] font-bold flex items-center justify-center whitespace-nowrap cursor-pointer transition active:scale-95">🔄</button>
           <button type="button" onclick="closeAiModal()" aria-label="إغلاق شيف سويت سيتي" class="w-8 h-8 rounded-lg bg-[#161616] hover:bg-[#252525] border border-white/15 text-stone-200 text-sm font-bold flex items-center justify-center cursor-pointer transition active:scale-95">×</button>
         </div>
       </div>
 
-      <div class="h-[34px] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-        <button type="button" onclick="sendAiPrompt('🎁 رشحلي بوكسات توفير')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🎁 بوكسات توفير</button>
-        <button type="button" onclick="sendAiPrompt('🎂 تورت وجاتوه للمناسبات')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🎂 تورت وجاتوه</button>
-        <button type="button" onclick="sendAiPrompt('🥐 نواعم ومخبوزات للفطار')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🥐 نواعم ومخبوزات للفطار</button>
-        <button type="button" onclick="sendAiPrompt('🔥 عروض اليوم')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🔥 عروض اليوم</button>
-        <button type="button" onclick="sendAiPrompt('💰 معايا 200 جنيه')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">💰 معايا 200 جنيه</button>
-        <button type="button" onclick="sendAiPrompt('🍫 لعشاق الشوكولاتة')" class="h-7 px-3 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/55 text-[#f3d266] text-xs font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🍫 لعشاق الشوكولاتة</button>
+      <div class="h-[32px] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button type="button" onclick="sendAiPrompt('🎁 رشحلي بوكسات توفير')" class="h-7 px-2.5 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#f3d266] text-[11px] font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🎁 بوكسات توفير</button>
+        <button type="button" onclick="sendAiPrompt('🎂 تورت وجاتوه للمناسبات')" class="h-7 px-2.5 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#f3d266] text-[11px] font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🎂 تورت وجاتوه</button>
+        <button type="button" onclick="sendAiPrompt('🥐 نواعم ومخبوزات للفطار')" class="h-7 px-2.5 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#f3d266] text-[11px] font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🥐 مخبوزات وفطار</button>
+        <button type="button" onclick="sendAiPrompt('🔥 عروض اليوم')" class="h-7 px-2.5 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#f3d266] text-[11px] font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🔥 عروض اليوم</button>
+        <button type="button" onclick="sendAiPrompt('💰 معايا 200 جنيه')" class="h-7 px-2.5 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#f3d266] text-[11px] font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">💰 معايا 200 جنيه</button>
+        <button type="button" onclick="sendAiPrompt('🍫 لعشاق الشوكولاتة')" class="h-7 px-2.5 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#f3d266] text-[11px] font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🍫 شوكولاتة</button>
       </div>
 
-      <div id="aiMessagesBox" class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-2 pr-0.5"></div>
+      <div id="aiMessagesBox" class="flex-1 min-h-0 flex flex-col justify-center overflow-hidden"></div>
 
       <div class="flex items-center gap-1.5 shrink-0 p-1 rounded-2xl bg-[#161616] border border-[#D4AF37]/60 focus-within:border-[#D4AF37]">
         <button type="button" id="aiVoiceMicBtn" onclick="toggleAiVoiceInput()" title="تحدث بصوتك مع شيف سويت" class="w-9 h-9 rounded-full bg-[#0F0F0F] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#D4AF37] text-sm flex items-center justify-center cursor-pointer shrink-0 transition active:scale-95">🎤</button>
@@ -2575,7 +2591,8 @@
     // ============================================================================
     const FACTORY_RAW = [
       { id: 1, name: "دوناتس كبير غني بالشوكولاتة", category: "الحلو", price: 30, unitType: "piece", by_weight: false, desc: "دوناتس طازج هش ومغطى بطبقة غنية من الشوكولاتة الفاخرة (يباع بالقطعة)", emoji: "🍩", badge: "الأكثر طلباً", popular: true, available: true, branch_26: true, branch_18: true, branch_31: true },
-      { id: 17, name: "كرواسون", category: "مخبوزات وفطائر", price: 180, unitType: "weight", by_weight: true, desc: "مخبوز طازج يومياً", emoji: "🥐", badge: "الأكثر طلباً", popular: true, available: true, branch_26: true, branch_18: true, branch_31: true },
+      { id: 17, name: "كرواسون", category: "مخبوزات وفطائر", price: 25, unitType: "piece", by_weight: false, desc: "كرواسون زبدة طازج يومياً (يباع بالقطعة)", emoji: "🥐", badge: "الأكثر طلباً", popular: true, available: true, branch_26: true, branch_18: true, branch_31: true },
+      { id: 157, name: "ميني كرواسون", category: "مخبوزات وفطائر", price: 170, unitType: "weight", by_weight: true, desc: "ميني كرواسون هش طازج يومياً بالزبدة", emoji: "🥐", badge: "الأكثر طلباً", popular: true, available: true, branch_26: true, branch_18: true, branch_31: true },
       { id: 36, name: "بيتي فور", category: "نواعم وكعك وبسكويت", price: 240, unitType: "weight", by_weight: true, desc: "مخبوز طازج يومياً", emoji: "🍪", badge: "الأكثر طلباً", popular: true, available: true, branch_26: true, branch_18: true, branch_31: true },
       { id: 52, name: "تورتة 20/20", category: "التورت", price: 300, unitType: "piece", by_weight: false, desc: "تورتة مستطيلة مقاس 20×20 طازجة بتزيين فاخر", emoji: "🎂", badge: "الأكثر طلباً", popular: true, available: true, branch_26: true, branch_18: true, branch_31: true },
       { id: 148, name: "قطعة جاتوه سوبر لوكس", category: "الجاتوه والمخبوزات الحلوة", price: 30, unitType: "piece", by_weight: false, desc: "قطعة جاتوه سوبر لوكس فاخرة", emoji: "🍰", badge: "الأكثر طلباً", popular: true, available: true, branch_26: true, branch_18: true, branch_31: true },
@@ -2586,9 +2603,68 @@
     window.__scMenuLoaded = false;
     window.__scMenuLoadFailed = false;
 
+    function applyMenuProductPatches(itemsList) {
+      if (!Array.isArray(itemsList)) return [];
+      let hasMiniCroissant = false;
+      let maxId = 156;
+      const patched = itemsList.map(orig => {
+        if (!orig || typeof orig !== 'object') return orig;
+        const item = { ...orig };
+        const idNum = Number(item.id !== undefined ? item.id : item.ID) || 0;
+        if (idNum > maxId) maxId = idNum;
+        const rawName = String(item.name || item.Name || '').trim();
+        const isMini = rawName.includes('ميني كرواسون');
+        if (idNum === 17 && !isMini) {
+          item.id = 17;
+          item.name = rawName || 'كرواسون';
+          item.category = String(item.category || 'مخبوزات وفطائر').trim();
+          item.price = 25;
+          item.unitType = 'piece';
+          item.by_weight = false;
+          if (!item.desc || String(item.desc).includes('بالكيلو') || String(item.desc).trim() === 'مخبوز طازج يومياً') {
+            item.desc = 'كرواسون زبدة طازج يومياً (يباع بالقطعة)';
+          }
+          if (Number(item.oldPrice) > 100) {
+            delete item.oldPrice;
+          }
+        } else if (isMini) {
+          hasMiniCroissant = true;
+          item.category = String(item.category || 'مخبوزات وفطائر').trim();
+          item.unitType = 'weight';
+          item.by_weight = true;
+          if (!(Number(item.price) > 0)) item.price = 170;
+        }
+        return item;
+      });
+
+      if (!hasMiniCroissant) {
+        const miniId = Math.max(157, maxId + 1);
+        patched.push({
+          id: miniId,
+          name: 'ميني كرواسون',
+          category: 'مخبوزات وفطائر',
+          price: 170,
+          unitType: 'weight',
+          by_weight: true,
+          desc: 'ميني كرواسون هش طازج يومياً بالزبدة',
+          emoji: '🥐',
+          badge: 'الأكثر طلباً',
+          popular: true,
+          available: true,
+          branch_26: true,
+          branch_18: true,
+          branch_31: true,
+          Branch_26: true,
+          Branch_18: true,
+          Branch_31: true
+        });
+      }
+      return patched;
+    }
+
     function setItems(nextItems) {
       if (!Array.isArray(nextItems)) return;
-      RAW = nextItems.slice();
+      RAW = applyMenuProductPatches(nextItems);
       sortRawById();
       window.__scMenuLoaded = RAW.length > 0;
       if (RAW.length > 0) window.__scMenuLoadFailed = false;
@@ -2891,7 +2967,7 @@
     function getActiveBranchItems() {
       if (!Array.isArray(RAW)) return [];
       const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
-      return RAW.filter(item => getItemBranchFlag(item, activeKey));
+      return RAW.filter(item => isItemAvailable(item) && getItemBranchFlag(item, activeKey));
     }
 
     function applyRemoteBranches(remoteBranches) {
@@ -3173,10 +3249,23 @@
     let cart = [];
     let deliveryMethod = 'delivery';
     let paymentMethod = 'cash';
-    let selectedZoneIndex = 0;
+    let selectedZoneIndex = -1;
     let gpsCoords = '';
     let lastInvoiceText = '';
     let toastTimer = null;
+
+    const WEIGHT_ROUNDING_MODE = 'exact'; // 'exact' | 'round_line_total'
+
+    function calcWeightLineTotal(pricePerKg, weightKg) {
+      const p = Number(pricePerKg);
+      const w = Number(weightKg);
+      if (!Number.isFinite(p) || p <= 0 || !Number.isFinite(w) || w <= 0) return 0;
+      const raw = p * w;
+      if (WEIGHT_ROUNDING_MODE === 'round_line_total') {
+        return Math.round(raw);
+      }
+      return Number(raw.toFixed(2));
+    }
 
     function showToast(msg, isError) {
       const el = document.getElementById('scToast');
@@ -3204,10 +3293,11 @@
       if (str === null || str === undefined) return '';
       return normalizeDigits(str)
         .toLowerCase()
-        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
         .replace(/[أإآٱ]/g, 'ا')
         .replace(/ة/g, 'ه')
         .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
         .trim();
     }
 
@@ -3743,15 +3833,15 @@
         const clearPromoEl = document.getElementById('clearPromoBtn');
         if (clearPromoEl) clearPromoEl.classList.add('hidden');
       }
-      if (typeof reconcileCartWithMenu === 'function') {
-        reconcileCartWithMenu();
-      }
+      const reconcileRes = typeof reconcileCartWithMenu === 'function' ? reconcileCartWithMenu() : null;
       if (typeof renderCart === 'function') {
         renderCart();
       }
 
       if (!opts.silent) {
-        if (key === 'b18') {
+        if (reconcileRes && Array.isArray(reconcileRes.removedNames) && reconcileRes.removedNames.length > 0) {
+          showToast('⚠️ تم التحويل إلى ' + branchName + ' وحذف أصناف حصرية غير متاحة بهذا الفرع من السلة (' + reconcileRes.removedNames.join('، ') + ') وإعادة حساب الإجمالي.', true);
+        } else if (key === 'b18') {
           showToast('☕ تم تفعيل قائمة المشروبات والكافيه الخاصة بفرع مول تن بوينت 18', false);
         } else {
           showToast('✨ تم التحويل إلى ' + branchName + ' • كاش: ' + pureCash + ' • إنستا باي: ' + pureInstapay, false);
@@ -3968,6 +4058,10 @@
     }
 
     function normalizeUnitType(rawUnit, category, id, name, byWeight) {
+      const nameStr = String(name || '').trim();
+      const idNum = Number(id) || 0;
+      if (nameStr.includes('ميني كرواسون')) return 'weight';
+      if (idNum === 17) return 'piece';
       if (byWeight === true || String(byWeight).trim().toLowerCase() === 'true') return 'weight';
       const u = String(rawUnit || '').trim().toLowerCase();
       if (u === 'weight' || u === 'بالكيلو' || u === 'كيلو' || u === 'وزن') return 'weight';
@@ -3978,7 +4072,7 @@
         if (DRINK_CATEGORIES.includes(String(category || '').trim())) return 'cup';
         return 'piece';
       }
-      if (id === 1 || id === 2 || (name && String(name).includes('دوناتس'))) return 'piece';
+      if (idNum === 1 || idNum === 2 || nameStr.includes('دوناتس')) return 'piece';
       if (DRINK_CATEGORIES.includes(String(category || '').trim())) return 'cup';
       return 'piece';
     }
@@ -4870,7 +4964,7 @@
 
     function getCardActiveWeight(item) {
       const w = selectedWeights[item.id];
-      return (w && w > 0) ? w : 0.25;
+      return (w && w > 0) ? w : 1;
     }
 
     function getItemCartKeyForCard(item) {
@@ -4889,7 +4983,7 @@
     }
 
     function selectCardWeight(itemId, weight) {
-      selectedWeights[itemId] = Math.max(0.05, Math.round((Number(weight) || 0.25) * 1000) / 1000);
+      selectedWeights[itemId] = Math.max(0.05, Math.round((Number(weight) || 1) * 1000) / 1000);
       updateSingleProductCard(itemId);
       updateSpotlightCardControl(itemId);
     }
@@ -4928,7 +5022,7 @@
           cart[idx].qty = (Number(cart[idx].qty) || 0) + stepDelta;
         } else if (mode === 'weight') {
           const w = getCardActiveWeight(item);
-          const exactPrice = Math.round(itemBasePrice * w);
+          const exactPrice = calcWeightLineTotal(itemBasePrice, w);
           cart.push({
             key,
             itemId: item.id,
@@ -4991,9 +5085,16 @@
       const activeW = isWeight ? getCardActiveWeight(item) : 1;
       const basePrice = Number(item.price) || 0;
       const baseOldPrice = Number(item.oldPrice) || 0;
-      const displayPrice = isWeight ? Math.round(basePrice * activeW) : Number(basePrice.toFixed(2));
+      const displayPrice = isWeight ? calcWeightLineTotal(basePrice, activeW) : Number(basePrice.toFixed(2));
       const hasDiscount = baseOldPrice > basePrice && baseOldPrice > 0;
-      const displayOldPrice = isWeight ? Math.round(baseOldPrice * activeW) : Number(baseOldPrice.toFixed(2));
+      const displayOldPrice = isWeight ? calcWeightLineTotal(baseOldPrice, activeW) : Number(baseOldPrice.toFixed(2));
+      const weightUnitTag = isWeight
+        ? (Math.abs(activeW - 1) < 0.001
+            ? 'ج.م / كيلو'
+            : (Math.abs(activeW - 0.5) < 0.001
+                ? 'ج.م / نص كيلو'
+                : (Math.abs(activeW - 0.25) < 0.001 ? 'ج.م / ربع كيلو' : `ج.م / ${activeW} كجم`)))
+        : 'ج.م';
 
       const weightPillsHtml = isWeight ? `
         <div class="sc-weight-row grid grid-cols-3 gap-1.5 w-full" aria-label="اختيار الوزن">
@@ -5012,7 +5113,7 @@
         <div class="sc-card-bottom-row">
           <div class="sc-card-price-block">
             ${hasDiscount ? `<del class="sc-old-price-strike">${displayOldPrice} ج.م</del>` : ''}
-            <span class="text-[12.5px] sm:text-[13px] font-black text-[#e5c158] leading-[1.2] whitespace-nowrap">${displayPrice} <span class="text-[9.5px] font-extrabold">ج.م</span></span>
+            <span class="text-[12.5px] sm:text-[13px] font-black text-[#e5c158] leading-[1.2] whitespace-nowrap">${displayPrice} <span class="text-[9.5px] font-extrabold">${weightUnitTag}</span></span>
           </div>
           ${buildCardActionControlHtml(item, unavailable, false)}
         </div>
@@ -5101,17 +5202,23 @@
 
     function getSpotlightPriceHtml(item) {
       const mode = getItemUnitMode(item);
-      const activeW = mode === 'weight' ? getCardActiveWeight(item) : 1;
+      const isWeight = mode === 'weight';
+      const activeW = isWeight ? getCardActiveWeight(item) : 1;
       const basePrice = Number(item.price) || 0;
       const baseOldPrice = Number(item.oldPrice) || 0;
-      const priceDisplay = mode === 'weight' ? Math.round(basePrice * activeW) : Number(basePrice.toFixed(2));
+      const priceDisplay = isWeight ? calcWeightLineTotal(basePrice, activeW) : Number(basePrice.toFixed(2));
       const hasDiscount = baseOldPrice > basePrice && baseOldPrice > 0;
-      const oldPriceDisplay = mode === 'weight' ? Math.round(baseOldPrice * activeW) : Number(baseOldPrice.toFixed(2));
+      const oldPriceDisplay = isWeight ? calcWeightLineTotal(baseOldPrice, activeW) : Number(baseOldPrice.toFixed(2));
+      const unitTag = isWeight
+        ? (Math.abs(activeW - 1) < 0.001
+            ? 'ج.م / كيلو'
+            : (Math.abs(activeW - 0.5) < 0.001 ? 'ج.م / نص' : (Math.abs(activeW - 0.25) < 0.001 ? 'ج.م / ربع' : 'ج.م')))
+        : 'ج.م';
 
       return `
         <div class="sc-card-price-block">
           ${hasDiscount ? `<del class="sc-old-price-strike">${oldPriceDisplay} ج.م</del>` : ''}
-          <span class="text-[12.5px] sm:text-[13px] font-black text-[#D4AF37] leading-[1.2] whitespace-nowrap">${priceDisplay} <span class="text-[9.5px] font-extrabold">ج.م</span></span>
+          <span class="text-[12.5px] sm:text-[13px] font-black text-[#D4AF37] leading-[1.2] whitespace-nowrap">${priceDisplay} <span class="text-[9.5px] font-extrabold">${unitTag}</span></span>
         </div>
       `;
     }
@@ -5128,7 +5235,7 @@
       sec.style.display = 'block';
       const sig = items.map(i => {
         const mode = getItemUnitMode(i);
-        const priceDisplay = mode === 'weight' ? Math.round((Number(i.price) || 0) * getCardActiveWeight(i)) : i.price;
+        const priceDisplay = mode === 'weight' ? calcWeightLineTotal(i.price, getCardActiveWeight(i)) : Number(Number(i.price || 0).toFixed(2));
         return `${i.id}:${priceDisplay}:${i.oldPrice || 0}:${i.img || ''}:${isItemAvailable(i) ? 1 : 0}`;
       }).join('|');
       if (track.dataset.spotlightSig === sig && track.children.length === items.length) {
@@ -5409,7 +5516,7 @@
       }
 
       const key = `${item.id}_${w}`;
-      const exactPrice = Math.round(itemBasePrice * w);
+      const exactPrice = calcWeightLineTotal(itemBasePrice, w);
       const existing = cart.find(c => c.key === key);
       if (existing) {
         existing.qty = (Number(existing.qty) || 0) + 1;
@@ -5457,13 +5564,26 @@
       return Number.isFinite(n) && n > 0 ? n : 0;
     }
 
+    function getCartItemLineTotal(c) {
+      if (!c || typeof c !== 'object') return 0;
+      const safeQty = safeMoneyNum(c.qty);
+      if (safeQty <= 0) return 0;
+      const safeUnitPrice = safeMoneyNum(c.unitPrice);
+      const safeWeightFactor = safeMoneyNum(c.weightFactor) || 1;
+      const safeBaseKilo = safeMoneyNum(c.baseKiloPrice);
+      if (c.unitMode === 'weight' && safeBaseKilo > 0) {
+        return calcWeightLineTotal(safeBaseKilo, Number((safeWeightFactor * safeQty).toFixed(4)));
+      }
+      return Number((safeUnitPrice * safeQty).toFixed(2)) || 0;
+    }
+
     function getCartPartsBreakdown() {
       let regularItemsSubtotal = 0;
       let customCakeSubtotal = 0;
       if (Array.isArray(cart)) {
         cart.forEach(c => {
           if (!c) return;
-          const lineTotal = Number((safeMoneyNum(c.unitPrice) * safeMoneyNum(c.qty)).toFixed(2)) || 0;
+          const lineTotal = getCartItemLineTotal(c);
           const keyStr = String(c.key || '');
           const isCustomCake = Boolean(c.isCustomCake || keyStr.startsWith('CUSTOM_CAKE_'));
           if (isCustomCake) customCakeSubtotal += lineTotal;
@@ -5523,11 +5643,14 @@
       } catch (e) {}
     }
 
-    function reconcileCartWithMenu() {
-      if (!Array.isArray(cart) || cart.length === 0 || !Array.isArray(RAW) || RAW.length === 0) return;
+    function reconcileCartWithMenu(options) {
+      const opts = options || {};
+      if (!Array.isArray(cart) || cart.length === 0 || !Array.isArray(RAW) || RAW.length === 0) {
+        return { hasChanges: false, removedNames: [], priceUpdatedNames: [] };
+      }
       const activeKey = typeof resolveBranchKey === 'function' ? resolveBranchKey(window.CURRENT_BRANCH) : window.CURRENT_BRANCH;
       const removedNames = [];
-      let pricesUpdated = false;
+      const priceUpdatedNames = [];
       const kept = [];
 
       cart.forEach(c => {
@@ -5538,10 +5661,31 @@
         c.weightFactor = (Number(c.weightFactor) > 0 && Number.isFinite(Number(c.weightFactor))) ? Number(c.weightFactor) : 1;
         c.unitPrice = Math.max(0, Number(c.unitPrice) || 0);
         c.baseKiloPrice = Math.max(0, Number(c.baseKiloPrice) || c.unitPrice);
-        if (keyStr.startsWith('CUSTOM_CAKE_') || idStr.startsWith('BOX-')) {
+
+        if (keyStr.startsWith('CUSTOM_CAKE_')) {
           kept.push(c);
           return;
         }
+
+        if (idStr.startsWith('BOX-')) {
+          if (c.branchKey && resolveBranchKey(c.branchKey) !== activeKey) {
+            removedNames.push(c.name || 'تشكيلة الشيف');
+            return;
+          }
+          if (Array.isArray(c.itemIds) && c.itemIds.length > 0) {
+            const hasUnavailablePart = c.itemIds.some(partId => {
+              const partItem = RAW.find(i => Number(i.id) === Number(partId));
+              return !partItem || !isItemAvailable(partItem) || !getItemBranchFlag(partItem, activeKey) || (!isDrinksAllowedForBranch(activeKey) && isDrinkItem(partItem));
+            });
+            if (hasUnavailablePart) {
+              removedNames.push(c.name || 'تشكيلة الشيف');
+              return;
+            }
+          }
+          kept.push(c);
+          return;
+        }
+
         const liveItem = RAW.find(i => Number(i.id) === Number(c.itemId));
         if (!liveItem) {
           removedNames.push(c.name || ('صنف #' + c.itemId));
@@ -5554,35 +5698,54 @@
           removedNames.push(c.name || liveItem.name);
           return;
         }
+        const liveMode = getItemUnitMode(liveItem);
+        if (c.unitMode !== liveMode) {
+          c.unitMode = liveMode;
+          c.unitType = liveMode;
+          c.weightFactor = 1;
+          c.weightLabel = getUnitArabicWord(liveMode);
+          c.key = `${liveItem.id}_${liveMode}`;
+          priceUpdatedNames.push(liveItem.name || c.name);
+        }
         const livePrice = Number(liveItem.price);
         if (Number.isFinite(livePrice) && livePrice > 0) {
           const expectedUnitPrice = c.unitMode === 'weight'
-            ? Math.round(livePrice * c.weightFactor)
+            ? calcWeightLineTotal(livePrice, c.weightFactor)
             : Number(livePrice.toFixed(2));
           if (livePrice !== Number(c.baseKiloPrice) || expectedUnitPrice !== Number(c.unitPrice)) {
             c.baseKiloPrice = livePrice;
             c.unitPrice = expectedUnitPrice;
-            pricesUpdated = true;
+            if (!priceUpdatedNames.includes(liveItem.name || c.name)) {
+              priceUpdatedNames.push(liveItem.name || c.name);
+            }
           }
+        }
+        if (liveItem.name && String(liveItem.name).trim() && liveItem.name !== c.name) {
+          c.name = String(liveItem.name).trim();
         }
         kept.push(c);
       });
 
-      if (removedNames.length > 0 || pricesUpdated) {
+      const hasChanges = removedNames.length > 0 || priceUpdatedNames.length > 0;
+      if (hasChanges) {
         cart.length = 0;
         kept.forEach(item => cart.push(item));
         updateCartBadge();
         persistCartToStorage();
+        if (typeof refreshAllVisibleCardControls === 'function') refreshAllVisibleCardControls();
         const cartModalEl = document.getElementById('cartModal');
         if (cartModalEl && !cartModalEl.classList.contains('hidden')) {
           renderCart();
         }
-        if (removedNames.length > 0) {
-          showToast('⚠️ تم حذف أصناف غير متوفرة حالياً بهذا الفرع من السلة: ' + removedNames.join('، '), true);
-        } else if (pricesUpdated) {
-          showToast('🔄 تم تحديث أسعار بعض الأصناف في السلة وفق أحدث أسعار المنيو', false);
+        if (!opts.silentToast) {
+          if (removedNames.length > 0) {
+            showToast('⚠️ تم حذف أصناف غير متوفرة حالياً بهذا الفرع من السلة: ' + removedNames.join('، '), true);
+          } else if (priceUpdatedNames.length > 0) {
+            showToast('🔄 تم تحديث أسعار بعض الأصناف في السلة وفق أحدث أسعار المنيو: ' + priceUpdatedNames.join('، '), false);
+          }
         }
       }
+      return { hasChanges, removedNames, priceUpdatedNames };
     }
 
     let _scClearCartTimer = null;
@@ -5637,10 +5800,16 @@
 
     function saveCustomerInfoToLocal() {
       try {
+        const zones = typeof getDeliveryZonesList === 'function' ? getDeliveryZonesList() : [];
+        const selZone = (Number.isInteger(Number(selectedZoneIndex)) && Number(selectedZoneIndex) >= 0 && Number(selectedZoneIndex) < zones.length)
+          ? zones[Number(selectedZoneIndex)]
+          : null;
         const info = {
           name: document.getElementById('custName') ? document.getElementById('custName').value : '',
           phone: document.getElementById('custPhone') ? normalizeDigits(document.getElementById('custPhone').value) : '',
-          neighborhood: '',
+          zoneIndex: selZone ? Number(selectedZoneIndex) : -1,
+          zoneId: selZone ? String(selZone.id || '') : '',
+          neighborhood: selZone ? String(selZone.name || '') : '',
           address: document.getElementById('custAddress') ? document.getElementById('custAddress').value : ''
         };
         localStorage.setItem('sc26_customer_info_v1', JSON.stringify(info));
@@ -5660,11 +5829,27 @@
         };
         setFieldSafely('custName', info.name);
         setFieldSafely('custPhone', info.phone);
-        const combinedAddress = [info.neighborhood, info.address]
-          .map(part => String(part || '').trim())
-          .filter(Boolean)
-          .join(' - ');
-        setFieldSafely('custAddress', combinedAddress);
+        setFieldSafely('custAddress', info.address || info.neighborhood || '');
+
+        const zones = typeof getDeliveryZonesList === 'function' ? getDeliveryZonesList() : [];
+        if (zones.length > 0) {
+          let resolvedIdx = -1;
+          if (info.zoneId) {
+            resolvedIdx = zones.findIndex(z => z && String(z.id || '') === String(info.zoneId));
+          }
+          if (resolvedIdx === -1 && info.neighborhood) {
+            resolvedIdx = zones.findIndex(z => z && String(z.name || '').trim() === String(info.neighborhood).trim());
+          }
+          if (resolvedIdx === -1 && info.zoneIndex !== undefined && info.zoneIndex !== null && info.zoneIndex !== '') {
+            const parsedIdx = Number(info.zoneIndex);
+            if (Number.isInteger(parsedIdx) && parsedIdx >= 0 && parsedIdx < zones.length) {
+              resolvedIdx = parsedIdx;
+            }
+          }
+          if (resolvedIdx >= 0) {
+            selectedZoneIndex = resolvedIdx;
+          }
+        }
       } catch (e) {}
     }
 
@@ -5705,12 +5890,18 @@
       return (paramUrl || API_URL || isolatedUrl || STORE_SETTINGS.webhookUrl || GOOGLE_SHEETS_CONFIG.scriptUrl || SCRIPT_URL || '').trim();
     }
 
-    function normalizeCustEgyptPhone(raw) {
-      let digits = normalizeDigits(String(raw || '')).replace(/[^0-9]/g, '');
-      if (digits.startsWith('0020') && digits.length === 14) digits = '0' + digits.slice(4);
-      else if (digits.startsWith('20') && digits.length === 12) digits = '0' + digits.slice(2);
-      else if (/^(10|11|12|15)\d{8}$/.test(digits)) digits = '0' + digits;
+    function normalizeEgyptPhone(raw) {
+      let digits = normalizeDigits(String(raw === null || raw === undefined ? '' : raw)).replace(/[^0-9]/g, '');
+      if (/^0020(1[0125]\d{8})$/.test(digits)) digits = '0' + digits.slice(4);
+      else if (/^0020(01[0125]\d{8})$/.test(digits)) digits = digits.slice(4);
+      else if (/^20(1[0125]\d{8})$/.test(digits)) digits = '0' + digits.slice(2);
+      else if (/^20(01[0125]\d{8})$/.test(digits)) digits = digits.slice(2);
+      else if (/^(1[0125]\d{8})$/.test(digits)) digits = '0' + digits;
       return digits;
+    }
+
+    function normalizeCustEgyptPhone(raw) {
+      return normalizeEgyptPhone(raw);
     }
 
     function computePromoDiscount(subtotal) {
@@ -6134,7 +6325,7 @@
     }
 
     function scheduleLoyaltyCheck(rawVal) {
-      const phone = normalizeCustEgyptPhone(rawVal);
+      const phone = normalizeEgyptPhone(rawVal);
       if (_loyaltyDebounceTimer) clearTimeout(_loyaltyDebounceTimer);
       if (!/^01[0125]\d{8}$/.test(phone)) {
         if (LOYALTY_STATE.phone || LOYALTY_STATE.checkedOnce || LOYALTY_STATE.errorMsg) {
@@ -6160,7 +6351,7 @@
 
     function handleManualLoyaltyLookup() {
       const phoneEl = document.getElementById('custPhone');
-      const phone = normalizeCustEgyptPhone(phoneEl ? phoneEl.value : '');
+      const phone = normalizeEgyptPhone(phoneEl ? phoneEl.value : '');
       if (!/^01[0125]\d{8}$/.test(phone)) {
         if (typeof showCheckoutFieldError === 'function') {
           showCheckoutFieldError('custPhone', 'أدخل رقم موبايل مصري صحيح (11 رقم يبدأ بـ 010/011/012/015) للاستعلام عن نقاطك');
@@ -6174,7 +6365,7 @@
     }
 
     async function checkCustomerLoyalty(phone, isManual) {
-      const cleanPhone = normalizeCustEgyptPhone(phone);
+      const cleanPhone = normalizeEgyptPhone(phone);
       if (!/^01[0125]\d{8}$/.test(cleanPhone)) return;
       const apiUrl = getCloudApiUrl();
       if (!apiUrl || !apiUrl.startsWith('https://script.google.com/')) {
@@ -6329,7 +6520,7 @@
       if (pts <= 0) return { ok: true, deductedPoints: 0 };
       return sendKeepaliveServerPost({
         action: 'deductRedeemedPoints',
-        phone: normalizeCustEgyptPhone(phone),
+        phone: normalizeEgyptPhone(phone),
         usedPoints: pts
       });
     }
@@ -6355,7 +6546,7 @@
       }
       const phoneEl = document.getElementById('custPhone');
       if (phoneEl && phoneEl.value) {
-        const p = normalizeCustEgyptPhone(phoneEl.value);
+        const p = normalizeEgyptPhone(phoneEl.value);
         if (/^01[0125]\d{8}$/.test(p)) checkCustomerLoyalty(p);
       }
     }
@@ -6378,17 +6569,77 @@
       scPopModalHistoryOnUiClose();
     }
 
+    function getDeliveryZonesList() {
+      const rawZones = (Array.isArray(STORE_SETTINGS.deliveryZones) && STORE_SETTINGS.deliveryZones.length > 0)
+        ? STORE_SETTINGS.deliveryZones
+        : DEFAULT_10TH_RAMADAN_ZONES;
+      return rawZones.filter(z => z && String(z.name || '').trim().length > 0);
+    }
+
+    function getSelectedDeliveryZone() {
+      const zones = getDeliveryZonesList();
+      if (!zones.length) return null;
+      const idx = Number(selectedZoneIndex);
+      if (Number.isInteger(idx) && idx >= 0 && idx < zones.length) {
+        return zones[idx];
+      }
+      return null;
+    }
+
     function getEffectiveZoneFee() {
+      const selectedZone = getSelectedDeliveryZone();
+      if (selectedZone) {
+        const zFee = Number(selectedZone.fee);
+        if (Number.isFinite(zFee) && zFee >= 0) return Number(zFee.toFixed(2));
+      }
+      const zones = getDeliveryZonesList();
+      if (zones.length > 0) return 0;
       const unified = Number(STORE_SETTINGS.unifiedDeliveryFee || 0);
-      return (Number.isFinite(unified) && unified > 0) ? unified : 0;
+      return (Number.isFinite(unified) && unified > 0) ? Number(unified.toFixed(2)) : 0;
     }
 
     function renderZonesDropdown() {
       const sel = document.getElementById('custZone');
       if (!sel) return;
+      const zones = getDeliveryZonesList();
+      const prevVal = String(sel.value || '').trim();
+      sel.innerHTML = '';
+
+      const placeholderOpt = document.createElement('option');
+      placeholderOpt.value = '';
+      placeholderOpt.textContent = '-- اختر المنطقة السكنية للتوصيل * --';
+      sel.appendChild(placeholderOpt);
+
+      zones.forEach((z, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        const feeNum = Number(z.fee);
+        const feeTxt = (Number.isFinite(feeNum) && feeNum > 0) ? (feeNum + ' ج.م') : 'مجاناً';
+        opt.textContent = `${z.name} (${feeTxt})`;
+        sel.appendChild(opt);
+      });
+
+      const currIdx = Number(selectedZoneIndex);
+      if (Number.isInteger(currIdx) && currIdx >= 0 && currIdx < zones.length) {
+        sel.value = String(currIdx);
+      } else if (prevVal !== '' && !isNaN(Number(prevVal)) && Number(prevVal) >= 0 && Number(prevVal) < zones.length) {
+        selectedZoneIndex = Number(prevVal);
+        sel.value = prevVal;
+      } else {
+        selectedZoneIndex = -1;
+        sel.value = '';
+      }
     }
 
     function handleZoneChange() {
+      const sel = document.getElementById('custZone');
+      if (sel) {
+        const valStr = String(sel.value || '').trim();
+        selectedZoneIndex = (valStr !== '' && !isNaN(Number(valStr))) ? Number(valStr) : -1;
+        if (selectedZoneIndex >= 0 && typeof clearCheckoutFieldError === 'function') {
+          clearCheckoutFieldError('custZone');
+        }
+      }
       saveCustomerInfoToLocal();
       renderCart();
     }
@@ -6410,6 +6661,7 @@
         if (addrSec) addrSec.classList.add('hidden');
         if (pickSec) pickSec.classList.remove('hidden');
         if (typeof clearCheckoutFieldError === 'function') {
+          clearCheckoutFieldError('custZone');
           clearCheckoutFieldError('custAddress');
         }
       }
@@ -6426,7 +6678,7 @@
         if (inCartIds.has(Number(item.id))) return false;
         const p = Number(item.price) || 0;
         const mode = getItemUnitMode(item);
-        const effectiveUnitPrice = mode === 'weight' ? Math.round(p * 0.25) : p;
+        const effectiveUnitPrice = mode === 'weight' ? calcWeightLineTotal(p, 0.25) : p;
         return effectiveUnitPrice > 0 && effectiveUnitPrice <= 95;
       });
       const preferred = available.filter(i => preferredRegex.test(`${i.category || ''} ${i.name || ''}`));
@@ -6454,7 +6706,7 @@
       wrap.classList.remove('hidden');
       list.innerHTML = suggestions.map(item => {
         const mode = getItemUnitMode(item);
-        const unitPrice = mode === 'weight' ? Math.round((Number(item.price) || 0) * 0.25) : Number(item.price);
+        const unitPrice = mode === 'weight' ? calcWeightLineTotal(Number(item.price) || 0, 0.25) : Number(Number(item.price || 0).toFixed(2));
         const unitHint = mode === 'weight' ? 'ربع كيلو' : getUnitArabicWord(mode);
         const safeName = escapeHtml(item.name);
         const safeEmoji = escapeHtml(item.emoji || '✨');
@@ -6504,7 +6756,7 @@
       } else {
         const w = 0.25;
         const key = `${item.id}_${w}`;
-        const exactPrice = Math.round(basePrice * w);
+        const exactPrice = calcWeightLineTotal(basePrice, w);
         const existing = cart.find(c => c.key === key);
         if (existing) {
           existing.qty = (Number(existing.qty) || 0) + 1;
@@ -6566,8 +6818,10 @@
       const parsedThresh = (rawThresh !== undefined && rawThresh !== null && rawThresh !== '' && !isNaN(Number(rawThresh))) ? Number(rawThresh) : 250;
       const threshold = parsedThresh > 0 ? parsedThresh : 250;
 
-      const rawFee = Number(STORE_SETTINGS.unifiedDeliveryFee || 0);
-      const fee = (Number.isFinite(rawFee) && rawFee > 0) ? rawFee : 0;
+      const zones = getDeliveryZonesList();
+      const hasZonesLoaded = zones.length > 0;
+      const selectedZone = getSelectedDeliveryZone();
+      const fee = getEffectiveZoneFee();
 
       const isPickup = deliveryMethod === 'pickup';
       const isFreeByThreshold = !isPickup && subtotal >= threshold;
@@ -6576,7 +6830,9 @@
         ? '0 ج.م'
         : (isFreeByThreshold
             ? '0 ج.م (توصيل مجاني)'
-            : (fee > 0 ? (fee + ' ج.م') : 'يُحدد مع المندوب عند الاستلام'));
+            : (selectedZone && fee > 0
+                ? (fee + ' ج.م')
+                : (hasZonesLoaded ? 'اختر المنطقة السكنية' : (fee > 0 ? (fee + ' ج.م') : '0 ج.م'))));
 
       const promoDiscount = Math.max(0, Number(computePromoDiscount(subtotal)) || 0);
       const appliedPromoCode = (promoDiscount > 0 && APPLIED_PROMO) ? APPLIED_PROMO.code : '';
@@ -6591,6 +6847,8 @@
         parts,
         subtotal,
         threshold,
+        hasZonesLoaded,
+        selectedZone,
         unifiedFee: fee,
         deliveryFee,
         deliveryDisplayText,
@@ -6610,7 +6868,7 @@
     function renderCart() {
       const container = document.getElementById('cartItemsContainer');
       const pricing = computeCartPricingSummary();
-      const { subtotal, threshold, unifiedFee, deliveryFee, deliveryDisplayText } = pricing;
+      const { subtotal, threshold, unifiedFee, deliveryFee, deliveryDisplayText, hasZonesLoaded, selectedZone } = pricing;
       const pct = (pricing.isPickup || pricing.isFreeByThreshold)
         ? 100
         : Math.min(100, Math.round((subtotal / threshold) * 100));
@@ -6627,10 +6885,14 @@
           freeTextEl.textContent = '🎉 مبروك! توصيل مجاني (0 ج.م) لتجاوز ' + threshold + ' ج.م!';
         } else {
           const remainingForFree = Math.max(0, Number((threshold - subtotal).toFixed(2)) || 0);
-          if (unifiedFee > 0) {
+          if (selectedZone && unifiedFee > 0) {
+            freeTextEl.textContent = `🛵 التوصيل (${selectedZone.name}): ${unifiedFee} ج.م — أضف بـ ${remainingForFree} ج.م للتوصيل المجاني!`;
+          } else if (hasZonesLoaded) {
+            freeTextEl.textContent = `🛵 اختر المنطقة السكنية لحساب التوصيل (مجاني من ${threshold} ج.م)`;
+          } else if (unifiedFee > 0) {
             freeTextEl.textContent = `🛵 التوصيل: ${unifiedFee} ج.م — أضف بـ ${remainingForFree} ج.م للتوصيل المجاني!`;
           } else {
-            freeTextEl.textContent = `🛵 التوصيل: يُحدد مع المندوب عند الاستلام (مجاني من ${threshold} ج.م)`;
+            freeTextEl.textContent = `🛵 توصيل مجاني للطلبات من ${threshold} ج.م!`;
           }
         }
       }
@@ -6647,7 +6909,7 @@
             const safeWeightFactor = Math.max(0, Number(c.weightFactor) || 1);
             const safeWeightLabel = escapeHtml(formatQuantityArabic(safeWeightFactor * safeQty, 'weight'));
             const safeKey = escapeHtml(c.key);
-            const lineSum = Number((safeUnitPrice * safeQty).toFixed(2)) || 0;
+            const lineSum = getCartItemLineTotal(c);
             const customDetailsHtml = c.customDetails
               ? `<div class="text-[9.5px] text-stone-300/90 mt-0.5 leading-snug whitespace-normal break-words">${escapeHtml(c.customDetails)}</div>`
               : '';
@@ -6818,6 +7080,7 @@
     const CHECKOUT_ERR_MAP = {
       custName: 'errCustName',
       custPhone: 'errCustPhone',
+      custZone: 'errCustZone',
       custAddress: 'errCustAddress'
     };
 
@@ -6877,7 +7140,7 @@
       }
     }
 
-    function submitOrderWhatsApp() {
+    async function submitOrderWhatsApp() {
       if (isSubmittingOrder) return;
       const submitBtn = document.getElementById('cartSubmitBtn');
       const submitIcon = document.getElementById('cartSubmitIcon');
@@ -6899,12 +7162,17 @@
           showToast('⚠️ السلة فارغة! أضف أصنافك أولاً.', true);
           return;
         }
+
         const name = sanitizeText(document.getElementById('custName')?.value || '');
-        let phone = normalizeDigits(sanitizeText(document.getElementById('custPhone')?.value || '')).replace(/[^0-9]/g, '');
-        if (phone.startsWith('0020') && phone.length === 14) phone = '0' + phone.slice(4);
-        else if (phone.startsWith('20') && phone.length === 12) phone = '0' + phone.slice(2);
-        else if (/^(10|11|12|15)\d{8}$/.test(phone)) phone = '0' + phone;
+        const phone = normalizeEgyptPhone(sanitizeText(document.getElementById('custPhone')?.value || ''));
         const addr = sanitizeText(document.getElementById('custAddress')?.value || '');
+        const zoneSelEl = document.getElementById('custZone');
+        if (zoneSelEl && deliveryMethod === 'delivery') {
+          const selVal = String(zoneSelEl.value || '').trim();
+          selectedZoneIndex = (selVal !== '' && !isNaN(Number(selVal))) ? Number(selVal) : -1;
+        }
+
+        const preCheckPricing = computeCartPricingSummary();
 
         let firstInvalidId = '';
         if (!name || name.length < 2) {
@@ -6916,6 +7184,10 @@
           if (!firstInvalidId) firstInvalidId = 'custPhone';
         }
         if (deliveryMethod === 'delivery') {
+          if (preCheckPricing.hasZonesLoaded && (!preCheckPricing.selectedZone || (!preCheckPricing.isFreeByThreshold && preCheckPricing.deliveryFee <= 0))) {
+            showCheckoutFieldError('custZone', 'اختر المنطقة السكنية لحساب رسوم التوصيل المطلوبة');
+            if (!firstInvalidId) firstInvalidId = 'custZone';
+          }
           if (!addr || addr.length < 4) {
             showCheckoutFieldError('custAddress', 'اكتب عنوانك بالتفصيل (الحي، المجاورة، الشارع، العمارة)');
             if (!firstInvalidId) firstInvalidId = 'custAddress';
@@ -6933,12 +7205,52 @@
 
         isSubmittingOrder = true;
         if (submitBtn) submitBtn.disabled = true;
-        if (submitIcon) submitIcon.textContent = '⚡';
-        if (submitText) submitText.textContent = 'جاري فتح واتساب...';
+        if (submitIcon) submitIcon.textContent = '⏳';
+        if (submitText) submitText.textContent = 'جاري التحقق من الأسعار وحفظ الطلب...';
 
         saveCustomerInfoToLocal();
 
+        // مطابقة حية قبل إرسال الطلب مباشرة مع أحدث بيانات Products (بواسطة id)
+        if ((Date.now() - (_scLastSyncTime || 0)) > 10000 && typeof syncFromGoogleSheet === 'function' && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+          try {
+            await syncFromGoogleSheet(false);
+          } catch (e) {}
+        }
+
+        const verifyRes = typeof reconcileCartWithMenu === 'function'
+          ? reconcileCartWithMenu({ silentToast: true })
+          : { hasChanges: false, removedNames: [], priceUpdatedNames: [] };
+
+        if (verifyRes.hasChanges || cart.length === 0) {
+          renderCart();
+          const reasons = [];
+          if (verifyRes.removedNames && verifyRes.removedNames.length > 0) {
+            reasons.push('تم حذف أصناف غير متوفرة أو خارج نطاق الفرع: ' + verifyRes.removedNames.join('، '));
+          }
+          if (verifyRes.priceUpdatedNames && verifyRes.priceUpdatedNames.length > 0) {
+            reasons.push('تم تحديث أسعار: ' + verifyRes.priceUpdatedNames.join('، '));
+          }
+          const alertMsg = reasons.length > 0
+            ? ('⚠️ تم تحديث الفاتورة وفق أحدث بيانات المنيو (' + reasons.join(' | ') + ') — راجع السلة ثم أعد التأكيد.')
+            : '⚠️ السلة أصبحت فارغة بعد مراجعة التوفر بالفرع الحالي.';
+          const cartErr = document.getElementById('errCartEmpty');
+          if (cartErr) {
+            cartErr.textContent = alertMsg;
+            cartErr.classList.remove('hidden');
+          }
+          showToast(alertMsg, true);
+          return;
+        }
+
         const pricing = computeCartPricingSummary();
+        if (deliveryMethod === 'delivery' && pricing.hasZonesLoaded) {
+          if (!pricing.selectedZone || (!pricing.isFreeByThreshold && pricing.deliveryFee <= 0)) {
+            showCheckoutFieldError('custZone', 'يرجى اختيار منطقة توصيل صالحة برسوم توصيل محددة');
+            showToast('⚠️ يرجى اختيار المنطقة السكنية لحساب التوصيل قبل التأكيد.', true);
+            return;
+          }
+        }
+
         const subtotal = pricing.subtotal;
         const deliveryFee = pricing.deliveryFee;
         const deliveryDisplayText = pricing.deliveryDisplayText;
@@ -6951,12 +7263,11 @@
         const itemsLines = cart.map(c => {
           const unitWord = getUnitArabicWord(c.unitMode);
           const safeQty = Math.max(0, Number(c.qty) || 0);
-          const safeUnitPrice = Math.max(0, Number(c.unitPrice) || 0);
           const safeWeightFactor = Math.max(0, Number(c.weightFactor) || 1);
           const qtyLabel = c.unitMode === 'weight'
             ? `${Number((safeWeightFactor * safeQty).toFixed(2)) || 0} كجم`
             : `${safeQty} ${unitWord}`;
-          const itemSubtotal = Number((safeUnitPrice * safeQty).toFixed(2)) || 0;
+          const itemSubtotal = getCartItemLineTotal(c);
           const detailLine = c.customDetails ? `\n   ↳ ${c.customDetails}` : '';
           return `• ${qtyLabel} ${c.name} = ${itemSubtotal} ج.م${detailLine}`;
         }).join('\n');
@@ -6980,10 +7291,13 @@
         const nowObj = new Date();
         const orderDateStr = nowObj.toLocaleDateString('ar-EG');
         const orderTimeStr = nowObj.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-        const activeZoneTitle = deliveryMethod === 'delivery' ? 'توصيل للمنزل' : ('استلام من ' + activeBranchName);
+        const selectedZoneObj = pricing.selectedZone;
+        const activeZoneTitle = deliveryMethod === 'delivery'
+          ? (selectedZoneObj && selectedZoneObj.name ? String(selectedZoneObj.name).trim() : 'العاشر من رمضان')
+          : ('استلام من ' + activeBranchName);
         const deliveryGpsUrl = deliveryMethod === 'delivery' ? (gpsCoords || '') : '';
         const locationLine = deliveryMethod === 'delivery'
-          ? addr
+          ? `${activeZoneTitle} — ${addr}`
           : `🏪 استلام من ${activeBranchName} (مجاناً) | 🕒 الموعد المفضل: ${pickupTimeVal}`;
 
         const msg = [
@@ -7001,26 +7315,6 @@
           `💰 *الإجمالي المطلوب: ${total} ج.م*`,
           notes ? `📝 ملاحظات: ${notes}` : ''
         ].filter(Boolean).join('\n');
-
-        try {
-          const personalOrders = getPersonalOrders();
-          personalOrders.unshift({
-            id: newOrderId,
-            date: orderDateStr,
-            time: orderTimeStr,
-            customerName: name,
-            phone: phone,
-            address: locationLine,
-            total: total,
-            itemsCount: cart.length,
-            summary: itemsLines,
-            itemsSummary: itemsLines,
-            invoiceText: msg,
-            status: 'Preparing'
-          });
-          localStorage.setItem(PERSONAL_ORDERS_KEY, JSON.stringify(personalOrders.slice(0, 50)));
-          updatePastOrdersCountUI();
-        } catch (e) {}
 
         let cleanWa = normalizeDigits(String((activeBranch.WhatsApp !== undefined ? activeBranch.WhatsApp : activeBranch.whatsapp) || '201070822845')).replace(/[^0-9]/g, '');
         if (/^01[0125]\d{8}$/.test(cleanWa)) cleanWa = '20' + cleanWa.slice(1);
@@ -7050,7 +7344,7 @@
           paymentMethod: paymentMethod,
           status: 'Preparing',
           zoneName: activeZoneTitle,
-          neighborhood: '',
+          neighborhood: deliveryMethod === 'delivery' ? activeZoneTitle : '',
           address: deliveryMethod === 'delivery' ? addr : ('استلام من ' + activeBranchName),
           gpsUrl: deliveryGpsUrl,
           itemsSummary: itemsLines,
@@ -7069,6 +7363,39 @@
           Notes: notes
         };
 
+        // 1) إرسال الطلب للسيرفر وانتظار تأكيد الحفظ قبل مسح السلة
+        const res = await sendKeepaliveServerPost({ action: 'newOrder', order: orderPayload });
+        if (!res || res.ok !== true || res.error) {
+          const errDetail = (res && res.error) ? String(res.error) : 'تعذر الاتصال بالسيرفر لتأكيد حفظ الطلب حالياً';
+          const cartErr = document.getElementById('errCartEmpty');
+          if (cartErr) {
+            cartErr.textContent = '⚠️ لم يتم مسح السلة: ' + errDetail + ' — اضغط تأكيد للمحاولة مرة أخرى.';
+            cartErr.classList.remove('hidden');
+          }
+          showToast('⚠️ ' + errDetail + ' — سلتك ما زالت محفوظة.', true);
+          return;
+        }
+
+        try {
+          const personalOrders = getPersonalOrders();
+          personalOrders.unshift({
+            id: newOrderId,
+            date: orderDateStr,
+            time: orderTimeStr,
+            customerName: name,
+            phone: phone,
+            address: locationLine,
+            total: total,
+            itemsCount: cart.length,
+            summary: itemsLines,
+            itemsSummary: itemsLines,
+            invoiceText: msg,
+            status: 'Preparing'
+          });
+          localStorage.setItem(PERSONAL_ORDERS_KEY, JSON.stringify(personalOrders.slice(0, 50)));
+          updatePastOrdersCountUI();
+        } catch (e) {}
+
         lastInvoiceText = msg;
 
         const tyHeaderEl = document.getElementById('tyHeaderTitle');
@@ -7077,7 +7404,7 @@
         if (tyBadgeEl) tyBadgeEl.textContent = `Order ID: #${newOrderId}`;
         const aiNoteBox = document.getElementById('tyAiNoteBox');
         if (aiNoteBox) {
-          aiNoteBox.textContent = `شكراً جزيلاً لك يا ${name} 🌹 على طلبك من مخبز سويت سيتي 1999! تم فتح الواتساب فوراً وتجهيز فاتورتك رقم #${newOrderId} وجاري تسجيل الطلب في النظام تلقائياً. ✨🥐🎂`;
+          aiNoteBox.textContent = `شكراً جزيلاً لك يا ${name} 🌹 على طلبك من مخبز سويت سيتي 1999! تم تسجيل طلبك رقم #${newOrderId} في النظام بنجاح وإرسال الفاتورة عبر واتساب. ✨🥐🎂`;
           aiNoteBox.className = 'p-3 rounded-2xl bg-gradient-to-b from-[#231d11] to-[#14110a] border border-[#d4af37]/45 text-xs text-stone-100 leading-relaxed text-center font-bold';
         }
         const tyTotalEl = document.getElementById('tyTotalAmount');
@@ -7090,14 +7417,7 @@
         syncModalBodyScrollLock();
         scPushModalHistory('thankYouModal');
 
-        // 1) إرسال الطلب للسيرفر (keepalive POST) فوراً برقم التتبع #SC-... قبل فتح واتساب
-        sendKeepaliveServerPost({ action: 'newOrder', order: orderPayload }).then(res => {
-          if (res && res.ok === true && !res.error && aiNoteBox) {
-            aiNoteBox.textContent = `شكراً جزيلاً لك يا ${name} 🌹 على طلبك من مخبز سويت سيتي 1999! تم تسجيل طلبك رقم #${newOrderId} في النظام بنجاح وإرسال الفاتورة عبر واتساب. ✨🥐🎂`;
-          }
-        });
-
-        // 2) فتح واتساب فوراً ضمن نفس ضغطة العميل بدون أي حظر من المتصفح
+        // 2) فتح واتساب بعد تأكيد الحفظ من السيرفر
         launchWhatsAppInstant(waUrl);
 
         // خصم النقاط المستبدلة فقط بعد 800ms مع earnedPoints: 0؛ وعند redeemedPoints === 0 لا يتم استدعاء registerOrderLoyalty نهائياً
@@ -7121,6 +7441,7 @@
           }, 800);
         }
 
+        // 3) مسح السلة فقط بعد تأكيد نجاح الحفظ من السيرفر
         cart = [];
         APPLIED_PROMO = null;
         LOYALTY_STATE.usePoints = false;
@@ -7137,7 +7458,7 @@
         } catch (e) {}
         closeCartModal();
       } catch (err) {
-        showToast('⚠️ حدث خطأ غير متوقع أثناء تجهيز الفاتورة، يرجى المحاولة مرة أخرى.', true);
+        showToast('⚠️ حدث خطأ غير متوقع أثناء تجهيز الفاتورة، سلتك محفوظة — يرجى المحاولة مرة أخرى.', true);
       } finally {
         isSubmittingOrder = false;
         applyStoreSettingsToUI();
@@ -7219,18 +7540,16 @@
       const firstName = getCustomerFirstName();
       const nameTag = firstName ? ` يا ${firstName}` : ' يا فندم';
       const activeBranch = getActiveBranchProfile();
-      const branchLabel = activeBranch ? activeBranch.name : 'سويت سيتي 1999';
+      const branchLabel = activeBranch ? activeBranch.name : 'سويت سيتي';
       const availItems = getChefEligibleItems();
-      const availCount = availItems.length;
       const eligibleIdsSet = new Set(availItems.map(i => Number(i.id)));
-      const popIds = getPopularItemsIds().filter(id => eligibleIdsSet.has(Number(id))).slice(0, 4);
-      const suggested = popIds.length > 0 ? popIds : availItems.slice(0, 4).map(i => i.id);
+      const popIds = getPopularItemsIds().filter(id => eligibleIdsSet.has(Number(id))).slice(0, 3);
+      const suggested = (popIds.length > 0 ? popIds : availItems.slice(0, 3).map(i => i.id)).slice(0, 3);
       const timeGreet = getEgyptianTimeGreeting();
-      const countPhrase = availCount > 0 ? `أصنافنا الـ ${availCount} المتاحة بالفرع` : 'قائمة الفرع الطازجة';
-      const menuCountLabel = availCount > 0 ? `قائمة الـ ${availCount} صنف المتاحة بالفرع` : 'قائمة الفرع المتاحة';
       const intros = [
-        `${timeGreet}!\nأهلاً بيك${nameTag}، أنا «شيف سويت سيتي — ${branchLabel}» 👨‍🍳💛\nقولّي نفسك في إيه النهاردة؟ «معايا 200 جنيه»، «تورتة لعزومة 10 أفراد»، «نواعم للفطار»، أو «حاجة غرقانة شوكولاتة».. اكتبلي أو اتكلم بالمايك 🎤 وأنا أظبطلك أحلى ترشيح من ${countPhrase} بضغطة واحدة!`,
-        `${timeGreet}!\nمنورنا${nameTag} في ${branchLabel} 👨‍🍳✨\nأنا شيف سويت وواقفلك في المخبز وجاهز أرشحلك على مزاجك! قولي ميزانيتك أو مناسبتك وهختارلك أحلى المخبوزات والحلويات والتورت الطازجة من ${menuCountLabel} دلوقتي حالاً.`
+        `${timeGreet}\nأهلاً بيك${nameTag} في ${branchLabel}! قولي نفسك في إيه أو ميزانيتك كام وأنا أظبطلك أحلى طلب في ثانية.`,
+        `${timeGreet}\nمنورنا${nameTag} في ${branchLabel}! اختار ميزانية أو عزومة أو فطار والباقي عليا حالاً.`,
+        `${timeGreet}\nشيف سويت معاك${nameTag} في ${branchLabel}، شاور بس على اللي في بالك وهجبلك أنسب ٣ ترشيحات.`
       ];
       return {
         role: 'assistant',
@@ -7244,6 +7563,7 @@
     let aiIsTyping = false;
     let aiTypingTimer = null;
     let aiAutoSpeakEnabled = true;
+    let aiHistoryViewOpen = false;
     let aiSpeechRecognition = null;
     let aiIsListening = false;
 
@@ -7285,13 +7605,19 @@
           const lang = String(v.lang || '').toLowerCase();
           const name = String(v.name || '').toLowerCase();
           let score = 0;
-          if (lang === 'ar-eg' || lang.startsWith('ar-eg')) score += 45;
+          if (/espeak|festival|flite|pico|synthetic|robot/.test(name)) score -= 120;
+          if (name.includes('google') && (name.includes('العربية') || name.includes('arab') || lang.startsWith('ar'))) score += 120;
+          else if (/maged|ماجد/.test(name)) score += 105;
+          else if (/tarik|طارق/.test(name)) score += 100;
+          else if (/laila|leila|ليلى/.test(name)) score += 95;
+          else if (/salma|سلمى/.test(name)) score += 90;
+
+          if (/natural|neural|online|enhanced|wavenet|studio/.test(name)) score += 45;
+          if (/microsoft|apple|siri/.test(name)) score += 20;
+          if (lang === 'ar-eg' || lang.startsWith('ar-eg')) score += 40;
           else if (lang === 'ar-sa' || lang.startsWith('ar-sa')) score += 30;
-          else if (lang === 'ar-ae' || lang.startsWith('ar-')) score += 20;
-          if (/natural|neural|online|enhanced|wavenet|studio/.test(name)) score += 35;
-          if (/google|microsoft|apple|siri/.test(name)) score += 20;
-          if (/salma|hoda|shakir|tarik|maged|mariam|zayd|leila|rana/.test(name)) score += 15;
-          if (v.localService) score += 5;
+          else if (lang.startsWith('ar-')) score += 15;
+          if (v.localService && !/espeak|festival|flite|pico/.test(name)) score += 25;
           return score;
         };
 
@@ -7485,19 +7811,24 @@
     function cleanChefTextForSpeech(rawText) {
       return String(rawText || '')
         .replace(/(\d+)\s*\/\s*(\d+)/g, '$1 في $2')
-        .replace(/ج\.م/g, ' جنيه ')
+        .replace(/ج\.م\.?/g, ' جنيه ')
         .replace(/(\d+(?:\.\d+)?)\s*ج(?=\s|$|[،.!؟:;])/g, '$1 جنيه')
-        .replace(/½/g, ' نص ')
-        .replace(/¼/g, ' ربع ')
-        .replace(/0\.75\s*كجم/g, ' كيلو إلا ربع ')
-        .replace(/0\.5\s*كجم/g, ' نص كيلو ')
-        .replace(/0\.25\s*كجم/g, ' ربع كيلو ')
-        .replace(/1\.25\s*كجم/g, ' كيلو وربع ')
-        .replace(/1\.5\s*كجم/g, ' كيلو ونص ')
+        .replace(/½/g, ' نص كيلو ')
+        .replace(/¼/g, ' ربع كيلو ')
+        .replace(/(^|[^\d.٫])(?:0\.75|0٫75)(?!\d)\s*(?:كجم|كيلو)?/g, '$1 تلات تربع كيلو ')
+        .replace(/(^|[^\d.٫])(?:1\.50?|1٫50?)(?!\d)\s*(?:كجم|كيلو)?/g, '$1 كيلو ونص ')
+        .replace(/(^|[^\d.٫])(?:1\.25|1٫25)(?!\d)\s*(?:كجم|كيلو)?/g, '$1 كيلو وربع ')
+        .replace(/(^|[^\d.٫])(?:0\.50?|0٫50?)(?!\d)\s*(?:كجم|كيلو)?/g, '$1 نص كيلو ')
+        .replace(/(^|[^\d.٫])(?:0\.25|0٫25)(?!\d)\s*(?:كجم|كيلو)?/g, '$1 ربع كيلو ')
+        .replace(/(^|\s)(?:ربع)(?!\s*كيلو)(?=\s|$|[،.!؟:;])/g, '$1ربع كيلو')
+        .replace(/(^|\s)(?:نص)(?!\s*كيلو)(?=\s|$|[،.!؟:;])/g, '$1نص كيلو')
         .replace(/كجم/g, ' كيلو ')
+        .replace(/(^|\s)26(?=\s|$|[،.!؟:;])/g, '$1ستة وعشرين')
+        .replace(/(^|\s)18(?=\s|$|[،.!؟:;])/g, '$1تمنتاشر')
+        .replace(/(^|\s)31(?=\s|$|[،.!؟:;])/g, '$1واحد وتلاتين')
         .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\uFE0E\uFE0F\u200D]/gu, ' ')
+        .replace(/—|–/g, '، ')
         .replace(/[*#_`~|\\\/\-=+<>@&$%^•↳▪▫▸▹◆◇★☆()[\]{}«»"']+/g, ' ')
-        .replace(/—/g, '، ')
         .replace(/\r?\n+/g, '. ')
         .replace(/[ \t]+/g, ' ')
         .replace(/\s+([،.!?؟])/g, '$1')
@@ -7647,6 +7978,24 @@
     }
     window.prefetchChefVoice = prefetchChefVoice;
 
+    function splitChefSpeechSegments(cleanText) {
+      const rawParts = String(cleanText || '')
+        .split(/(?<=[،.!؟?])\s+|\n+/)
+        .map(s => s.replace(/^[،.!؟?\s]+|[،.!؟?\s]+$/g, '').trim())
+        .filter(Boolean);
+      if (rawParts.length <= 1) return rawParts;
+      const merged = [];
+      for (let i = 0; i < rawParts.length; i++) {
+        const seg = rawParts[i];
+        if (merged.length > 0 && seg.length < 10) {
+          merged[merged.length - 1] += '، ' + seg;
+        } else {
+          merged.push(seg);
+        }
+      }
+      return merged;
+    }
+
     function speakChefWithBrowserVoice(cleanText, sessionId, msgIdx) {
       if (sessionId !== scSpeakSessionId) return false;
       if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
@@ -7656,18 +8005,9 @@
       }
       try {
         stopChefBrowserSpeech();
-        const utter = new window.SpeechSynthesisUtterance(cleanText);
+        const segments = splitChefSpeechSegments(cleanText);
+        if (!segments.length) return false;
         const preferredVoice = scBestArabicVoice || selectBestArabicVoice();
-        if (preferredVoice) {
-          utter.voice = preferredVoice;
-          utter.lang = preferredVoice.lang || 'ar-EG';
-        } else {
-          utter.lang = 'ar-EG';
-        }
-        utter.rate = 1.02;
-        utter.pitch = 1.0;
-        utter.volume = 1.0;
-        scChefActiveUtterance = utter;
 
         let speechMonitor = null;
         const clearSpeechMonitor = () => {
@@ -7677,56 +8017,86 @@
           }
         };
 
-        utter.onstart = () => {
-          if (sessionId === scSpeakSessionId) {
-            setChefVoiceLoadingUI(false);
-            setChefHeaderSpeechActive(true);
+        const speakSegmentAt = (idx) => {
+          if (sessionId !== scSpeakSessionId) {
             clearSpeechMonitor();
-            speechMonitor = setInterval(() => {
-              try {
-                if (sessionId !== scSpeakSessionId || !window.speechSynthesis || !window.speechSynthesis.speaking) {
-                  clearSpeechMonitor();
-                  if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
-                  if (sessionId === scSpeakSessionId) {
-                    setChefHeaderSpeechActive(false);
-                    setChefVoiceLoadingUI(false);
-                  }
-                }
-              } catch (err) {
-                clearSpeechMonitor();
-              }
-            }, 450);
+            return;
           }
-        };
-        utter.onend = () => {
-          clearSpeechMonitor();
-          if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
-          if (sessionId === scSpeakSessionId) {
+          if (idx >= segments.length) {
+            clearSpeechMonitor();
+            scChefActiveUtterance = null;
             setChefHeaderSpeechActive(false);
             setChefVoiceLoadingUI(false);
+            return;
           }
-        };
-        utter.onerror = () => {
-          clearSpeechMonitor();
-          if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
-          if (sessionId === scSpeakSessionId) {
-            setChefHeaderSpeechActive(false);
-            setChefVoiceLoadingUI(false);
+
+          const utter = new window.SpeechSynthesisUtterance(segments[idx]);
+          if (preferredVoice) {
+            utter.voice = preferredVoice;
+            utter.lang = preferredVoice.lang || 'ar-EG';
+          } else {
+            utter.lang = 'ar-EG';
           }
-        };
-        window.speechSynthesis.speak(utter);
-        if (sessionId === scSpeakSessionId) {
-          setChefVoiceLoadingUI(false);
-          setTimeout(() => {
-            try {
-              if (sessionId === scSpeakSessionId && (!window.speechSynthesis || !window.speechSynthesis.speaking)) {
-                setChefHeaderSpeechActive(false);
-              }
-            } catch (err) {
-              setChefHeaderSpeechActive(false);
+          utter.rate = 1.06;
+          utter.pitch = 1.02;
+          utter.volume = 1.0;
+          scChefActiveUtterance = utter;
+
+          utter.onstart = () => {
+            if (sessionId === scSpeakSessionId) {
+              setChefVoiceLoadingUI(false);
+              setChefHeaderSpeechActive(true);
             }
-          }, 500);
-        }
+          };
+
+          utter.onend = () => {
+            if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
+            if (sessionId !== scSpeakSessionId) return;
+            if (idx + 1 < segments.length) {
+              clearTimeout(scSpeakDelayTimer);
+              scSpeakDelayTimer = setTimeout(() => {
+                speakSegmentAt(idx + 1);
+              }, 120);
+            } else {
+              clearSpeechMonitor();
+              setChefHeaderSpeechActive(false);
+              setChefVoiceLoadingUI(false);
+            }
+          };
+
+          utter.onerror = () => {
+            clearSpeechMonitor();
+            if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
+            if (sessionId === scSpeakSessionId) {
+              setChefHeaderSpeechActive(false);
+              setChefVoiceLoadingUI(false);
+            }
+          };
+
+          window.speechSynthesis.speak(utter);
+        };
+
+        setChefVoiceLoadingUI(false);
+        setChefHeaderSpeechActive(true);
+        speakSegmentAt(0);
+
+        clearSpeechMonitor();
+        speechMonitor = setInterval(() => {
+          try {
+            if (sessionId !== scSpeakSessionId) {
+              clearSpeechMonitor();
+              return;
+            }
+            if (!window.speechSynthesis || (!window.speechSynthesis.speaking && !window.speechSynthesis.pending && !scChefActiveUtterance && !scSpeakDelayTimer)) {
+              clearSpeechMonitor();
+              setChefHeaderSpeechActive(false);
+              setChefVoiceLoadingUI(false);
+            }
+          } catch (err) {
+            clearSpeechMonitor();
+          }
+        }, 650);
+
         return true;
       } catch (e) {
         setChefHeaderSpeechActive(false);
@@ -7830,8 +8200,9 @@
     function speakAiMessageByIndex(idx) {
       unlockChefAudioPlayback();
       const numIdx = Number(idx);
-      const m = aiChatHistory[numIdx];
-      if (m && m.text) speakChefReply(m.text, numIdx);
+      const m = (Number.isInteger(numIdx) && numIdx >= 0) ? aiChatHistory[numIdx] : null;
+      const textToSpeak = (m && m.text) ? m.text : getDefaultAiWelcomeMessage().text;
+      if (textToSpeak) speakChefReply(textToSpeak, numIdx >= 0 ? numIdx : 0);
     }
 
     function toggleAiAutoSpeak() {
@@ -7903,6 +8274,26 @@
       }
     }
 
+    function syncAiHistoryToggleBtn() {
+      const btn = document.getElementById('aiHistoryToggleBtn');
+      if (!btn) return;
+      if (aiHistoryViewOpen) {
+        btn.textContent = '✨ الحالي';
+        btn.classList.remove('bg-[#161616]', 'border-[#D4AF37]/45', 'text-[#f3d266]');
+        btn.classList.add('bg-[#D4AF37]', 'border-[#D4AF37]', 'text-[#0F0F0F]');
+      } else {
+        btn.textContent = '📜 السجل';
+        btn.classList.remove('bg-[#D4AF37]', 'border-[#D4AF37]', 'text-[#0F0F0F]');
+        btn.classList.add('bg-[#161616]', 'border-[#D4AF37]/45', 'text-[#f3d266]');
+      }
+    }
+
+    function toggleAiHistoryView() {
+      aiHistoryViewOpen = !aiHistoryViewOpen;
+      syncAiHistoryToggleBtn();
+      renderAiMessages();
+    }
+
     function resetAiChat() {
       clearAiStorageMemory();
       stopChefSpeaking();
@@ -7913,6 +8304,8 @@
       }
       if (aiTypingTimer) { clearTimeout(aiTypingTimer); aiTypingTimer = null; }
       aiIsTyping = false;
+      aiHistoryViewOpen = false;
+      syncAiHistoryToggleBtn();
       aiChatHistory = [getDefaultAiWelcomeMessage()];
       const inputEl = document.getElementById('aiQuestionInput');
       if (inputEl) inputEl.value = '';
@@ -7924,6 +8317,8 @@
 
     function openAiModal() {
       unlockChefAudioPlayback();
+      aiHistoryViewOpen = false;
+      syncAiHistoryToggleBtn();
       if (aiChatHistory.length === 1 && aiChatHistory[0].role === 'assistant') {
         aiChatHistory[0] = getDefaultAiWelcomeMessage();
       }
@@ -7944,6 +8339,8 @@
         scAiAbortController = null;
       }
       aiIsTyping = false;
+      aiHistoryViewOpen = false;
+      syncAiHistoryToggleBtn();
       if (aiIsListening && aiSpeechRecognition) {
         try { aiSpeechRecognition.stop(); } catch (e) {}
         updateVoiceMicUI(false);
@@ -7986,6 +8383,8 @@
           key,
           itemId: boxObj.id,
           name: boxObj.name,
+          branchKey: activeKey,
+          itemIds: Array.isArray(boxObj.itemIds) ? boxObj.itemIds.slice() : [],
           unitType: 'box',
           unitMode: 'box',
           weightFactor: 1,
@@ -8031,7 +8430,7 @@
         const parsedW = Number(customWeight);
         const w = (Number.isFinite(parsedW) && parsedW > 0) ? Number((Math.round(parsedW * 100) / 100).toFixed(2)) : 0.5;
         const key = `${item.id}_${w}`;
-        const exactPrice = Math.round(itemBasePrice * w);
+        const exactPrice = calcWeightLineTotal(itemBasePrice, w);
         const existing = cart.find(c => c.key === key);
         if (existing) existing.qty = (Number(existing.qty) || 0) + 1;
         else cart.push({
@@ -8059,117 +8458,159 @@
       return `<svg viewBox="0 0 64 64" class="${sz} rounded-full shrink-0 shadow-[0_2px_10px_rgba(212,175,55,0.28)]" aria-hidden="true"><use href="#scRoyalChefEmblem"/></svg>`;
     }
 
+    function buildAiSuggestionCardHtml(sid, suggestedWeights) {
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      const sItem = RAW.find(i => Number(i.id) === Number(sid));
+      if (!sItem || !isItemAvailable(sItem) || !getItemBranchFlag(sItem, activeKey) || (!isDrinksAllowedForBranch(activeKey) && isDrinkItem(sItem))) return '';
+      const sMode = getItemUnitMode(sItem);
+      const rawSuggestedW = suggestedWeights ? (suggestedWeights[sid] !== undefined ? suggestedWeights[sid] : suggestedWeights[Number(sid)]) : undefined;
+      const mappedW = rawSuggestedW !== undefined ? Number(rawSuggestedW) : (sMode === 'weight' ? 1 : 1);
+      const weightArg = sMode === 'weight' ? (Number.isFinite(mappedW) && mappedW > 0 ? Number((Math.round(mappedW * 100) / 100).toFixed(2)) : 1) : 1;
+      const rawUnitBasePrice = Number(sItem.price);
+      const unitBasePrice = (Number.isFinite(rawUnitBasePrice) && rawUnitBasePrice > 0) ? rawUnitBasePrice : 0;
+      const displayPrice = sMode === 'weight' ? calcWeightLineTotal(unitBasePrice, weightArg) : Number(unitBasePrice.toFixed(2));
+      const weightLabelShort = weightArg === 0.25 ? 'ربع كيلو' : (weightArg === 0.5 ? 'نص كيلو' : (weightArg === 1 ? 'كيلو' : weightArg + ' كجم'));
+      const unitBadge = sMode === 'weight' ? weightLabelShort : (sMode === 'box' ? 'بوكس' : (sMode === 'cup' ? 'كوب' : 'قطعة'));
+      const rawOldPrice = Number(sItem.oldPrice) || 0;
+      const oldDisplayPrice = (rawOldPrice > unitBasePrice)
+        ? (sMode === 'weight' ? calcWeightLineTotal(rawOldPrice, weightArg) : Number(rawOldPrice.toFixed(2)))
+        : 0;
+      const oldBadge = oldDisplayPrice > displayPrice
+        ? `<del class="text-[10px] text-stone-400 font-normal mr-1">${oldDisplayPrice}</del>`
+        : '';
+
+      return `
+        <div class="min-w-[138px] flex-1 max-w-[180px] p-2 rounded-xl bg-[#161616] border border-[#D4AF37]/40 hover:border-[#D4AF37]/85 flex flex-col justify-between gap-1.5 shrink-0 transition">
+          <div class="flex items-start gap-1.5 min-w-0 text-right">
+            <span class="text-base leading-none shrink-0 mt-0.5">${escapeHtml(sItem.emoji || '🥐')}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[11.5px] font-black text-white truncate leading-tight" title="${escapeHtml(sItem.name)}">${escapeHtml(sItem.name)}</div>
+              <div class="text-[10.5px] font-bold text-[#D4AF37] truncate leading-tight mt-0.5 tabular-nums">${unitBadge} · ${displayPrice} ج.م${oldBadge}</div>
+            </div>
+          </div>
+          <button type="button" onclick="quickAddFromAi(${Number(sItem.id)}, ${weightArg})" class="w-full h-7 rounded-lg bg-[#D4AF37] hover:brightness-110 text-[#0F0F0F] font-black text-[11px] cursor-pointer active:scale-95 transition">+ أضف</button>
+        </div>
+      `;
+    }
+
     function renderAiMessages() {
       const box = document.getElementById('aiMessagesBox');
       if (!box) return;
-      const msgsHtml = aiChatHistory.map((m, idx) => {
-        const isUser = m.role === 'user';
-        const safeMsgText = escapeHtml(m.text);
-        const cornerAudioBtnHtml = !isUser
-          ? `<button type="button" id="aiMsgSpeakBtn_${idx}" onclick="speakAiMessageByIndex(${idx})" aria-label="استماع لرد الشيف" title="استماع للرد" class="absolute top-2 left-2 w-7 h-7 rounded-full bg-[#1b170e] hover:bg-[#2b2312] border border-[#D4AF37]/40 text-[#D4AF37] text-xs flex items-center justify-center cursor-pointer transition active:scale-90">🔊</button>`
-          : '';
-        const customBoxHtml = m.customBoxKey && aiCustomBoxesMap[m.customBoxKey]
-          ? (() => {
-              const cb = aiCustomBoxesMap[m.customBoxKey];
-              const safeBoxKey = escapeHtml(m.customBoxKey);
-              return `<div class="mt-2 pt-2 border-t border-[#D4AF37]/25">
-                <div class="max-h-[54px] px-2.5 py-1.5 rounded-xl bg-[#161616] border border-[#D4AF37]/70 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 min-w-0 flex-1 text-right">
-                    <span class="text-base leading-none shrink-0">🎁</span>
-                    <div class="min-w-0 flex-1">
-                      <div class="truncate font-bold text-sm text-white leading-tight">${escapeHtml(cb.name)}</div>
-                      <div class="text-[11px] font-bold text-[#D4AF37] truncate leading-tight">الإجمالي: ${Number.isFinite(Number(cb.price)) ? Number(Number(cb.price).toFixed(2)) : 0} ج.م</div>
-                    </div>
-                  </div>
-                  <button type="button" data-box-key="${safeBoxKey}" onclick="quickAddCustomBoxFromAi(this.dataset.boxKey)" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#0F0F0F] font-bold text-xs shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">+ أضف</button>
-                </div>
-              </div>`;
-            })()
-          : '';
-        const studioCtaHtml = m.showRoyalStudioCta
-          ? `<div class="mt-2 pt-2 border-t border-[#D4AF37]/25">
-              <button type="button" onclick="closeAiModal(); openRoyalCakeStudio();" class="w-full py-2 px-3 rounded-xl sc-royal-studio-btn text-[11px] flex items-center justify-center gap-1.5 cursor-pointer transition">
-                <span>🎂</span><span>صمّم تورتة مناسبتك في استوديو التورت الملكي</span>
-              </button>
-            </div>`
-          : '';
-        const cardsHtml = (m.suggestedIds && m.suggestedIds.length > 0)
-          ? `<div class="mt-2 pt-2 border-t border-[#D4AF37]/20 space-y-1.5">
-              <div class="text-[10.5px] font-black text-[#D4AF37]">✨ ترشيحات الشيف — أضف بضغطة:</div>
-              ${m.suggestedIds.map(sid => {
-                const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
-                const sItem = RAW.find(i => Number(i.id) === Number(sid));
-                if (!sItem || !isItemAvailable(sItem) || !getItemBranchFlag(sItem, activeKey) || (!isDrinksAllowedForBranch(activeKey) && isDrinkItem(sItem))) return '';
-                const sMode = getItemUnitMode(sItem);
-                const rawSuggestedW = m.suggestedWeights ? (m.suggestedWeights[sid] !== undefined ? m.suggestedWeights[sid] : m.suggestedWeights[Number(sid)]) : undefined;
-                const mappedW = rawSuggestedW !== undefined ? Number(rawSuggestedW) : (sMode === 'weight' ? 0.5 : 1);
-                const weightArg = sMode === 'weight' ? (Number.isFinite(mappedW) && mappedW > 0 ? Number((Math.round(mappedW * 100) / 100).toFixed(2)) : 0.5) : 1;
-                const rawUnitBasePrice = Number(sItem.price);
-                const unitBasePrice = (Number.isFinite(rawUnitBasePrice) && rawUnitBasePrice > 0) ? rawUnitBasePrice : 0;
-                const displayPrice = sMode === 'weight' ? Math.round(unitBasePrice * weightArg) : Number(unitBasePrice.toFixed(2));
-                const weightLabelShort = weightArg === 0.25 ? 'ربع كيلو' : (weightArg === 0.5 ? 'نص كيلو' : (weightArg === 1 ? 'الكيلو' : weightArg + ' كجم'));
-                const priceLine = sMode === 'weight'
-                  ? `${weightLabelShort} • ${displayPrice} ج.م`
-                  : `${sMode === 'box' ? 'بوكس' : (sMode === 'cup' ? 'كوب' : 'قطعة')} • ${displayPrice} ج.م`;
-                const rawOldPrice = Number(sItem.oldPrice) || 0;
-                const oldDisplayPrice = (rawOldPrice > unitBasePrice)
-                  ? (sMode === 'weight' ? Math.round(rawOldPrice * weightArg) : Number(rawOldPrice.toFixed(2)))
-                  : 0;
-                const oldPBadge = oldDisplayPrice > displayPrice
-                  ? `<span class="line-through text-stone-400 font-normal mr-1.5">${oldDisplayPrice} ج</span>`
-                  : '';
-                return `
-                  <div class="max-h-[54px] px-2.5 py-1.5 rounded-xl bg-[#161616] border border-[#D4AF37]/35 hover:border-[#D4AF37]/80 flex items-center justify-between gap-2 transition">
-                    <div class="flex items-center gap-2 min-w-0 flex-1 text-right">
-                      <span class="text-base leading-none shrink-0">${escapeHtml(sItem.emoji || '🎂')}</span>
-                      <div class="min-w-0 flex-1">
-                        <div class="truncate font-bold text-sm text-white leading-tight">${escapeHtml(sItem.name)}</div>
-                        <div class="text-[11px] font-bold text-[#D4AF37] truncate leading-tight">${priceLine}${oldPBadge}</div>
-                      </div>
-                    </div>
-                    <button type="button" onclick="quickAddFromAi(${Number(sItem.id)}, ${weightArg})" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#0F0F0F] font-bold text-xs shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">+ أضف</button>
-                  </div>
-                `;
-              }).join('')}
-            </div>`
-          : '';
-        if (isUser) {
-          return `
-            <div class="p-2.5 rounded-2xl text-xs leading-relaxed bg-[#241c0d] border border-[#D4AF37]/55 text-white mr-6">
-              <div class="whitespace-pre-wrap">${safeMsgText}</div>
-            </div>
-          `;
-        }
-        return `
-          <div class="flex items-start gap-1.5 ml-1">
-            ${getRoyalChefSvgAvatar('w-7 h-7 mt-0.5')}
-            <div class="relative flex-1 min-w-0 p-2.5 rounded-2xl text-xs leading-relaxed bg-[#141414] border border-[#D4AF37]/30 text-stone-100">
-              ${cornerAudioBtnHtml}
-              <div class="whitespace-pre-wrap pl-8">${safeMsgText}</div>
-              ${customBoxHtml}
-              ${cardsHtml}
-              ${studioCtaHtml}
-            </div>
+
+      if (aiHistoryViewOpen) {
+        box.className = 'flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-2 pr-0.5';
+        const historyBanner = `
+          <div class="sticky top-0 z-10 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[#17130a]/95 border border-[#D4AF37]/45 backdrop-blur-sm">
+            <span class="text-[11px] font-black text-[#f3d266]">📜 سجل المحادثة (${aiChatHistory.length})</span>
+            <button type="button" onclick="toggleAiHistoryView()" class="px-2.5 py-1 rounded-lg bg-[#D4AF37] text-[#0F0F0F] text-[10.5px] font-black cursor-pointer">العودة للشاشة الرئيسية</button>
           </div>
         `;
-      }).join('');
+        const allMsgsHtml = aiChatHistory.map((m, idx) => {
+          const isUser = m.role === 'user';
+          const safeMsgText = escapeHtml(m.text);
+          if (isUser) {
+            return `
+              <div class="p-2 rounded-xl text-[11.5px] leading-snug bg-[#241c0d] border border-[#D4AF37]/45 text-white mr-6">
+                <div class="whitespace-pre-wrap">${safeMsgText}</div>
+              </div>
+            `;
+          }
+          const cornerAudioBtnHtml = `<button type="button" id="aiMsgSpeakBtn_${idx}" onclick="speakAiMessageByIndex(${idx})" aria-label="استماع لرد الشيف" title="استماع للرد" class="w-7 h-7 rounded-full bg-[#1b170e] hover:bg-[#2b2312] border border-[#D4AF37]/40 text-[#D4AF37] text-xs flex items-center justify-center shrink-0 cursor-pointer">🔊</button>`;
+          const cardsList = Array.isArray(m.suggestedIds) ? m.suggestedIds.slice(0, 3).map(sid => buildAiSuggestionCardHtml(sid, m.suggestedWeights)).filter(Boolean).join('') : '';
+          return `
+            <div class="p-2.5 rounded-2xl bg-[#141414] border border-[#D4AF37]/30 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-xs leading-relaxed text-stone-100 whitespace-pre-wrap flex-1 min-w-0">${safeMsgText}</div>
+                ${cornerAudioBtnHtml}
+              </div>
+              ${cardsList ? `<div class="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pt-1">${cardsList}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+        box.innerHTML = historyBanner + allMsgsHtml;
+        box.scrollTop = box.scrollHeight;
+        return;
+      }
 
-      const typingHtml = aiIsTyping
-        ? `<div class="flex items-center gap-2 ml-2">
-            ${getRoyalChefSvgAvatar('w-7 h-7')}
-            <div class="p-3 rounded-2xl text-xs bg-[#15120c] border border-[#d4af37]/40 text-[#f3d266] flex items-center gap-2">
-              <span class="font-bold">الشيف يكتب الآن</span>
-              <span class="inline-flex items-center gap-1 pt-0.5">
-                <span class="sc-typing-dot"></span>
-                <span class="sc-typing-dot"></span>
-                <span class="sc-typing-dot"></span>
-              </span>
+      // وضع الشاشة الواحدة المدمجة بدون تمرير (Single-Screen Zero-Scroll)
+      box.className = 'flex-1 min-h-0 flex flex-col justify-center gap-2 overflow-hidden';
+
+      let latestAssistantIdx = -1;
+      for (let i = aiChatHistory.length - 1; i >= 0; i--) {
+        if (aiChatHistory[i] && aiChatHistory[i].role !== 'user') {
+          latestAssistantIdx = i;
+          break;
+        }
+      }
+      const activeMsg = latestAssistantIdx >= 0 ? aiChatHistory[latestAssistantIdx] : getDefaultAiWelcomeMessage();
+      let latestUserQuery = '';
+      if (latestAssistantIdx > 0 && aiChatHistory[latestAssistantIdx - 1] && aiChatHistory[latestAssistantIdx - 1].role === 'user') {
+        latestUserQuery = String(aiChatHistory[latestAssistantIdx - 1].text || '').trim();
+      }
+
+      const userEchoHtml = latestUserQuery
+        ? `<div class="flex items-center justify-start px-1 shrink-0">
+            <span class="text-[11px] font-bold text-[#f3d266]/85 truncate max-w-full">طلبك: «${escapeHtml(latestUserQuery)}»</span>
+          </div>`
+        : '';
+
+      const safeMsgText = escapeHtml(activeMsg.text);
+      const customBoxHtml = activeMsg.customBoxKey && aiCustomBoxesMap[activeMsg.customBoxKey]
+        ? (() => {
+            const cb = aiCustomBoxesMap[activeMsg.customBoxKey];
+            const safeBoxKey = escapeHtml(activeMsg.customBoxKey);
+            return `<div class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#1a150b] border border-[#D4AF37]/70 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0 flex-1 text-right">
+                <span class="text-sm leading-none shrink-0">🎁</span>
+                <span class="truncate font-bold text-[11.5px] text-white">أضف التشكيلة كلها</span>
+                <span class="text-[11px] font-black text-[#D4AF37] whitespace-nowrap shrink-0 tabular-nums">(${Number.isFinite(Number(cb.price)) ? Number(Number(cb.price).toFixed(2)) : 0} ج.م)</span>
+              </div>
+              <button type="button" data-box-key="${safeBoxKey}" onclick="quickAddCustomBoxFromAi(this.dataset.boxKey)" class="whitespace-nowrap px-3 py-1 rounded-lg bg-[#D4AF37] text-[#0F0F0F] font-black text-[11px] shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">+ أضف الكل</button>
+            </div>`;
+          })()
+        : '';
+
+      const studioCtaHtml = activeMsg.showRoyalStudioCta
+        ? `<div class="shrink-0">
+            <button type="button" onclick="closeAiModal(); openRoyalCakeStudio();" class="w-full py-1.5 px-3 rounded-xl sc-royal-studio-btn text-[11px] flex items-center justify-center gap-1.5 cursor-pointer transition">
+              <span>🎂</span><span>صمّم تورتة مناسبتك في استوديو التورت الملكي</span>
+            </button>
+          </div>`
+        : '';
+
+      const limitedIds = Array.isArray(activeMsg.suggestedIds) ? activeMsg.suggestedIds.slice(0, 3) : [];
+      const cardsStripHtml = limitedIds.length > 0
+        ? (() => {
+            const innerCards = limitedIds.map(sid => buildAiSuggestionCardHtml(sid, activeMsg.suggestedWeights)).filter(Boolean).join('');
+            return innerCards
+              ? `<div class="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-0.5 shrink-0">${innerCards}</div>`
+              : '';
+          })()
+        : '';
+
+      const typingOverlayHtml = aiIsTyping
+        ? `<div class="flex items-center justify-center gap-2 py-2 shrink-0">
+            <div class="px-3 py-1.5 rounded-xl text-xs bg-[#15120c] border border-[#D4AF37]/40 text-[#f3d266] flex items-center gap-2">
+              <span class="font-bold">الشيف يجهزلك الرد</span>
+              <span class="inline-flex items-center gap-1"><span class="sc-typing-dot"></span><span class="sc-typing-dot"></span><span class="sc-typing-dot"></span></span>
             </div>
           </div>`
         : '';
 
-      box.innerHTML = msgsHtml + typingHtml;
-      box.scrollTop = box.scrollHeight;
+      box.innerHTML = `
+        ${userEchoHtml}
+        <div class="relative p-3 rounded-2xl bg-gradient-to-b from-[#17140d] to-[#121212] border border-[#D4AF37]/45 shadow-[0_6px_20px_rgba(0,0,0,0.5)] shrink-0">
+          <button type="button" id="aiMsgSpeakBtn_${latestAssistantIdx}" onclick="speakAiMessageByIndex(${latestAssistantIdx})" aria-label="استماع لرد الشيف" title="استماع للرد" class="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-[#1b170e] hover:bg-[#2b2312] border border-[#D4AF37]/50 text-[#D4AF37] text-xs flex items-center justify-center cursor-pointer transition active:scale-90">🔊</button>
+          <div class="flex items-start gap-2 pl-8">
+            ${getRoyalChefSvgAvatar('w-7 h-7 mt-0.5')}
+            <div class="text-[13px] font-bold leading-[1.5] text-stone-100 whitespace-pre-wrap line-clamp-3 flex-1 min-w-0">${safeMsgText}</div>
+          </div>
+        </div>
+        ${customBoxHtml}
+        ${cardsStripHtml}
+        ${studioCtaHtml}
+        ${typingOverlayHtml}
+      `;
     }
 
     function formatAiItemLine(item) {
@@ -8186,7 +8627,7 @@
       const p = Number(item.price);
       if (!Number.isFinite(p) || p <= 0) return 0;
       const mode = getItemUnitMode(item);
-      if (mode === 'weight') return Math.round(p * 0.5);
+      if (mode === 'weight') return calcWeightLineTotal(p, 0.5);
       return Number(p.toFixed(2));
     }
 
@@ -8196,7 +8637,7 @@
       if (!Number.isFinite(basePrice) || basePrice <= 0) return 0;
       const factor = Number(weightOrQty);
       if (!Number.isFinite(factor) || factor <= 0) return Number(basePrice.toFixed(2));
-      if (isWeightMode) return Math.round(basePrice * factor);
+      if (isWeightMode) return calcWeightLineTotal(basePrice, factor);
       return Number((basePrice * factor).toFixed(2));
     }
 
@@ -8215,12 +8656,12 @@
       const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
       const drinksAllowed = isDrinksAllowedForBranch(activeKey);
       const isChefSafe = (it) => Boolean(it && isItemAvailable(it) && getItemBranchFlag(it, activeKey) && (drinksAllowed || !isDrinkItem(it)));
-      const targetMin = minCount || 4;
-      const targetMax = maxCount || 6;
+      const targetMin = Math.min(3, minCount || 2);
+      const targetMax = Math.min(3, maxCount || 3);
       const seen = new Set();
       const out = [];
       (itemsList || []).forEach(it => {
-        if (isChefSafe(it) && !seen.has(Number(it.id))) {
+        if (out.length < targetMax && isChefSafe(it) && !seen.has(Number(it.id))) {
           seen.add(Number(it.id));
           out.push(it);
         }
@@ -8231,7 +8672,7 @@
         const popPool = popIds.map(id => safePool.find(i => Number(i.id) === Number(id))).filter(Boolean);
         const fallbackPool = popPool.concat(shuffleChefArray(safePool));
         for (const cand of fallbackPool) {
-          if (out.length >= Math.min(targetMax, targetMin + 1)) break;
+          if (out.length >= targetMax) break;
           if (cand && !seen.has(Number(cand.id))) {
             seen.add(Number(cand.id));
             out.push(cand);
@@ -8241,21 +8682,13 @@
       return out.slice(0, targetMax);
     }
 
-    function buildHappinessBoxSuggestion(budgetNum) {
-      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
-      const avail = getChefEligibleItems(activeKey).filter(i => Number(i.price) > 0);
-      const activeBranch = getActiveBranchProfile(activeKey);
-      const parsedBudget = Number(budgetNum);
-      const hasExplicitBudget = Number.isFinite(parsedBudget) && parsedBudget > 0;
-      const targetBudget = hasExplicitBudget ? Number(parsedBudget.toFixed(2)) : 200;
-
-      // حساب حصص الأوزان والقطع بدقة JavaScript 100% دون تجاوز الميزانية
+    function solveDeterministicBudgetPicks(availItems, targetBudget, activeKey) {
       const preferredWeight = targetBudget <= 380 ? 0.25 : 0.5;
       const buildEntry = (item, weightOverride) => {
         const mode = getItemUnitMode(item);
         const p = Number(item.price) || 0;
         const w = mode === 'weight' ? Number(weightOverride || preferredWeight) : 1;
-        const unitCost = mode === 'weight' ? Math.round(p * w) : Number(p.toFixed(2));
+        const unitCost = mode === 'weight' ? calcWeightLineTotal(p, w) : Number(p.toFixed(2));
         const qtyText = mode === 'weight'
           ? (w === 0.25 ? 'ربع كيلو' : (w === 0.5 ? 'نص كيلو' : w + ' كجم'))
           : ('1 ' + getUnitArabicWord(mode));
@@ -8263,7 +8696,7 @@
       };
 
       const eligiblePool = [];
-      avail.forEach(item => {
+      availItems.forEach(item => {
         const mode = getItemUnitMode(item);
         if (mode === 'weight') {
           eligiblePool.push(buildEntry(item, preferredWeight));
@@ -8273,23 +8706,21 @@
         }
       });
 
-      const primaryPool = avail.map(item => buildEntry(item, preferredWeight)).filter(e => e.unitCost > 0);
+      const primaryPool = availItems.map(item => buildEntry(item, preferredWeight)).filter(e => e.unitCost > 0);
       const picks = [];
       const pickedIds = new Set();
       let runningTotal = 0;
 
       const catPriority = targetBudget >= 480
-        ? ['التورت المدورة', 'التورت', 'الحلو', 'الجاتوه والمخبوزات الحلوة', 'نواعم وكعك وبسكويت', 'مخبوزات وفطائر', 'بقسماط ومقرمشات']
-        : ['الحلو', 'الجاتوه والمخبوزات الحلوة', 'مخبوزات وفطائر', 'نواعم وكعك وبسكويت', 'بقسماط ومقرمشات'];
+        ? ['التورت المدورة', 'التورت', 'الحلو', 'الجاتوه والمخبوزات الحلوة', 'نواعم وكعك وبسكويت', 'مخبوزات وفطائر']
+        : ['مخبوزات وفطائر', 'الحلو', 'الجاتوه والمخبوزات الحلوة', 'نواعم وكعك وبسكويت', 'بقسماط ومقرمشات'];
       if (isDrinksAllowedForBranch(activeKey)) {
-        catPriority.push(...DRINK_CATEGORIES.slice(0, 3));
+        catPriority.push(...DRINK_CATEGORIES.slice(0, 2));
       }
 
-      const maxItems = 6;
-      const minTargetItems = 4;
-      const perItemCap = Number((targetBudget >= 480 ? targetBudget * 0.6 : targetBudget * 0.42).toFixed(2));
+      const maxItems = 3;
+      const perItemCap = Number((targetBudget >= 480 ? targetBudget * 0.65 : targetBudget * 0.55).toFixed(2));
 
-      // الجولة 1: صنف مختلف من كل فئة مع ترك هامش لتنوع 4-6 أصناف
       for (const catName of catPriority) {
         if (picks.length >= maxItems) break;
         const remaining = Number((targetBudget - runningTotal).toFixed(2));
@@ -8306,14 +8737,10 @@
         }
       }
 
-      // الجولة 2: استكمال التشكيلة لتصل إلى 4-6 أصناف متنوعة دون تجاوز الميزانية قرشاً واحداً
       if (picks.length < maxItems) {
         const poolSorted = shuffleChefArray(
-          eligiblePool.filter(e => !pickedIds.has(e.item.id))
-        ).sort((a, b) => {
-          const needMoreCount = picks.length < minTargetItems;
-          return needMoreCount ? (a.unitCost - b.unitCost) : (b.unitCost - a.unitCost);
-        });
+          eligiblePool.filter(e => !pickedIds.has(e.item.id) && e.unitCost > 0)
+        ).sort((a, b) => (picks.length < 2 ? (a.unitCost - b.unitCost) : (b.unitCost - a.unitCost)));
 
         for (const entry of poolSorted) {
           if (picks.length >= maxItems) break;
@@ -8327,11 +8754,10 @@
         }
       }
 
-      // الجولة 3: ترقية حصة وزن من ربع لنص كيلو في حدود الميزانية
       for (let i = 0; i < picks.length; i++) {
         const p = picks[i];
         if (p.mode === 'weight' && p.weightFactor === 0.25) {
-          const upgradedCost = Math.round((Number(p.item.price) || 0) * 0.5);
+          const upgradedCost = calcWeightLineTotal(Number(p.item.price) || 0, 0.5);
           const delta = Number((upgradedCost - p.unitCost).toFixed(2));
           if (delta > 0 && Number((runningTotal + delta).toFixed(2)) <= targetBudget) {
             picks[i] = buildEntry(p.item, 0.5);
@@ -8340,8 +8766,27 @@
         }
       }
 
+      // قفل رياضي صارم: ضمان عدم تجاوز مجموع التشكيلة للميزانية بأي حال
+      while (picks.length > 0 && Number(picks.reduce((s, p) => s + p.unitCost, 0).toFixed(2)) > targetBudget) {
+        picks.pop();
+      }
+      const exactTotal = Number(picks.reduce((acc, p) => Number((acc + Number(p.unitCost || 0)).toFixed(2)), 0).toFixed(2));
+      const exactRemain = Number(Math.max(0, Number((targetBudget - exactTotal).toFixed(2))).toFixed(2));
+
+      return { picks, exactTotal, exactRemain, eligiblePool };
+    }
+
+    function buildHappinessBoxSuggestion(budgetNum) {
+      const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
+      const avail = getChefEligibleItems(activeKey).filter(i => Number(i.price) > 0);
+      const activeBranch = getActiveBranchProfile(activeKey);
+      const parsedBudget = Number(budgetNum);
+      const hasExplicitBudget = Number.isFinite(parsedBudget) && parsedBudget > 0;
+      const targetBudget = hasExplicitBudget ? Number(parsedBudget.toFixed(2)) : 200;
+
+      const { picks, exactTotal, exactRemain, eligiblePool } = solveDeterministicBudgetPicks(avail, targetBudget, activeKey);
       const firstName = getCustomerFirstName();
-      const nameTag = firstName ? ` يا ${firstName}` : ' يا غالي';
+      const nameTag = firstName ? ` يا ${firstName}` : ' يا فندم';
 
       if (picks.length === 0) {
         const sortedCheapest = eligiblePool.slice().sort((a, b) => a.unitCost - b.unitCost);
@@ -8350,22 +8795,21 @@
         sortedCheapest.forEach(e => {
           if (!seenCheap.has(e.item.id)) { seenCheap.add(e.item.id); uniqCheap.push(e); }
         });
-        const minEntry = uniqCheap[0];
-        const minMsg = minEntry
-          ? `أقل طلب متاح حالياً في ${activeBranch.name} يبدأ من ${minEntry.unitCost} ج.م (${minEntry.qtyText} ${minEntry.item.name}).`
-          : `لم نتمكن من إيجاد أصناف متاحة حالياً في ${activeBranch.name}.`;
+        const top3Cheap = uniqCheap.slice(0, 3);
+        const minEntry = top3Cheap[0];
         const sugWeights = {};
-        uniqCheap.slice(0, 4).forEach(e => { sugWeights[e.item.id] = e.weightFactor; });
+        top3Cheap.forEach(e => { sugWeights[e.item.id] = e.weightFactor; });
+        const minLine = minEntry
+          ? `أقل حاجة عندنا في ${activeBranch.name} بـ ${minEntry.unitCost} ج.م (${minEntry.qtyText} ${minEntry.item.name}).`
+          : `لم نجد أصناف متاحة بميزانية ${targetBudget} ج.م حالياً.`;
         return {
-          replyText: `يا أهلاً بيك${nameTag} 💛 الميزانية المطلوبة (${targetBudget} ج.م) أقل من أسعار الأصناف المتاحة دلوقتي.\n💡 ${minMsg}\nدي أقرب 4 اختيارات اقتصادية تقدر تضيف أي واحدة منها بضغطة واحدة:`,
+          replyText: `أهلاً بيك${nameTag}! ميزانية ${targetBudget} ج.م قليلة شوية؛ ${minLine}\nدي أرخص ترشيحات طازجة تقدر تختار منها تحت:`,
           customBoxKey: null,
-          suggestedIds: uniqCheap.slice(0, 4).map(e => e.item.id),
+          suggestedIds: top3Cheap.map(e => e.item.id),
           suggestedWeights: sugWeights
         };
       }
 
-      const finalPrice = Number(picks.reduce((acc, p) => Number((acc + Number(p.unitCost || 0)).toFixed(2)), 0).toFixed(2));
-      const remain = Number(Math.max(0, Number((targetBudget - finalPrice).toFixed(2))).toFixed(2));
       const boxKey = 'hbox_' + Date.now() + '_' + Math.floor(100 + Math.random() * 900);
       const contentsSummary = picks.map(p => `${p.qtyText} ${p.item.name}`).join(' + ');
 
@@ -8374,24 +8818,21 @@
         branchKey: activeKey,
         itemIds: picks.map(p => p.item.id),
         name: `تشكيلة الشيف (${contentsSummary})`,
-        price: finalPrice,
+        price: exactTotal,
         unitType: 'box'
       };
-
-      const detailsLines = picks.map(p => `• ${p.qtyText} ${p.item.name} = ${p.unitCost} ج.م`).join('\n');
-      const opener = pickRandomChef([
-        `عنيا ليك${nameTag}! 💛 ظبطتلك تشكيلة من ${picks.length} أصناف متنوعة وتحفة من ${activeBranch.name} على قد ميزانيتك بالظبط:`,
-        `ولا يهمك${nameTag}، بص البوكس المظبوط ده (${picks.length} أصناف طازجة) اللي جمعتهولك مخصوص من ${activeBranch.name}:`
-      ]);
-      const budgetNote = hasExplicitBudget
-        ? `\n💰 ميزانيتك: ${targetBudget} ج.م | الإجمالي المحسوب: ${finalPrice} ج.م${remain > 0 ? ` (وباقي معاك ${remain} ج.م 😉)` : ' بالمظبوط! 🎯'}`
-        : `\n💎 إجمالي التشكيلة كلها: ${finalPrice} ج.م بس!`;
 
       const suggestedWeights = {};
       picks.forEach(p => { suggestedWeights[p.item.id] = p.weightFactor; });
 
+      const remainNote = exactRemain > 0 ? `وباقي معاك ${exactRemain} ج.م` : 'بالمظبوط';
+      const variants = [
+        `من عيوني${nameTag}! جمعتلك ${picks.length} أصناف من ${activeBranch.name} بإجمالي ${exactTotal} ج.م (${remainNote}).\nضيف التشكيلة كلها أو اختار أي صنف من تحت بضغطة:`,
+        `على قد ميزانيتك بالظبط${nameTag}! الإجمالي ${exactTotal} ج.م من أصل ${targetBudget} ج.م (${remainNote}).\nدوس على زر التشكيلة أو أضف اللي يعجبك تحت فوراً:`
+      ];
+
       return {
-        replyText: `${opener}\n${detailsLines}${budgetNote}\nتقدر تضيف التشكيلة كلها بضغطة واحدة أو تضيف أي صنف لوحده للسلة فوراً:`,
+        replyText: pickRandomChef(variants),
         customBoxKey: boxKey,
         suggestedIds: picks.map(p => p.item.id),
         suggestedWeights: suggestedWeights
@@ -8400,42 +8841,46 @@
 
     function buildOccasionRecommendation(guestCount) {
       const activeKey = resolveBranchKey(window.CURRENT_BRANCH);
-      const avail = getChefEligibleItems(activeKey);
-      const activeBranch = getActiveBranchProfile(activeKey);
+      const avail = getChefEligibleItems(activeKey).filter(i => Number(i.price) > 0);
       const cakes = avail.filter(i => normalizeSearchText(i.category).includes('تورت') || normalizeSearchText(i.name).includes('تورت'));
       const gateaux = avail.filter(i => normalizeSearchText(i.category).includes('جاتو') || normalizeSearchText(i.name).includes('جاتو'));
       const sweets = avail.filter(i => normalizeSearchText(i.category).includes('الحلو') || normalizeSearchText(i.category).includes('مخبوزات') || normalizeSearchText(i.category).includes('نواعم'));
 
-      const picks = [];
-      let sizeAdvice = 'تورتة مقاس 25/25 أو مدورة مقاس 24 ومعاها جاتوه لوكس أو نص كيلو سواريه يشرفك قدام ضيوفك';
-      const numericGuests = Number(guestCount) || 0;
-      if (numericGuests > 0) {
-        if (numericGuests <= 8) {
-          sizeAdvice = `تورتة 20/20 أو تورتة مدورة مقاس 22 هتكفي الـ ${numericGuests} أفراد وزيادة، ومعاها بيتي فور أو كوكيز لذيذ`;
-        } else if (numericGuests <= 15) {
-          sizeAdvice = `تورتة 25/25 أو 30/30 هتشرفك قدام الـ ${numericGuests} ضيف، وزود جنبها كيلو سواريه أو قطع جاتوه سوبر لوكس للضيافة`;
-        } else {
-          sizeAdvice = `تورتة 40/30 أو 40/40 أو دورين من استوديو التورت الملكي عشان تكفي الـ ${numericGuests} فرد بالراحة ومعاها كيلو سواريه`;
-        }
-      }
+      const numericGuests = Number(guestCount) || 10;
+      let cakeIdx = 0;
+      if (numericGuests > 15 && cakes.length > 1) cakeIdx = Math.min(cakes.length - 1, 3);
+      else if (numericGuests > 8 && cakes.length > 1) cakeIdx = Math.min(cakes.length - 1, 1);
 
-      if (cakes.length > 0) picks.push(cakes[Math.min(cakes.length - 1, numericGuests > 15 ? 3 : 0)]);
-      if (cakes.length > 1) picks.push(cakes[Math.min(cakes.length - 1, 2)]);
-      if (gateaux.length > 0) picks.push(gateaux[0]);
-      if (gateaux.length > 1) picks.push(gateaux[1]);
-      if (sweets.length > 0) picks.push(sweets[0]);
-      if (sweets.length > 1) picks.push(sweets[1]);
-      const uniq = padChefSuggestions(picks, avail, 4, 6);
-      const lines = uniq.map(i => formatAiItemLine(i)).join('\n');
+      const pickedCake = cakes[cakeIdx] || avail[0];
+      const pickedGateau = gateaux[0] || sweets[0];
+      const pickedSide = sweets[0] && sweets[0].id !== pickedGateau?.id ? sweets[0] : (gateaux[1] || avail[1]);
+
+      const rawPicks = [pickedCake, pickedGateau, pickedSide].filter(Boolean);
+      const uniq = padChefSuggestions(rawPicks, avail, 2, 3);
+
+      const cakeCost = pickedCake ? Number((Number(pickedCake.price) || 0).toFixed(2)) : 0;
+      const sidePieces = Math.max(2, Math.min(12, Math.ceil(numericGuests / 3)));
+      const gateauCost = pickedGateau
+        ? (getItemUnitMode(pickedGateau) === 'weight'
+            ? calcWeightLineTotal(Number(pickedGateau.price) || 0, 0.5)
+            : Number(((Number(pickedGateau.price) || 0) * sidePieces).toFixed(2)))
+        : 0;
+      const totalEstimate = Number((cakeCost + gateauCost).toFixed(2));
+
       const firstName = getCustomerFirstName();
-      const nameTag = firstName ? ` يا ${firstName}` : '';
-      const header = pickRandomChef([
-        `ألف مبروك مقدماً${nameTag} وعقبال كل مناسبة حلوة! 🎉💛`,
-        `يا سيدي على المناسبات السعيدة${nameTag}! 🎉 خلي التجهيز علينا في ${activeBranch.name} وهنشرفك قدام ضيوفك:`
-      ]);
+      const nameTag = firstName ? ` يا ${firstName}` : ' يا فندم';
+      const cakeDesc = pickedCake ? `${pickedCake.name} (${cakeCost} ج.م)` : 'تورتة مناسبات';
+      const sideDesc = pickedGateau
+        ? (getItemUnitMode(pickedGateau) === 'weight' ? `ونص كيلو ${pickedGateau.name}` : `و${sidePieces} ${pickedGateau.name}`)
+        : '';
+
+      const lines = [
+        `ألف مبروك${nameTag}! لـ ${numericGuests} أفراد أنسبلك ${cakeDesc} ${sideDesc} بإجمالي ${totalEstimate} ج.م.\nأضف من تحت أو صمم تورتة مخصوصة باسمك في الاستوديو الملكي!`,
+        `تشرفنا بمناسبتك${nameTag}! مقترح ${numericGuests} أفراد: ${cakeDesc} ${sideDesc} (الحساب ${totalEstimate} ج.م).\nاختار جاهز من تحت أو افتح الاستوديو الملكي للتصميم:`
+      ];
 
       return {
-        replyText: `${header}\n👑 نصيحة الشيف${numericGuests > 0 ? ` لـ ${numericGuests} أفراد` : ''}: ${sizeAdvice}.\n\nودي أصناف جاهزة وطازجة تقدر تطلبها دلوقتي:\n${lines}\n\nولو حابب تورتة مكتوب عليها الاسم ومصممة على ذوقك افتح «استوديو التورت الملكي» من هنا 👇`,
+        replyText: pickRandomChef(lines),
         suggestedIds: uniq.map(i => i.id),
         showRoyalStudioCta: true
       };
@@ -8451,9 +8896,9 @@
       const normalizedDigitsText = normalizeDigits(rawText);
       const norm = normalizeSearchText(normalizedDigitsText);
       const firstName = getCustomerFirstName();
-      const nameTag = firstName ? ` يا ${firstName}` : '';
+      const nameTag = firstName ? ` يا ${firstName}` : ' يا فندم';
 
-      // 0. فحص حساب السلة الحالية والإجمالي والتوصيل والخصومات ونقاط الولاء (عند التفعيل) بدقة JS 100%
+      // 0. حساب السلة الحالية والإجمالي ونقاط الولاء بدقة 100%
       const isCartTotalAsk = (
         norm.includes('السله') || norm.includes('سلتي') || norm.includes('سلتى') ||
         norm.includes('فاتورت') || norm.includes('حسابي') || norm.includes('حساب السله') ||
@@ -8463,59 +8908,48 @@
       if (isCartTotalAsk && typeof computeCartPricingSummary === 'function') {
         const pricing = computeCartPricingSummary();
         const subtotal = Number((Number(pricing.subtotal) || 0).toFixed(2));
-        const promoDisc = Number((Number(pricing.promoDiscount) || 0).toFixed(2));
-        const loyaltyDisc = Number((Number(pricing.loyaltyDiscount) || 0).toFixed(2));
         const deliveryFee = Number((Number(pricing.deliveryFee) || 0).toFixed(2));
         const grandTotal = Number((Number(pricing.grandTotal) || 0).toFixed(2));
         const threshold = Number((Number(pricing.threshold) || 250).toFixed(2));
         const remainForFree = Number(Math.max(0, Number((threshold - subtotal).toFixed(2))).toFixed(2));
         const cartCount = Array.isArray(cart) ? cart.reduce((s, c) => s + Math.max(0, Number(c.qty) || 0), 0) : 0;
 
-        let loyaltyNote = '';
-        if (STORE_SETTINGS.loyaltyEnabled === true && pricing.loyaltyInfo) {
-          const pts = Math.max(0, Number(pricing.loyaltyInfo.availPts) || 0);
-          const ptsVal = Number((Number(pricing.loyaltyInfo.fullEgpValue) || 0).toFixed(2));
-          loyaltyNote = `\n🎁 نقاط الولاء المتاحة: ${pts} نقطة (بقيمة ${ptsVal} ج.م${loyaltyDisc > 0 ? ` — مخصوم منها ${loyaltyDisc} ج.م حالياً` : ''})`;
-        }
-
         if (cartCount === 0) {
           const popItems = padChefSuggestions(
             getPopularItemsIds().map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
             branchItems,
-            4,
-            4
+            2,
+            3
           );
           return {
-            replyText: `سلتك لسه فاضية${nameTag} 🛒✨\nتقدر تبدأ بإضافة أي صنف من ${activeBranch.name}، والتوصيل بيكون مجاني لو الطلب وصل ${threshold} ج.م.${loyaltyNote}\nدي أشهر ترشيحاتنا دلوقتي:`,
+            replyText: `سلتك لسه فاضية${nameTag}! ابدأ بأي صنف من ${activeBranch.name} والتوصيل مجاني من ${threshold} ج.م.\nدي أشهر ٣ أصناف طازجة دلوقتي:`,
             suggestedIds: popItems.map(i => i.id)
           };
         }
 
-        const feeText = pricing.isPickup
-          ? '0 ج.م (استلام من الفرع)'
-          : (pricing.isFreeByThreshold ? '0 ج.م (توصيل مجاني 🎉)' : (deliveryFee > 0 ? `${deliveryFee} ج.م` : 'يُحدد مع المندوب'));
-        const freeHint = (!pricing.isPickup && !pricing.isFreeByThreshold && remainForFree > 0)
-          ? `\n💡 باقي ${remainForFree} ج.م بس وتاخد توصيل مجاني!`
-          : '';
+        const feeNote = pricing.isPickup
+          ? 'استلام مجاني من الفرع'
+          : (pricing.isFreeByThreshold ? 'توصيل مجاني' : (deliveryFee > 0 ? `التوصيل ${deliveryFee} ج.م` : 'اختار منطقتك بالسلة'));
+        const freeHint = (!pricing.isPickup && !pricing.isFreeByThreshold && remainForFree > 0) ? ` (باقي ${remainForFree} ج.م للمجاني)` : '';
         return {
-          replyText: `حساب سلتك الحالية في ${activeBranch.name}${nameTag} (${cartCount} قطعة/صنف) محسوب بالظبط:\n• مجموع الأصناف: ${subtotal} ج.م${promoDisc > 0 ? `\n• خصم الكود (${pricing.appliedPromoCode}): -${promoDisc} ج.م` : ''}${loyaltyDisc > 0 ? `\n• خصم نقاط الولاء: -${loyaltyDisc} ج.م` : ''}\n• التوصيل: ${feeText}\n💰 الإجمالي النهائي: ${grandTotal} ج.م${freeHint}${loyaltyNote}`,
+          replyText: `حسابك الحالي في ${activeBranch.name}${nameTag}: الأصناف ${subtotal} ج.م، ${feeNote}، الإجمالي ${grandTotal} ج.م${freeHint}.\nتقدر تكمل طلبك أو تزود صنف من السلة في أي وقت!`,
           suggestedIds: []
         };
       }
 
-      // 1. السؤال عن المشروبات أو الكافيه (مفعل فقط في فرع مول تن بوينت 18 ومخفي في فرع 26 و 31)
+      // 1. المشروبات والكافيه (مفعل فقط في فرع 18)
       const isDrinkAsk = norm.includes('قهو') || norm.includes('مشروب') || norm.includes('كافيه') || norm.includes('عصير') || norm.includes('لاتيه') || norm.includes('شاي') || norm.includes('سموذي') || norm.includes('فرابيه') || norm.includes('موهيتو') || norm.includes('ميلك شيك') || norm.includes('ماتشا') || norm.includes('اسبريسو') || norm.includes('كابتشينو') || norm.includes('موكا') || norm.includes('هوت شوكليت');
       if (isDrinkAsk) {
         if (!drinksEnabled) {
-          const popIds = getPopularItemsIds().slice(0, 4);
+          const popIds = getPopularItemsIds().slice(0, 3);
           const popItems = padChefSuggestions(
             popIds.map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
             branchItems,
-            4,
-            4
+            2,
+            3
           );
           return {
-            replyText: `منورنا${nameTag} في ${activeBranch.name} 💛\n☕ قسم المشروبات والكافيه متاح حصرياً في فرع مجاورة 18 مول تن بوينت (تقدر تختار «فرع 18 (تن بوينت)» من أعلى الصفحة لتصفح قائمة الكافيه الكاملة).\nأما في ${activeBranch.name} فمتخصصين في أشهى المخبوزات والحلويات والتورت والجاتوه الطازجة يومياً! شوف أحلى اختياراتنا دلوقتي:\n${popItems.map(i => formatAiItemLine(i)).join('\n')}`,
+            replyText: `منورنا${nameTag}! الكافيه والمشروبات في فرع 18 (تن بوينت) بس، لكن ${activeBranch.name} مليان مخبوزات وحلويات طازة.\nجرب أحلى ٣ اختيارات من الفرن تحت:`,
             suggestedIds: popItems.map(i => i.id)
           };
         }
@@ -8523,21 +8957,24 @@
           if (!isDrinkItem(item)) return false;
           const hay = normalizeSearchText(`${item.name} ${item.desc} ${item.category}`);
           return hay.includes(norm) || norm.split(/\s+/).some(w => w.length >= 3 && hay.includes(w));
-        }).slice(0, 6);
+        }).slice(0, 3);
         const drinksPool = branchItems.filter(i => isDrinkItem(i));
         const topDrinks = padChefSuggestions(
           matchedDrinks.length > 0 ? matchedDrinks : drinksPool,
           drinksPool,
-          4,
-          6
+          2,
+          3
         );
         return {
-          replyText: `أحلى مزاج في كافيه فرع مول تن بوينت 18${nameTag} ☕✨ شوف ألذ مشروباتنا الطازجة دلوقتي:\n${topDrinks.map(i => formatAiItemLine(i)).join('\n')}\nاضغط (+ أضف) على أي مشروب وهنجهزهولك فوراً!`,
+          replyText: pickRandomChef([
+            `أحلى مزاج في كافيه فرع 18${nameTag}! اختار مشروبك الفريش من تحت وهيوصلك مظبوط على الشعر:`,
+            `قهوتنا ومشروباتنا في فرع 18 تتعدل بيها الدماغ${nameTag}! شوف التوب ٣ دلوقتي:`
+          ]),
           suggestedIds: topDrinks.map(i => i.id)
         };
       }
 
-      // 2. استخراج الميزانية بدقة متناهية (يعمل مع "معايا 200 جنيه"، "رشحلي حاجات بـ 350"، "ب350"، إلخ)
+      // 2. الميزانية الحقيقية الدقيقة
       const cleanedForBudget = normalizedDigitsText
         .replace(/\b01[0125]\d{8}\b/g, ' ')
         .replace(/\b\d+\s*\/\s*\d+\b/g, ' ')
@@ -8546,87 +8983,76 @@
         cleanedForBudget.match(/(\d{2,4})\s*(?:جنيه|ج\.م|ج(?:\s|$)|مصري)/);
       const isBudgetAsk = Boolean(budgetMatch) || norm.includes('ميزانيه') || norm.includes('معايا') || norm.includes('في حدود') || norm.includes('اقل من') || norm.includes('رخيص') || norm.includes('على قد');
       if (isBudgetAsk && !norm.includes('فرد') && !norm.includes('افراد') && !norm.includes('ضيوف')) {
-        const budgetVal = budgetMatch ? Number(budgetMatch[1]) : 0;
-        if (Number.isFinite(budgetVal) && budgetVal >= 10) {
-          return buildHappinessBoxSuggestion(budgetVal);
-        }
-        const b = buildHappinessBoxSuggestion(200);
-        return {
-          replyText: `قولّي بس ميزانيتك كام${nameTag} (زي «معايا 150 جنيه» أو «بـ 350») وأنا هفصّلك تشكيلة على مقاسها بالظبط! 💰✨\nوكبداية سريعة، بص التشكيلة اللطيفة دي في حدود 200 جنيه:`,
-          customBoxKey: b.customBoxKey,
-          suggestedIds: b.suggestedIds,
-          suggestedWeights: b.suggestedWeights
-        };
+        const budgetVal = budgetMatch ? Number(budgetMatch[1]) : 200;
+        return buildHappinessBoxSuggestion(Number.isFinite(budgetVal) && budgetVal >= 10 ? budgetVal : 200);
       }
 
-      // 3. لعشاق الشوكولاتة
-      const isChocoLoverAsk = norm.includes('عشاق الشوكولا') || norm.includes('شوكولا') || norm.includes('شيكولا') || norm.includes('نوتيلا') || norm.includes('كاكاو') || norm.includes('مولتن') || norm.includes('مولتو');
+      const isPriceQueryIntent = norm.includes('بكام') || norm.includes('سعر') || norm.includes('اسعار');
+
+      // 3. عشاق الشوكولاتة
+      const isChocoLoverAsk = !isPriceQueryIntent && (norm.includes('عشاق الشوكولا') || norm.includes('شوكولا') || norm.includes('شيكولا') || norm.includes('نوتيلا') || norm.includes('كاكاو') || norm.includes('مولتن') || norm.includes('مولتو'));
       if (isChocoLoverAsk) {
         const chocoItems = shuffleChefArray(branchItems.filter(item => {
           const hay = normalizeSearchText(`${item.name} ${item.desc} ${item.category}`);
           return hay.includes('شوكولا') || hay.includes('شيكولا') || hay.includes('نوتيلا') || hay.includes('مولتن') || hay.includes('مولتو') || hay.includes('دونات') || hay.includes('كوكيز') || hay.includes('بيتي فور');
-        })).slice(0, 6);
-        const finalChoco = padChefSuggestions(chocoItems, branchItems, 4, 6);
-        const intro = pickRandomChef([
-          `آه يا سلام على مزاج عشاق الشوكولاتة${nameTag}! 🍫✨ نقيتلك أحلى الأصناف الغرقانة شوكولاتة في ${activeBranch.name}:`,
-          `مفيش أحلى من الشوكولاتة تعدل المزاج${nameTag} 🍫💛 شوف القمر ده من فرن ${activeBranch.name}:`
-        ]);
+        })).slice(0, 3);
+        const finalChoco = padChefSuggestions(chocoItems, branchItems, 2, 3);
         return {
-          replyText: `${intro}\n${finalChoco.map(i => formatAiItemLine(i)).join('\n')}\nاختار اللي يفتح نفسك واضغط (+ أضف) فوراً!`,
+          replyText: pickRandomChef([
+            `مزاج الشوكولاتة عندي في ${activeBranch.name}${nameTag}! نقيتلك أحلى ٣ حاجات غرقانة شوكولاتة:`,
+            `عشاق الشوكولاتة ليهم معاملة خاصة${nameTag}! شوف التلات اختيارات دول يفتحوا النفس:`
+          ]),
           suggestedIds: finalChoco.map(i => i.id)
         };
       }
 
       // 4. نواعم ومخبوزات للفطار
-      const isBreakfastAsk = norm.includes('فطار') || norm.includes('نواعم') || norm.includes('مخبوزات') || norm.includes('صباح') || norm.includes('كحك') || norm.includes('كعك') || norm.includes('قرص') || norm.includes('بقسماط') || norm.includes('كرواسون') || norm.includes('باتيه');
+      const isBreakfastAsk = !isPriceQueryIntent && (norm.includes('فطار') || norm.includes('نواعم') || norm.includes('مخبوزات') || norm.includes('صباح'));
       if (isBreakfastAsk) {
         const bkCats = ['مخبوزات وفطائر', 'نواعم وكعك وبسكويت', 'بقسماط ومقرمشات'];
         const bkPicked = [];
         bkCats.forEach(c => {
           const list = shuffleChefArray(branchItems.filter(i => i.category === c));
           if (list[0]) bkPicked.push(list[0]);
-          if (list[1]) bkPicked.push(list[1]);
         });
-        const finalBk = padChefSuggestions(bkPicked, branchItems, 4, 6);
-        const intro = pickRandomChef([
-          `أحلى فطار أو تسالي مع كوباية الشاي الصبح${nameTag} 🥐☕ جبتلك طازجة من فرن ${activeBranch.name}:`,
-          `ريحة الفرن الطازجة عندنا تفتح النفس${nameTag}! 🥐✨ دي أحلى النواعم والمخبوزات المتاحة دلوقتي:`
-        ]);
+        const finalBk = padChefSuggestions(bkPicked, branchItems, 2, 3);
         return {
-          replyText: `${intro}\n${finalBk.map(i => formatAiItemLine(i)).join('\n')}\nضيف أي صنف للسلة بضغطة واحدة!`,
+          replyText: pickRandomChef([
+            `أحلى فطار لسه طالع دافي من فرن ${activeBranch.name}${nameTag}! اختار اللي تحبه من تحت:`,
+            `ريحة الفرن الصبح مع كوباية الشاي حكاية تانية${nameTag}! شوف أنسب ٣ نواعم ومخبوزات:`
+          ]),
           suggestedIds: finalBk.map(i => i.id)
         };
       }
 
-      // 5. استخراج عدد الأفراد / العزومات وتورت وجاتوه المناسبات
+      // 5. عزومات ومناسبات
       const guestMatch = normalizedDigitsText.match(/(\d{1,3})\s*(فرد|أفراد|افراد|شخص|أشخاص|اشخاص|ضيف|ضيوف|نفر)/i);
       const isOccasion = Boolean(guestMatch) || norm.includes('مناسبه') || norm.includes('عزومه') || norm.includes('عيد ميلاد') || norm.includes('خطوبه') || norm.includes('فرح') || norm.includes('حفله') || norm.includes('ضيوف') || (norm.includes('تورت') && norm.includes('جاتو'));
       if (isOccasion) {
-        const guests = guestMatch ? Math.min(200, Math.max(2, Number(guestMatch[1]) || 0)) : 0;
+        const guests = guestMatch ? Math.min(200, Math.max(2, Number(guestMatch[1]) || 0)) : 10;
         return buildOccasionRecommendation(guests);
       }
 
       // 6. الأكثر مبيعاً
       const isBestSellers = norm.includes('الاكثر') || norm.includes('مبيعا') || norm.includes('تريند') || norm.includes('اشهر') || norm.includes('مميز');
       if (isBestSellers) {
-        const popIds = getPopularItemsIds().slice(0, 6);
+        const popIds = getPopularItemsIds().slice(0, 3);
         const popItems = padChefSuggestions(
           popIds.map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
           branchItems,
-          4,
-          6
+          2,
+          3
         );
-        const intro = pickRandomChef([
-          `دي أكتر حاجات زبايننا بيخطفوها النهاردة في ${activeBranch.name}${nameTag} 🔥👑:`,
-          `لو عايز المضمون اللي كل الناس بتشكر فيه${nameTag}.. بص التريندات بتاعتنا النهاردة 🔥✨:`
-        ]);
         return {
-          replyText: `${intro}\n${popItems.map(i => formatAiItemLine(i)).join('\n')}\nاضغط (+ أضف) على أي صنف وهيجيلك طازج فوراً!`,
+          replyText: pickRandomChef([
+            `دي أكتر ٣ أصناف بتتخطف يومياً من ${activeBranch.name}${nameTag}! مضمونين وبألف هنا:`,
+            `لو عايز التريند المضمون${nameTag}.. دول أعلى تلاتة طلب النهاردة:`
+          ]),
           suggestedIds: popItems.map(i => i.id)
         };
       }
 
-      // 7. بوكسات التوفير والعروض وأكواد الخصم
+      // 7. عروض وبوكسات التوفير
       const isOfferOrBox = norm.includes('عرض') || norm.includes('عروض') || norm.includes('خصم') || norm.includes('خصومات') || norm.includes('بوكس') || norm.includes('توفير') || norm.includes('هدايا') || norm.includes('هديه');
       if (isOfferOrBox) {
         const isBoxFocus = norm.includes('بوكس') || norm.includes('توفير');
@@ -8634,52 +9060,36 @@
           isBoxFocus ? (isAiBoxItem(i) || i.category === 'عروض وخصومات 🎁' || i.category === 'الحلو') :
           ((Number(i.oldPrice) > Number(i.price)) || String(i.category || '').includes('عروض') || isItemPopular(i))
         ));
-        const listToUse = padChefSuggestions(shuffleChefArray(boxOrOfferItems).slice(0, 5), branchItems, 4, 6);
-        const activeBranchSheet = getActiveSheetBranchId(activeKey);
-        const activeOffers = Array.isArray(LIVE_OFFERS)
-          ? LIVE_OFFERS.filter(o => o && o.active !== false && (!o.branchScope || o.branchScope === 'ALL' || o.branchScope === activeBranchSheet)).slice(0, 3)
-          : [];
-        const activePromoLines = activeOffers.length > 0
-          ? '\n🎟️ ومعانا كمان أكواد خصم شغالة دلوقتي تكتبها في السلة:\n' + activeOffers.map(o => {
-              const discVal = Number(o.discountValue) || 0;
-              const minOrd = Number(o.minOrder) || 0;
-              return `• كود (${o.code}): خصم ${o.discountType === 'fixed' ? discVal + ' ج.م' : discVal + '%'}${minOrd > 0 ? ' للطلبات من ' + minOrd + ' ج.م' : ''}`;
-            }).join('\n')
-          : '';
+        const listToUse = padChefSuggestions(shuffleChefArray(boxOrOfferItems).slice(0, 3), branchItems, 2, 3);
         const boxSuggestion = buildHappinessBoxSuggestion(isBoxFocus ? 250 : 200);
         return {
-          replyText: `${isBoxFocus ? 'أحلى بوكسات توفير وتشكيلات جاهزة' : 'أقوى عروض وخصومات اليوم'} في ${activeBranch.name}${nameTag} 🎁🔥:\n${listToUse.map(i => formatAiItemLine(i)).join('\n')}${activePromoLines}\nتقدر تضيف أي عرض أو بوكس للسلة بضغطة واحدة!`,
+          replyText: pickRandomChef([
+            `أقوى ${isBoxFocus ? 'بوكسات التوفير' : 'العروض والخصومات'} المتاحة دلوقتي في ${activeBranch.name}${nameTag}!\nتقدر تضيف التشكيلة كلها أو تختار من تحت:`,
+            `جبتلك خلاصة العروض الحلوة في ${activeBranch.name}${nameTag}! شوف التشكيلة أو الأصناف تحت:`
+          ]),
           customBoxKey: boxSuggestion.customBoxKey,
           suggestedIds: listToUse.map(i => i.id)
         };
       }
 
-      // 8. بيانات الفروع الثلاثة والتوصيل والدفع
+      // 8. الفروع والتوصيل
       const isBranch = norm.includes('فرع') || norm.includes('فروع') || norm.includes('عنوان') || norm.includes('مكان') || norm.includes('توصيل') || norm.includes('دفع') || norm.includes('فودافون') || norm.includes('انستا') || norm.includes('مواعيد');
       if (isBranch) {
-        const b26 = getActiveBranchProfile('b26');
-        const b18 = getActiveBranchProfile('b18');
-        const b31 = getActiveBranchProfile('b31');
         const rawThresh = STORE_SETTINGS.freeDeliveryThreshold;
         const freeThresh = (rawThresh !== undefined && rawThresh !== null && rawThresh !== '' && !isNaN(Number(rawThresh)) && Number(rawThresh) > 0) ? Number(rawThresh) : 250;
-        const rawUnifiedFee = Number(STORE_SETTINGS.unifiedDeliveryFee || 0);
-        const unifiedFee = (Number.isFinite(rawUnifiedFee) && rawUnifiedFee > 0) ? Number(rawUnifiedFee.toFixed(2)) : 0;
-        const deliveryFeeNote = unifiedFee > 0
-          ? `رسوم التوصيل الموحدة: ${unifiedFee} ج.م`
-          : 'رسوم التوصيل: تُحدد مع المندوب عند الاستلام';
         const branchPop = padChefSuggestions(
           getPopularItemsIds().map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
           branchItems,
-          4,
-          4
+          2,
+          3
         );
         return {
-          replyText: `تشرفنا في أي وقت في فروعنا الثلاثة بالعاشر من رمضان${nameTag}! 📍\n\n1️⃣ ${b26.BranchName || b26.name}:\n• ${b26.Address || b26.address}\n• 📞 ${b26.Phone || b26.phones} | 📱 كاش: ${b26.VodafoneCash || b26.cash} | 🏦 إنستا باي: ${b26.InstaPay || b26.instapay}\n\n2️⃣ ${b18.BranchName || b18.name} (يشمل الكافيه والمشروبات ☕):\n• ${b18.Address || b18.address}\n• 📞 ${b18.Phone || b18.phones} | 📱 كاش: ${b18.VodafoneCash || b18.cash} | 🏦 إنستا باي: ${b18.InstaPay || b18.instapay}\n\n3️⃣ ${b31.BranchName || b31.name}:\n• ${b31.Address || b31.address}\n• 📞 ${b31.Phone || b31.phones} | 📱 كاش: ${b31.VodafoneCash || b31.cash} | 🏦 إنستا باي: ${b31.InstaPay || b31.instapay}\n\n🛵 ${deliveryFeeNote} — والتوصيل مجاني لأي طلب من ${freeThresh} ج.م وطالع 🎁`,
+          replyText: `فروعنا في العاشر: مجاورة 26، مجاورة 31، ومول تن بوينت 18 (فيه الكافيه).\nالتوصيل حسب منطقتك ومجاني من ${freeThresh} ج.م، والدفع كاش أو فودافون كاش أو إنستا باي!`,
           suggestedIds: branchPop.map(i => i.id)
         };
       }
 
-      // 9. استخراج وزن أو كمية مطلوبة (ربع كيلو / نص كيلو / كيلو / عدد قطع) لحسابها بدقة JS
+      // 9. استخراج وزن أو كمية مطلوبة بدقة
       let requestedWeight = null;
       let requestedWeightLabel = '';
       if (norm.includes('ربع كيلو') || norm.includes('ربع كجم') || /(?:\s|^)0\.25(?:\s|$)/.test(normalizedDigitsText)) {
@@ -8711,7 +9121,7 @@
       const qtyPrefixMatch = !requestedWeight ? normalizedDigitsText.match(/(?:^|\s)(\d{1,2})(?:\s+(?:قطعه|قطعة|قطع|بوكس|كوب|علبه|علبة|حبه|حبة|من)|\s+)/) : null;
       const requestedCount = qtyPrefixMatch ? Math.min(50, Math.max(2, Number(qtyPrefixMatch[1]) || 1)) : 1;
 
-      // 10. محرك البحث الذكي في أصناف الفرع النشط فقط (لا يقترح مشروبات خارج فرع 18)
+      // 10. بحث ذكي في أصناف الفرع النشط فقط
       const stopWords = ['رشح', 'لي', 'عايز', 'عاوز', 'محتاج', 'افضل', 'احسن', 'في', 'من', 'عندكم', 'بكام', 'سعر', 'اسعار', 'ترشيحات', 'اقترح', 'قسم', 'حاجه', 'حاجة', 'طعم', 'نكهة', 'كيلو', 'ربع', 'نص', 'نصف', 'كم'];
       const keywords = norm
         .replace(/[؟?!.,،]/g, ' ')
@@ -8719,7 +9129,6 @@
         .filter(w => w.length >= 2 && !stopWords.includes(w));
 
       const isCakeQuery = norm.includes('تورت') || norm.includes('كيك');
-
       const scored = [];
       branchItems.forEach(item => {
         const hayName = normalizeSearchText(item.name);
@@ -8729,13 +9138,15 @@
 
         if (norm && (hayName.includes(norm) || hayCat.includes(norm))) score += 10;
         keywords.forEach(kw => {
-          if (hayName.includes(kw)) score += 5;
-          if (hayCat.includes(kw)) score += 4;
-          if (hayDesc.includes(kw)) score += 2;
+          const kwRoot = (kw.length > 3 && kw.startsWith('ال')) ? kw.slice(2) : kw;
+          if (hayName === kw || hayName === kwRoot) score += 12;
+          else if (hayName.includes(kw) || hayName.includes(kwRoot)) score += 8;
+          if (hayCat.includes(kw) || hayCat.includes(kwRoot)) score += 4;
+          if (hayDesc.includes(kw) || hayDesc.includes(kwRoot)) score += 2;
           if ((kw.includes('تورت') || kw.includes('عيد')) && hayCat.includes('تورت')) score += 6;
           if (kw.includes('جاتو') && (hayCat.includes('جاتو') || hayName.includes('جاتو'))) score += 6;
-          if ((kw.includes('مخبوز') || kw.includes('فطار') || kw.includes('فطير') || kw.includes('كرواسون') || kw.includes('باتيه') || kw.includes('قرص') || kw.includes('بقسماط') || kw.includes('مناقيش')) && (hayCat.includes('مخبوزات') || hayCat.includes('بقسماط'))) score += 5;
-          if ((kw.includes('كعك') || kw.includes('كحك') || kw.includes('بسكويت') || kw.includes('بيتي') || kw.includes('كوكيز') || kw.includes('دونات')) && (hayCat.includes('الحلو') || hayCat.includes('نواعم'))) score += 5;
+          if ((kw.includes('مخبوز') || kw.includes('فطار') || kw.includes('فطير') || kw.includes('كرواسون') || kw.includes('باتيه') || kw.includes('قرص') || kw.includes('بقسماط') || kw.includes('مناقيش')) && (hayCat.includes('مخبوزات') || hayCat.includes('بقسماط'))) score += 4;
+          if ((kw.includes('كعك') || kw.includes('كحك') || kw.includes('بسكويت') || kw.includes('بيتي') || kw.includes('كوكيز') || kw.includes('دونات')) && (hayCat.includes('الحلو') || hayCat.includes('نواعم'))) score += 4;
         });
 
         if (score > 0) scored.push({ item, score });
@@ -8743,42 +9154,49 @@
 
       if (scored.length > 0) {
         scored.sort((a, b) => b.score - a.score);
-        const topItems = padChefSuggestions(scored.slice(0, 6).map(s => s.item), branchItems, 4, 6);
+        const topItems = padChefSuggestions(scored.slice(0, 3).map(s => s.item), branchItems, 2, 3);
         const suggestedWeights = {};
-        const lines = topItems.map(i => {
-          const mode = getItemUnitMode(i);
-          if (mode === 'weight' && requestedWeight) {
-            suggestedWeights[i.id] = requestedWeight;
-            const calcCost = calcChefRequestedUnitCost(i, requestedWeight, true);
-            return `• ${i.name}: ${requestedWeightLabel} = ${calcCost} ج.م (سعر الكيلو ${Number(i.price)} ج.م)`;
+        const firstIt = topItems[0];
+        let detailNote = '';
+        const isPriceQuestion = norm.includes('بكام') || norm.includes('سعر') || norm.includes('اسعار');
+        if (firstIt) {
+          const mode0 = getItemUnitMode(firstIt);
+          if (mode0 === 'weight' && requestedWeight) {
+            suggestedWeights[firstIt.id] = requestedWeight;
+            detailNote = ` (${requestedWeightLabel} ${firstIt.name} = ${calcChefRequestedUnitCost(firstIt, requestedWeight, true)} ج.م)`;
+          } else if (mode0 !== 'weight' && requestedCount > 1) {
+            detailNote = ` (${requestedCount} ${getUnitArabicWord(mode0)} ${firstIt.name} = ${calcChefRequestedUnitCost(firstIt, requestedCount, false)} ج.م)`;
+          } else if (isPriceQuestion) {
+            const unitText0 = mode0 === 'weight' ? 'للكيلو' : `لل${getUnitArabicWord(mode0)}`;
+            detailNote = ` (${firstIt.name} بـ ${Number((Number(firstIt.price) || 0).toFixed(2))} ج.م ${unitText0})`;
           }
-          if (mode !== 'weight' && requestedCount > 1) {
-            const calcMulti = calcChefRequestedUnitCost(i, requestedCount, false);
-            return `• ${i.name}: ${requestedCount} ${getUnitArabicWord(mode)} = ${calcMulti} ج.م (${Number(i.price)} ج.م للواحدة)`;
-          }
-          return formatAiItemLine(i);
-        }).join('\n');
-        const foundIntro = pickRandomChef([
-          `اختيارك ذوقه عالي أوي${nameTag}! ✨ بص أحلى حاجات عندنا في ${activeBranch.name} لطلبك دلوقتي:`,
-          `من عيوني الاتنين${nameTag} 👨‍🍳💛 جبتلك أحلى ترشيحات طازجة من ${activeBranch.name}:`
-        ]);
+        }
+        topItems.forEach(i => {
+          if (getItemUnitMode(i) === 'weight' && requestedWeight) suggestedWeights[i.id] = requestedWeight;
+        });
         return {
-          replyText: `${foundIntro}\n${lines}\nضيف اللي يفتح نفسك للسلة بضغطة واحدة!`,
+          replyText: pickRandomChef([
+            `اختيارك ذوقه عالي${nameTag}${detailNote}! دي أنسب ٣ حاجات طازجة في ${activeBranch.name} دلوقتي:`,
+            `من عيوني الاتنين${nameTag}${detailNote}! بص أحلى ٣ ترشيحات عندي لطلبك:`
+          ]),
           suggestedIds: topItems.map(i => i.id),
           suggestedWeights: Object.keys(suggestedWeights).length > 0 ? suggestedWeights : null,
           showRoyalStudioCta: isCakeQuery
         };
       }
 
-      const popularIds = getPopularItemsIds().slice(0, 5);
+      const popularIds = getPopularItemsIds().slice(0, 3);
       const popItems = padChefSuggestions(
         popularIds.map(id => branchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
         branchItems,
-        4,
-        5
+        2,
+        3
       );
       return {
-        replyText: `منورني${nameTag} 👨‍🍳✨ قولي بس إنت نفسك في إيه (مثلاً: «معايا 200 جنيه»، «عزومة 10 أفراد»، «حاجة بالشوكولاتة»، أو «كرواسون وفطير») وهظبطك فوراً!\nلحد ما تقرر، شوف أحلى أصناف طالعالنا طازجة دلوقتي في ${activeBranch.name}:`,
+        replyText: pickRandomChef([
+          `منورنا${nameTag} في ${activeBranch.name}! قولي ميزانيتك أو نفسك في إيه، ودول أشهر ٣ أصناف عندنا دلوقتي:`,
+          `تحت أمرك${nameTag}! اختار من التريندات تحت أو قولي عايز تورتة ولا مخبوزات ولا بوكس:`
+        ]),
         suggestedIds: popItems.map(i => i.id)
       };
     }
@@ -8883,8 +9301,8 @@
       const padded = padChefSuggestions(
         validIds.map(id => safeBranchItems.find(i => Number(i.id) === Number(id))).filter(Boolean),
         safeBranchItems,
-        4,
-        6
+        2,
+        3
       );
       return padded.map(i => i.id);
     }
@@ -8908,10 +9326,12 @@
         unlockChefAudioPlayback();
       }
 
+      aiHistoryViewOpen = false;
+      syncAiHistoryToggleBtn();
+
       const reqSeq = ++scAiRequestSeq;
       aiChatHistory.push({ role: 'user', text: q });
 
-      // استجابة فورية محلية (0ms) باللهجة المصرية مع دقة حسابية 100% للميزانية وعدد الأفراد وأصناف الفرع النشط فقط
       const finalReply = getInstantAiReply(q);
 
       if (reqSeq !== scAiRequestSeq) return;
@@ -8921,7 +9341,7 @@
           role: 'assistant',
           text: finalReply.replyText,
           customBoxKey: finalReply.customBoxKey || null,
-          suggestedIds: finalReply.suggestedIds || [],
+          suggestedIds: Array.isArray(finalReply.suggestedIds) ? finalReply.suggestedIds.slice(0, 3) : [],
           suggestedWeights: finalReply.suggestedWeights || null,
           showRoyalStudioCta: Boolean(finalReply.showRoyalStudioCta)
         });
@@ -9700,8 +10120,10 @@
                 if (sanitized.length > 0) {
                   cart.push(...sanitized);
                   if (sanitized.length !== parsed.length) syncCartToLocalStorage();
+                  if (typeof window.reconcileCartWithMenu === 'function') {
+                    window.reconcileCartWithMenu();
+                  }
                   if (typeof updateCartBadge === 'function') updateCartBadge();
-                  if (typeof window.reconcileCartWithMenu === 'function') window.reconcileCartWithMenu();
                   if (typeof window.refreshAllVisibleCardControls === 'function') window.refreshAllVisibleCardControls();
                 } else {
                   localStorage.removeItem(CART_STORAGE_KEY);
