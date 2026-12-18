@@ -1330,6 +1330,37 @@
       .sc-chef-waves.is-speaking > span { animation: none; transform: scaleY(0.8); }
     }
 
+    /* ضبط أبعاد وتنسيق نافذة شيف سويت سيتي (100dvh + هيدر كامل بدون قص + تمرير أوسط + منع التقريب) */
+    #aiModal .sc-chef-shell {
+      height: 100dvh;
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      #aiModal .sc-chef-shell {
+        height: min(92dvh, 740px);
+        max-height: 92dvh;
+      }
+    }
+    #aiModal .sc-chef-title {
+      white-space: nowrap;
+      overflow: visible;
+      text-overflow: clip;
+    }
+    #aiModal #aiMessagesBox {
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+    }
+    #aiModal input,
+    #aiModal select,
+    #aiModal textarea {
+      font-size: 16px !important;
+    }
+
     /* =====================================================================
        4. طبقة التحقق الفوري الخالية من الأخطاء في سلة الدفع
        ===================================================================== */
@@ -2237,30 +2268,32 @@
     </div>
   </div>
 
-  <!-- نافذة شيف سويت الذكي (شاشة واحدة مدمجة بلا تمرير 100dvh) -->
-  <div id="aiModal" ontouchstart="unlockChefAudioPlayback()" onclick="if(event.target===this) closeAiModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-1.5 sm:p-3">
-    <div class="card-surface w-full max-w-md h-[min(96dvh,680px)] rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 border-2 border-[#D4AF37] bg-[#0F0F0F] flex flex-col justify-between gap-2 shadow-[0_20px_55px_rgba(0,0,0,0.92)] overflow-hidden">
-      <div class="h-[48px] flex items-center justify-between gap-1.5 pb-1.5 border-b border-[#D4AF37]/25 shrink-0">
-        <div class="flex items-center gap-2 min-w-0 flex-1">
-          <span class="sc-chef-avatar-wrap">
-            <svg viewBox="0 0 64 64" class="w-[36px] h-[36px] rounded-full block shadow-[0_2px_10px_rgba(212,175,55,0.3)]" aria-hidden="true">
-              <use href="#scRoyalChefEmblem"/>
-            </svg>
-            <span class="sc-chef-status-dot" aria-hidden="true"></span>
-          </span>
-          <div class="min-w-0 flex-1 text-right">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <h3 class="text-[13px] font-black text-[#D4AF37] whitespace-nowrap truncate leading-tight">شيف سويت سيتي</h3>
-              <span id="aiChefVoiceWaves" class="sc-chef-waves" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+  <!-- نافذة شيف سويت الذكي (100dvh بتوزيع Flex عمودي ثابت) -->
+  <div id="aiModal" ontouchstart="unlockChefAudioPlayback()" onclick="if(event.target===this) closeAiModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-0 sm:p-3">
+    <div class="sc-chef-shell card-surface w-full max-w-md h-[100dvh] max-h-[100dvh] sm:h-[min(92dvh,740px)] rounded-none sm:rounded-3xl p-3 border-0 sm:border-2 border-[#D4AF37] bg-[#0F0F0F] flex flex-col gap-2 shadow-[0_20px_55px_rgba(0,0,0,0.92)] overflow-hidden">
+      <div class="flex flex-col gap-2 pb-2 border-b border-[#D4AF37]/25 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="sc-chef-avatar-wrap">
+              <svg viewBox="0 0 64 64" class="w-[38px] h-[38px] rounded-full block shadow-[0_2px_10px_rgba(212,175,55,0.3)]" aria-hidden="true">
+                <use href="#scRoyalChefEmblem"/>
+              </svg>
+              <span class="sc-chef-status-dot" aria-hidden="true"></span>
+            </span>
+            <div class="min-w-0 flex-1 text-right">
+              <div class="flex items-center gap-2">
+                <h3 class="sc-chef-title text-[14.5px] sm:text-[15px] font-black text-[#D4AF37] leading-tight">شيف سويت سيتي</h3>
+                <span id="aiChefVoiceWaves" class="sc-chef-waves" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+              </div>
+              <span id="aiChefHeaderStatusText" class="block text-[10.5px] text-stone-300 whitespace-nowrap leading-tight mt-0.5">متصل • جاهز لمساعدتك</span>
             </div>
-            <span id="aiChefHeaderStatusText" class="block text-[10px] text-stone-300 whitespace-nowrap truncate leading-tight mt-0.5">متصل • جاهز لمساعدتك</span>
           </div>
+          <button type="button" onclick="closeAiModal()" aria-label="إغلاق شيف سويت سيتي" title="إغلاق" class="w-8 h-8 rounded-lg bg-[#161616] hover:bg-[#252525] border border-white/15 text-stone-200 text-sm font-bold flex items-center justify-center shrink-0 cursor-pointer transition active:scale-95">×</button>
         </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button type="button" id="aiHistoryToggleBtn" onclick="toggleAiHistoryView()" title="عرض سجل المحادثة" class="h-8 px-2 rounded-lg bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/45 text-[#f3d266] text-[10.5px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">📜 السجل</button>
-          <button type="button" id="aiAutoSpeakBtn" onclick="toggleAiAutoSpeak()" title="تفعيل أو إيقاف القراءة الصوتية لردود الشيف" class="h-8 px-2 rounded-lg bg-[#241c0d] border border-[#D4AF37]/75 text-[#D4AF37] text-[10.5px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">🔊 صوت</button>
-          <button type="button" onclick="resetAiChat()" title="محادثة جديدة" class="h-8 px-2 rounded-lg bg-[#161616] hover:bg-[#222222] border border-[#D4AF37]/45 text-[#D4AF37] text-[10.5px] font-bold flex items-center justify-center whitespace-nowrap cursor-pointer transition active:scale-95">🔄</button>
-          <button type="button" onclick="closeAiModal()" aria-label="إغلاق شيف سويت سيتي" class="w-8 h-8 rounded-lg bg-[#161616] hover:bg-[#252525] border border-white/15 text-stone-200 text-sm font-bold flex items-center justify-center cursor-pointer transition active:scale-95">×</button>
+        <div class="flex items-center justify-end gap-1.5 shrink-0">
+          <button type="button" id="aiHistoryToggleBtn" onclick="toggleAiHistoryView()" title="عرض سجل المحادثة" class="h-7 px-2.5 rounded-lg bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/45 text-[#f3d266] text-[11px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">📜 السجل</button>
+          <button type="button" id="aiAutoSpeakBtn" onclick="toggleAiAutoSpeak()" title="تفعيل أو إيقاف القراءة الصوتية لردود الشيف" class="h-7 px-2.5 rounded-lg bg-[#241c0d] border border-[#D4AF37]/75 text-[#D4AF37] text-[11px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">🔊 صوت</button>
+          <button type="button" onclick="resetAiChat()" title="محادثة جديدة" class="h-7 px-2.5 rounded-lg bg-[#161616] hover:bg-[#222222] border border-[#D4AF37]/45 text-[#D4AF37] text-[11px] font-bold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition active:scale-95">🔄 جديد</button>
         </div>
       </div>
 
@@ -2273,11 +2306,11 @@
         <button type="button" onclick="sendAiPrompt('🍫 لعشاق الشوكولاتة')" class="h-7 px-2.5 rounded-full bg-[#161616] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#f3d266] text-[11px] font-bold whitespace-nowrap shrink-0 flex items-center cursor-pointer transition active:scale-95">🍫 شوكولاتة</button>
       </div>
 
-      <div id="aiMessagesBox" class="flex-1 min-h-0 flex flex-col justify-center overflow-hidden"></div>
+      <div id="aiMessagesBox" class="flex-1 min-h-0 flex flex-col justify-start gap-2 overflow-y-auto overscroll-contain no-scrollbar py-1"></div>
 
-      <div class="flex items-center gap-1.5 shrink-0 p-1 rounded-2xl bg-[#161616] border border-[#D4AF37]/60 focus-within:border-[#D4AF37]">
+      <div class="flex items-center gap-1.5 shrink-0 p-1 rounded-2xl bg-[#161616] border border-[#D4AF37]/60 focus-within:border-[#D4AF37] mb-[env(safe-area-inset-bottom)]">
         <button type="button" id="aiVoiceMicBtn" onclick="toggleAiVoiceInput()" title="تحدث بصوتك مع شيف سويت" class="w-9 h-9 rounded-full bg-[#0F0F0F] hover:bg-[#221c10] border border-[#D4AF37]/50 text-[#D4AF37] text-sm flex items-center justify-center cursor-pointer shrink-0 transition active:scale-95">🎤</button>
-        <input id="aiQuestionInput" type="text" onkeydown="if(event.key==='Enter') sendAiPrompt()" placeholder="اكتب طلبك أو ميزانيتك..." class="flex-1 min-w-0 py-1.5 px-2 bg-transparent border-0 text-[16px] text-white placeholder-stone-400 outline-none" />
+        <input id="aiQuestionInput" type="text" style="font-size:16px" onkeydown="if(event.key==='Enter') sendAiPrompt()" placeholder="اكتب طلبك أو ميزانيتك..." class="flex-1 min-w-0 py-1.5 px-2 bg-transparent border-0 text-[16px] text-white placeholder-stone-400 outline-none" />
         <button type="button" onclick="sendAiPrompt()" class="h-9 px-3.5 rounded-xl bg-[#D4AF37] hover:brightness-110 text-[#0F0F0F] font-bold text-xs cursor-pointer shrink-0 whitespace-nowrap transition active:scale-95">إرسال</button>
       </div>
     </div>
@@ -4003,30 +4036,45 @@
     }
 
     async function fetchAppsScriptGet(targetUrl) {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return null;
+      }
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => { try { controller.abort(); } catch (e) {} }, 12000) : null;
       try {
         const sep = targetUrl.includes('?') ? '&' : '?';
-        const res = await fetch(targetUrl + sep + '_t=' + Date.now(), {
-          method: 'GET',
-          cache: 'no-store',
-          redirect: 'follow',
-          signal: controller.signal
-        });
-        if (!res.ok) {
-          throw new Error('HTTP_' + res.status);
+        const requestUrl = targetUrl + sep + '_t=' + Date.now();
+        let res = null;
+        try {
+          res = await fetch(requestUrl, {
+            method: 'GET',
+            redirect: 'follow',
+            ...(controller ? { signal: controller.signal } : {})
+          });
+        } catch (primaryErr) {
+          if (primaryErr && primaryErr.name === 'AbortError') return null;
+          try {
+            res = await fetch(requestUrl, { method: 'GET', redirect: 'follow' });
+          } catch (retryErr) {
+            return null;
+          }
+        }
+        if (!res || !res.ok) {
+          return null;
         }
         const raw = await res.text();
         let parsed = null;
         try {
           parsed = JSON.parse(raw);
         } catch (parseErr) {
-          console.error('[SweetCity Sync] Non-JSON response from API_URL:', parseErr, raw ? raw.slice(0, 240) : '');
-          throw new Error('NON_JSON_RESPONSE');
+          console.warn('[SweetCity Sync] Non-JSON response from API_URL:', parseErr, raw ? raw.slice(0, 240) : '');
+          return null;
         }
         return extractAppsScriptPayload(parsed);
+      } catch (e) {
+        return null;
       } finally {
-        clearTimeout(timeoutId);
+        if (timeoutId) clearTimeout(timeoutId);
       }
     }
 
@@ -4462,7 +4510,7 @@
             if (liveSyncedOk) return;
           }
         } catch (err) {
-          console.error('[SweetCity Sync] API_URL fetch failed:', err);
+          console.warn('[SweetCity Sync] API_URL fetch unavailable, using fallback:', err && err.message ? err.message : err);
           if (showNotification) {
             showToast('⚠️ تعذر الاتصال بالسيرفر المباشر — جاري عرض النسخة الاحتياطية.', true);
           }
@@ -4470,13 +4518,13 @@
       }
 
       if (activeSheetId && activeSheetId.length > 10) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 12000);
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => { try { controller.abort(); } catch (e) {} }, 12000) : null;
         try {
           const match = activeSheetId.match(/\/d\/([a-zA-Z0-9-_]+)/);
           const cleanId = match ? match[1] : activeSheetId;
           const gvizUrl = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:json&sheet=Products&_t=${Date.now()}`;
-          const res = await fetch(gvizUrl, { method: 'GET', redirect: 'follow', cache: 'no-store', signal: controller.signal });
+          const res = await fetch(gvizUrl, { method: 'GET', redirect: 'follow', ...(controller ? { signal: controller.signal } : {}) });
           const text = await res.text();
           const jsonStart = text.indexOf('{');
           const jsonEnd = text.lastIndexOf('}');
@@ -4572,10 +4620,10 @@
             }
           }
         } catch (err) {
-          console.error('[SweetCity Sync] Gviz fallback failed:', err);
+          console.warn('[SweetCity Sync] Gviz fallback unavailable:', err && err.message ? err.message : err);
           if (showNotification) showToast('⚠️ تعذر قراءة الجدول، تأكد أن إعداد مشاركة الشيت (Anyone with the link).', true);
         } finally {
-          clearTimeout(timeoutId);
+          if (timeoutId) clearTimeout(timeoutId);
         }
       }
 
@@ -6391,7 +6439,6 @@
         const sep = apiUrl.includes('?') ? '&' : '?';
         const res = await fetch(`${apiUrl}${sep}action=getCustomerPoints&phone=${encodeURIComponent(cleanPhone)}&_t=${Date.now()}`, {
           method: 'GET',
-          cache: 'no-store',
           redirect: 'follow',
           signal: controller.signal
         });
@@ -7126,21 +7173,14 @@
 
     function launchWhatsAppInstant(waUrl) {
       try {
-        const a = document.createElement('a');
-        a.href = waUrl;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        window.open(waUrl, '_blank');
         return true;
       } catch (e) {
         return false;
       }
     }
 
-    async function submitOrderWhatsApp() {
+    function submitOrderWhatsApp() {
       if (isSubmittingOrder) return;
       const submitBtn = document.getElementById('cartSubmitBtn');
       const submitIcon = document.getElementById('cartSubmitIcon');
@@ -7206,17 +7246,11 @@
         isSubmittingOrder = true;
         if (submitBtn) submitBtn.disabled = true;
         if (submitIcon) submitIcon.textContent = '⏳';
-        if (submitText) submitText.textContent = 'جاري التحقق من الأسعار وحفظ الطلب...';
+        if (submitText) submitText.textContent = 'جاري تجهيز الطلب وفتح واتساب...';
 
         saveCustomerInfoToLocal();
 
-        // مطابقة حية قبل إرسال الطلب مباشرة مع أحدث بيانات Products (بواسطة id)
-        if ((Date.now() - (_scLastSyncTime || 0)) > 10000 && typeof syncFromGoogleSheet === 'function' && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
-          try {
-            await syncFromGoogleSheet(false);
-          } catch (e) {}
-        }
-
+        // مطابقة متزامنة سريعة مع بيانات المنيو الحالية قبل تجهيز الرابط مباشرة
         const verifyRes = typeof reconcileCartWithMenu === 'function'
           ? reconcileCartWithMenu({ silentToast: true })
           : { hasChanges: false, removedNames: [], priceUpdatedNames: [] };
@@ -7363,17 +7397,46 @@
           Notes: notes
         };
 
-        // 1) إرسال الطلب للسيرفر وانتظار تأكيد الحفظ قبل مسح السلة
-        const res = await sendKeepaliveServerPost({ action: 'newOrder', order: orderPayload });
-        if (!res || res.ok !== true || res.error) {
-          const errDetail = (res && res.error) ? String(res.error) : 'تعذر الاتصال بالسيرفر لتأكيد حفظ الطلب حالياً';
-          const cartErr = document.getElementById('errCartEmpty');
-          if (cartErr) {
-            cartErr.textContent = '⚠️ لم يتم مسح السلة: ' + errDetail + ' — اضغط تأكيد للمحاولة مرة أخرى.';
-            cartErr.classList.remove('hidden');
-          }
-          showToast('⚠️ ' + errDetail + ' — سلتك ما زالت محفوظة.', true);
-          return;
+        // 1) فتح واتساب مباشرة وبشكل متزامن (مرة واحدة فقط) داخل نفس حدث الضغطة قبل أي fetch
+        const waWin = window.open(waUrl, '_blank');
+        if (!waWin) { window.location.href = waUrl; }
+
+        // 2) إرسال الطلب للسيرفر في الخلفية عبر fetch keepalive دون تعطيل فتح واتساب
+        const apiUrl = getCloudApiUrl();
+        const serverSavePromise = (apiUrl && apiUrl.startsWith('https://script.google.com/'))
+          ? fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'newOrder', order: orderPayload }),
+              redirect: 'follow',
+              keepalive: true
+            }).then(res => res.text()).then(txt => {
+              try { return JSON.parse(txt); } catch (e) { return null; }
+            }).catch(() => null)
+          : Promise.resolve(null);
+
+        if (redeemedPoints > 0) {
+          LOYALTY_STATE.points = loyaltyInfo.remainingPoints;
+          const loyaltyOrderTotal = Math.max(0, Number((subtotal - totalDiscount).toFixed(2))) || total;
+          serverSavePromise.then(res => {
+            if (res && res.ok === true && !res.error) {
+              setTimeout(() => {
+                registerLoyaltyAfterOrder({
+                  phone: phone,
+                  customerPhone: phone,
+                  customerName: name,
+                  branchId: activeSheetBranchId,
+                  preferredBranch: activeSheetBranchId,
+                  orderId: newOrderId,
+                  orderTotal: loyaltyOrderTotal,
+                  redeemedPoints: redeemedPoints,
+                  loyaltyDiscount: loyaltyDiscount,
+                  earnedPoints: 0,
+                  promoCode: appliedPromoCode || ''
+                });
+              }, 800);
+            }
+          }).catch(() => {});
         }
 
         try {
@@ -7402,46 +7465,14 @@
         const tyBadgeEl = document.getElementById('tyTrackingBadge');
         if (tyHeaderEl) tyHeaderEl.textContent = `شكراً لطلبك من سويت سيتي 1999 يا ${name}!`;
         if (tyBadgeEl) tyBadgeEl.textContent = `Order ID: #${newOrderId}`;
-        const aiNoteBox = document.getElementById('tyAiNoteBox');
-        if (aiNoteBox) {
-          aiNoteBox.textContent = `شكراً جزيلاً لك يا ${name} 🌹 على طلبك من مخبز سويت سيتي 1999! تم تسجيل طلبك رقم #${newOrderId} في النظام بنجاح وإرسال الفاتورة عبر واتساب. ✨🥐🎂`;
-          aiNoteBox.className = 'p-3 rounded-2xl bg-gradient-to-b from-[#231d11] to-[#14110a] border border-[#d4af37]/45 text-xs text-stone-100 leading-relaxed text-center font-bold';
-        }
         const tyTotalEl = document.getElementById('tyTotalAmount');
         const tyInvoiceEl = document.getElementById('tyInvoicePre');
         const tyWaBtn = document.getElementById('tyWhatsAppBtn');
         if (tyTotalEl) tyTotalEl.textContent = total + ' ج.م';
         if (tyInvoiceEl) tyInvoiceEl.textContent = msg;
         if (tyWaBtn) tyWaBtn.href = waUrl;
-        document.getElementById('thankYouModal')?.classList.remove('hidden');
-        syncModalBodyScrollLock();
-        scPushModalHistory('thankYouModal');
 
-        // 2) فتح واتساب بعد تأكيد الحفظ من السيرفر
-        launchWhatsAppInstant(waUrl);
-
-        // خصم النقاط المستبدلة فقط بعد 800ms مع earnedPoints: 0؛ وعند redeemedPoints === 0 لا يتم استدعاء registerOrderLoyalty نهائياً
-        if (redeemedPoints > 0) {
-          LOYALTY_STATE.points = loyaltyInfo.remainingPoints;
-          const loyaltyOrderTotal = Math.max(0, Number((subtotal - totalDiscount).toFixed(2))) || total;
-          setTimeout(() => {
-            registerLoyaltyAfterOrder({
-              phone: phone,
-              customerPhone: phone,
-              customerName: name,
-              branchId: activeSheetBranchId,
-              preferredBranch: activeSheetBranchId,
-              orderId: newOrderId,
-              orderTotal: loyaltyOrderTotal,
-              redeemedPoints: redeemedPoints,
-              loyaltyDiscount: loyaltyDiscount,
-              earnedPoints: 0,
-              promoCode: appliedPromoCode || ''
-            });
-          }, 800);
-        }
-
-        // 3) مسح السلة فقط بعد تأكيد نجاح الحفظ من السيرفر
+        // 3) تنظيف السلة وإغلاق سلة الدفع وعرض إشعار تأكيد خفيف (Toast) لا يعطل المستخدم
         cart = [];
         APPLIED_PROMO = null;
         LOYALTY_STATE.usePoints = false;
@@ -7457,6 +7488,7 @@
           localStorage.removeItem('SC_CART_V1');
         } catch (e) {}
         closeCartModal();
+        showToast(`✅ تم تأكيد طلبك #${newOrderId} بنجاح وجاري فتح واتساب لإرسال الفاتورة!`, false);
       } catch (err) {
         showToast('⚠️ حدث خطأ غير متوقع أثناء تجهيز الفاتورة، سلتك محفوظة — يرجى المحاولة مرة أخرى.', true);
       } finally {
@@ -7629,16 +7661,7 @@
       }
     }
 
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      try {
-        selectBestArabicVoice();
-        if (typeof window.speechSynthesis.addEventListener === 'function') {
-          window.speechSynthesis.addEventListener('voiceschanged', selectBestArabicVoice);
-        } else {
-          window.speechSynthesis.onvoiceschanged = selectBestArabicVoice;
-        }
-      } catch (e) {}
-    }
+    // تم تعطيل القارئ الآلي الروبوتي للمتصفح والاعتماد كلياً على الصوت البشري المصري من السيرفر الحي
 
     function getChefAudioPlayer() {
       if (!scChefAudioPlayer) {
@@ -7709,7 +7732,6 @@
 
     function unlockChefAudioPlayback() {
       try {
-        selectBestArabicVoice();
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
           if (!scChefAudioCtx) {
@@ -7723,18 +7745,6 @@
           src.buffer = buf;
           src.connect(scChefAudioCtx.destination);
           if (typeof src.start === 'function') src.start(0);
-        }
-        let primedSpeechOnce = window._scChefSpeechUnlocked === true;
-        if (!primedSpeechOnce && typeof window !== 'undefined' && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function' && !window.speechSynthesis.speaking) {
-          try {
-            window._scChefSpeechUnlocked = true;
-            const silentUtter = new window.SpeechSynthesisUtterance(' ');
-            silentUtter.volume = 0;
-            silentUtter.rate = 1.02;
-            silentUtter.pitch = 1.0;
-            silentUtter.lang = 'ar-EG';
-            window.speechSynthesis.speak(silentUtter);
-          } catch (e) {}
         }
         const player = getChefAudioPlayer();
         if (!scChefAudioUnlocked && !scChefAudioUnlocking && !scIsChefPlayingAudio && player.paused) {
@@ -7873,7 +7883,7 @@
           if (sessionId === scSpeakSessionId) {
             setChefHeaderSpeechActive(false);
             setChefVoiceLoadingUI(false);
-            console.error('[SweetCity Chef Voice] HTML5 Audio playback failed.', ev);
+            console.warn('[SweetCity Chef Voice] HTML5 Audio playback failed.', ev);
           }
           finish(false);
         };
@@ -7897,7 +7907,7 @@
                 setChefHeaderSpeechActive(false);
                 setChefVoiceLoadingUI(false);
                 if (!err || err.name !== 'AbortError') {
-                  console.error('[SweetCity Chef Voice] Audio play() rejected:', err);
+                  console.warn('[SweetCity Chef Voice] Audio play() rejected:', err);
                 }
               }
               finish(false);
@@ -7913,7 +7923,7 @@
           if (sessionId === scSpeakSessionId) {
             setChefHeaderSpeechActive(false);
             setChefVoiceLoadingUI(false);
-            console.error('[SweetCity Chef Voice] Audio execution error:', err);
+            console.warn('[SweetCity Chef Voice] Audio execution error:', err);
           }
           finish(false);
         }
@@ -7996,113 +8006,11 @@
       return merged;
     }
 
-    function speakChefWithBrowserVoice(cleanText, sessionId, msgIdx) {
-      if (sessionId !== scSpeakSessionId) return false;
-      if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
-        setChefHeaderSpeechActive(false);
-        setChefVoiceLoadingUI(false);
-        return false;
-      }
-      try {
-        stopChefBrowserSpeech();
-        const segments = splitChefSpeechSegments(cleanText);
-        if (!segments.length) return false;
-        const preferredVoice = scBestArabicVoice || selectBestArabicVoice();
-
-        let speechMonitor = null;
-        const clearSpeechMonitor = () => {
-          if (speechMonitor) {
-            clearInterval(speechMonitor);
-            speechMonitor = null;
-          }
-        };
-
-        const speakSegmentAt = (idx) => {
-          if (sessionId !== scSpeakSessionId) {
-            clearSpeechMonitor();
-            return;
-          }
-          if (idx >= segments.length) {
-            clearSpeechMonitor();
-            scChefActiveUtterance = null;
-            setChefHeaderSpeechActive(false);
-            setChefVoiceLoadingUI(false);
-            return;
-          }
-
-          const utter = new window.SpeechSynthesisUtterance(segments[idx]);
-          if (preferredVoice) {
-            utter.voice = preferredVoice;
-            utter.lang = preferredVoice.lang || 'ar-EG';
-          } else {
-            utter.lang = 'ar-EG';
-          }
-          utter.rate = 1.06;
-          utter.pitch = 1.02;
-          utter.volume = 1.0;
-          scChefActiveUtterance = utter;
-
-          utter.onstart = () => {
-            if (sessionId === scSpeakSessionId) {
-              setChefVoiceLoadingUI(false);
-              setChefHeaderSpeechActive(true);
-            }
-          };
-
-          utter.onend = () => {
-            if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
-            if (sessionId !== scSpeakSessionId) return;
-            if (idx + 1 < segments.length) {
-              clearTimeout(scSpeakDelayTimer);
-              scSpeakDelayTimer = setTimeout(() => {
-                speakSegmentAt(idx + 1);
-              }, 120);
-            } else {
-              clearSpeechMonitor();
-              setChefHeaderSpeechActive(false);
-              setChefVoiceLoadingUI(false);
-            }
-          };
-
-          utter.onerror = () => {
-            clearSpeechMonitor();
-            if (scChefActiveUtterance === utter) scChefActiveUtterance = null;
-            if (sessionId === scSpeakSessionId) {
-              setChefHeaderSpeechActive(false);
-              setChefVoiceLoadingUI(false);
-            }
-          };
-
-          window.speechSynthesis.speak(utter);
-        };
-
-        setChefVoiceLoadingUI(false);
-        setChefHeaderSpeechActive(true);
-        speakSegmentAt(0);
-
-        clearSpeechMonitor();
-        speechMonitor = setInterval(() => {
-          try {
-            if (sessionId !== scSpeakSessionId) {
-              clearSpeechMonitor();
-              return;
-            }
-            if (!window.speechSynthesis || (!window.speechSynthesis.speaking && !window.speechSynthesis.pending && !scChefActiveUtterance && !scSpeakDelayTimer)) {
-              clearSpeechMonitor();
-              setChefHeaderSpeechActive(false);
-              setChefVoiceLoadingUI(false);
-            }
-          } catch (err) {
-            clearSpeechMonitor();
-          }
-        }, 650);
-
-        return true;
-      } catch (e) {
-        setChefHeaderSpeechActive(false);
-        setChefVoiceLoadingUI(false);
-        return false;
-      }
+    function speakChefWithBrowserVoice() {
+      // تم تعطيل الصوت الآلي الافتراضي للمتصفح والاعتماد على الصوت البشري المصري من السيرفر عبر Audio()
+      setChefHeaderSpeechActive(false);
+      setChefVoiceLoadingUI(false);
+      return false;
     }
 
     async function speakChefReply(rawText, msgIdx) {
@@ -8112,48 +8020,36 @@
       stopChefSpeaking();
       const sessionId = scSpeakSessionId;
 
-      // 1. تشغيل فوري في 0.01 ثانية من ذاكرة التخزين المؤقت عبر نفس عنصر Audio المفتوح
+      // 1. تشغيل فوري من ذاكرة التخزين المؤقت عبر كائن Audio() بالصوت البشري المصري من السيرفر
       const cached = scChefAudioCache.get(cleanText);
       if (cached && cached.dataUrl) {
-        const played = await playChefBase64Audio(cached.dataUrl, cached.mimeType, sessionId, msgIdx);
-        if (!played && sessionId === scSpeakSessionId) {
-          if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
-            setChefHeaderSpeechActive(false);
-          }
-        }
+        await playChefBase64Audio(cached.dataUrl, cached.mimeType, sessionId, msgIdx);
         return;
       }
 
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
-          setChefHeaderSpeechActive(false);
-        }
+        setChefHeaderSpeechActive(false);
+        setChefVoiceLoadingUI(false);
         return;
       }
 
       const targetUrl = (typeof SCRIPT_URL === 'string' && SCRIPT_URL) ? SCRIPT_URL : API_URL;
       if (!targetUrl || !targetUrl.startsWith('https://')) {
-        if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
-          setChefHeaderSpeechActive(false);
-        }
+        setChefHeaderSpeechActive(false);
+        setChefVoiceLoadingUI(false);
         return;
       }
 
       setChefVoiceLoadingUI(true, msgIdx);
 
-      // 2. إذا كان التحميل المسبق قيد التنفيذ لنفس الجملة، انتظاره دون طلب مكرر
+      // 2. إذا كان التحميل المسبق قيد التنفيذ لنفس الجملة، انتظاره دون طلب مكرر ودون تجميد الواجهة
       const inFlightPrefetch = scChefAudioPrefetchPromises.get(cleanText);
       if (inFlightPrefetch) {
         try {
           const prefetched = await inFlightPrefetch;
           if (sessionId !== scSpeakSessionId) return;
           if (prefetched && prefetched.dataUrl) {
-            const playedPrefetch = await playChefBase64Audio(prefetched.dataUrl, prefetched.mimeType, sessionId, msgIdx);
-            if (!playedPrefetch && sessionId === scSpeakSessionId) {
-              if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
-                setChefHeaderSpeechActive(false);
-              }
-            }
+            await playChefBase64Audio(prefetched.dataUrl, prefetched.mimeType, sessionId, msgIdx);
             return;
           }
         } catch (e) {
@@ -8165,23 +8061,16 @@
       scChefSpeakAbortController = controller;
       const timeoutId = setTimeout(() => {
         try { controller.abort(); } catch (e) {}
-      }, 8000);
+      }, 9000);
 
       try {
         const entry = await fetchChefVoiceAudioEntry(cleanText, controller.signal);
         if (sessionId !== scSpeakSessionId) return;
-        const playedServer = await playChefBase64Audio(entry.dataUrl, entry.mimeType, sessionId, msgIdx);
-        if (!playedServer && sessionId === scSpeakSessionId) {
-          if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
-            setChefHeaderSpeechActive(false);
-          }
-        }
+        await playChefBase64Audio(entry.dataUrl, entry.mimeType, sessionId, msgIdx);
       } catch (err) {
         if (sessionId === scSpeakSessionId) {
           setChefVoiceLoadingUI(false);
-          if (!speakChefWithBrowserVoice(cleanText, sessionId, msgIdx)) {
-            setChefHeaderSpeechActive(false);
-          }
+          setChefHeaderSpeechActive(false);
         }
       } finally {
         clearTimeout(timeoutId);
@@ -8196,6 +8085,11 @@
       return speakChefReply(rawText);
     }
     window.speakChefText = speakChefText;
+
+    function talkChef(rawText, msgIdx) {
+      return speakChefReply(rawText, msgIdx);
+    }
+    window.talkChef = talkChef;
 
     function speakAiMessageByIndex(idx) {
       unlockChefAudioPlayback();
@@ -8532,8 +8426,8 @@
         return;
       }
 
-      // وضع الشاشة الواحدة المدمجة بدون تمرير (Single-Screen Zero-Scroll)
-      box.className = 'flex-1 min-h-0 flex flex-col justify-center gap-2 overflow-hidden';
+      // منطقة الرسائل وكروت الترشيحات قابلة للتمرير بسلاسة في المنتصف مع بقاء الهيدر وشريط الإدخال ثابتين
+      box.className = 'flex-1 min-h-0 flex flex-col justify-start gap-2 overflow-y-auto overscroll-contain no-scrollbar py-1';
 
       let latestAssistantIdx = -1;
       for (let i = aiChatHistory.length - 1; i >= 0; i--) {
@@ -10059,11 +9953,16 @@
       }
     });
 
-    setInterval(function () {
+    const _scSyncIntervalId = setInterval(function () {
       if (document.visibilityState === 'visible' && !isSubmittingOrder) {
         syncFromGoogleSheet(false);
       }
     }, 20000);
+
+    window.addEventListener('pagehide', function () {
+      clearInterval(_scSyncIntervalId);
+      if (typeof stopChefSpeaking === 'function') stopChefSpeaking();
+    });
   </script>
   <script>
     /**
