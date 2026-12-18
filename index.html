@@ -433,29 +433,27 @@
       gap: 6px;
     }
     #cartModal .sc-seg-btn {
-      padding: 6px 8px;
+      padding: 8px 8px;
     }
     #cartModal #cartItemsContainer > div {
-      padding: 4px 8px;
+      padding: 7px 10px;
     }
     #cartModal #cartUpsellWrap {
-      height: 44px;
-      max-height: 44px;
-      padding: 4px 6px;
+      padding: 6px 8px;
       display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow: hidden;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
     }
     #cartModal #cartUpsellWrap.hidden {
       display: none !important;
     }
     #cartModal #cartUpsellWrap .sc-upsell-card {
       flex: 0 0 auto;
-      min-width: 156px;
-      max-width: 210px;
-      height: 36px;
-      padding: 3px 6px;
+      min-width: 152px;
+      max-width: 204px;
+      height: 38px;
+      padding: 4px 7px;
       border-radius: 10px;
       flex-direction: row;
       align-items: center;
@@ -471,8 +469,52 @@
       width: auto !important;
       flex-shrink: 0;
       padding: 4px 8px !important;
-      font-size: 9.5px !important;
+      font-size: 10px !important;
       white-space: nowrap;
+    }
+    #cartModal input,
+    #cartModal select,
+    #cartModal textarea {
+      font-size: 16px !important;
+    }
+    #cartModal .sc-cart-shell {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #0F0F0F;
+      padding-top: max(8px, env(safe-area-inset-top, 0px));
+      padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 640px) {
+      #cartModal .sc-cart-shell {
+        max-width: 32rem;
+        height: min(92dvh, 760px);
+        max-height: 92dvh;
+        border-radius: 22px;
+        border: 2px solid #D4AF37;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+    }
+    #cartModal .sc-cart-scroll-body {
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    body.sc-cart-open #menuSearchWrap,
+    body.sc-cart-open #categoriesBar,
+    body.sc-cart-open #scStickyCatBar,
+    body.sc-cart-open #floatingCartBar,
+    body.sc-cart-open #scBackToTopBtn,
+    body.sc-cart-open #scSpaTabsBar {
+      visibility: hidden !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
     }
     .sc-action-btn {
       border-radius: 10px !important;
@@ -772,10 +814,13 @@
       z-index: 1120 !important;
     }
     #cartModal {
-      z-index: 1130 !important;
+      z-index: 2000 !important;
     }
     #thankYouModal {
-      z-index: 1140 !important;
+      z-index: 2100 !important;
+    }
+    #scToast {
+      z-index: 2200 !important;
     }
     #cartModal:not(.hidden) > div,
     #ordersModal:not(.hidden) > div,
@@ -2052,39 +2097,36 @@
   <!-- زر العودة للأعلى الدائري الذهبي (يظهر عند التمرير للأسفل فقط) -->
   <button type="button" id="scBackToTopBtn" onclick="scrollBackToTop()" aria-label="العودة للأعلى" title="العودة للأعلى" class="sc-back-to-top">↑</button>
 
-  <!-- نافذة سلة الطلبات وتأكيد الفاتورة - هيكل مرن مع هيدر وفوتر ثابتين وتمرير سلس -->
-  <div id="cartModal" onclick="if(event.target===this) closeCartModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-1 sm:p-2.5 overflow-y-auto">
-    <div class="card-surface w-full max-w-md max-h-[96vh] max-h-[96dvh] rounded-[20px] p-2 sm:p-2.5 border-2 border-[#D4AF37] bg-[#0F0F0F] flex flex-col gap-1 shadow-2xl">
+  <!-- نافذة سلة الطلبات وتأكيد الفاتورة - شاشة مستقلة كاملة مع هيدر وفوتر ثابتين وتمرير سلس -->
+  <div id="cartModal" onclick="if(event.target===this) closeCartModal()" class="hidden fixed inset-0 bg-[#0F0F0F] sm:bg-black/90 flex items-center justify-center p-0 sm:p-3 overflow-hidden">
+    <div class="sc-cart-shell card-surface px-3 sm:px-4 shadow-2xl gap-2">
+      <!-- 1) هيدر علوي ثابت -->
       <div class="shrink-0">
-        <div class="flex items-center justify-between gap-1 pb-1 border-b border-[#D4AF37]/25">
-          <h2 class="text-[11px] sm:text-sm font-black text-[#D4AF37] whitespace-nowrap shrink-0">🛒 سلة الطلبات<span class="hidden sm:inline"> وتأكيد الفاتورة</span></h2>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="returnToMenuFromModal('cartModal')" class="px-2 py-1 rounded-lg bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 text-[10px] font-black cursor-pointer transition active:scale-95 whitespace-nowrap shrink-0">→ الرجوع للمنيو</button>
-            <button type="button" id="clearCartBtn" onclick="clearCart()" style="display:none;" class="items-center gap-1 px-2 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10px] font-black cursor-pointer transition shrink-0 whitespace-nowrap">🗑️ إفراغ</button>
-            <button type="button" onclick="closeCartModal()" aria-label="إغلاق السلة" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#1c1912] border border-[#D4AF37]/30 text-stone-300 flex items-center justify-center text-sm font-bold cursor-pointer shrink-0">×</button>
+        <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-[#D4AF37]/30">
+          <h2 class="text-sm sm:text-base font-black text-[#D4AF37] whitespace-nowrap shrink-0">🛒 سلة الطلبات</h2>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="returnToMenuFromModal('cartModal')" class="px-2.5 py-1 rounded-lg bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 text-[10.5px] font-black cursor-pointer transition active:scale-95 whitespace-nowrap shrink-0">→ الرجوع للمنيو</button>
+            <button type="button" id="clearCartBtn" onclick="clearCart()" style="display:none;" class="items-center gap-1 px-2 py-1 rounded-lg bg-[#251814] hover:bg-red-950/80 border border-red-500/45 text-red-300 text-[10.5px] font-black cursor-pointer transition shrink-0 whitespace-nowrap">🗑️ إفراغ</button>
+            <button type="button" onclick="closeCartModal()" aria-label="إغلاق السلة" class="w-7 h-7 rounded-full bg-[#1c1912] border border-[#D4AF37]/35 text-stone-200 flex items-center justify-center text-base font-bold cursor-pointer shrink-0">×</button>
           </div>
         </div>
       </div>
 
-      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-1">
-        <div class="relative overflow-hidden px-2.5 py-1.5 rounded-xl bg-[#1a1710] border border-[#D4AF37]/30 flex items-center justify-between gap-2 text-[10px] font-black">
+      <!-- 2) منطقة وسطى قابلة للتمرير بسلاسة -->
+      <div class="sc-cart-scroll-body no-scrollbar space-y-2.5 py-1">
+        <div class="relative overflow-hidden px-3 py-2 rounded-xl bg-[#1a1710] border border-[#D4AF37]/30 flex items-center justify-between gap-2 text-[10.5px] font-black">
           <span id="freeDelivText" class="text-white truncate flex-1 min-w-0 leading-tight">🎁 أضف منتجات للحصول على توصيل مجاني!</span>
           <span id="freeDelivPct" class="hidden" aria-hidden="true">0 ج.م</span>
           <div class="absolute bottom-0 inset-x-0 h-[2px] bg-black/70 overflow-hidden">
             <div id="freeDelivBar" class="h-full transition-all duration-300" style="width:0%; background: linear-gradient(90deg, #D4AF37, #22c55e);"></div>
           </div>
         </div>
-        <div id="cartItemsContainer" class="space-y-1 max-h-[125px] overflow-y-auto no-scrollbar pr-0.5"></div>
 
-        <!-- محرك زيادة المبيعات الذكي داخل السلة (صف أفقي مضغوط <= 44px) -->
-        <div id="cartUpsellWrap" class="hidden rounded-xl bg-[#15120c] border border-[#D4AF37]/35">
-          <div class="shrink-0 flex items-center gap-1">
-            <span class="text-[10px] font-black text-[#D4AF37] whitespace-nowrap">✨ دلّع طلبك:</span>
-          </div>
-          <div id="cartUpsellList" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-        </div>
+        <!-- الأصناف المختارة -->
+        <div id="cartItemsContainer" class="space-y-1.5"></div>
 
-        <div class="space-y-1">
+        <!-- اختيار الاستلام/التوصيل + الاسم + الموبايل + العنوان الحر -->
+        <div class="space-y-2">
           <div class="sc-segmented-control" role="tablist" aria-label="طريقة الاستلام">
             <button type="button" id="btnDelivHome" onclick="setDeliveryMethod('delivery')" class="sc-seg-btn active">
               <span>🛵</span><span>توصيل للمنزل</span>
@@ -2094,41 +2136,35 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-2 gap-1">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             <div class="min-w-0">
-              <input id="custName" type="text" oninput="clearCheckoutFieldError('custName')" placeholder="الاسم بالكامل *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#D4AF37]/30 text-[16px] text-white outline-none focus:border-[#D4AF37]" />
+              <input id="custName" type="text" oninput="clearCheckoutFieldError('custName')" placeholder="الاسم بالكامل *" class="w-full py-2 px-3 rounded-xl bg-[#110f0a] border border-[#D4AF37]/30 text-[16px] text-white outline-none focus:border-[#D4AF37]" />
               <p id="errCustName" class="sc-field-err-msg hidden"></p>
             </div>
             <div class="min-w-0">
-              <input id="custPhone" type="tel" maxlength="20" dir="ltr" oninput="handleCustPhoneInput(this)" placeholder="الموبايل 01xxxxxxxxx *" class="w-full py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#D4AF37]/30 text-[16px] text-white text-left outline-none focus:border-[#D4AF37]" />
+              <input id="custPhone" type="tel" maxlength="20" dir="ltr" oninput="handleCustPhoneInput(this)" placeholder="الموبايل 01xxxxxxxxx *" class="w-full py-2 px-3 rounded-xl bg-[#110f0a] border border-[#D4AF37]/30 text-[16px] text-white text-left outline-none focus:border-[#D4AF37]" />
               <p id="errCustPhone" class="sc-field-err-msg hidden"></p>
             </div>
           </div>
 
-          <div id="deliveryAddressSection" class="space-y-1">
-            <div class="min-w-0">
-              <select id="custZone" onchange="handleZoneChange()" aria-label="اختر المنطقة السكنية للتوصيل" class="w-full h-[38px] py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#D4AF37]/35 text-[16px] font-bold text-white outline-none focus:border-[#D4AF37]">
-                <option value="">-- اختر المنطقة السكنية للتوصيل * --</option>
-              </select>
-              <p id="errCustZone" class="sc-field-err-msg hidden"></p>
-            </div>
-            <div class="flex items-center gap-1">
-              <input id="custAddress" type="text" oninput="clearCheckoutFieldError('custAddress')" placeholder="العنوان بالتفصيل (الحي، الشارع، العمارة) *" class="flex-1 min-w-0 h-[38px] py-1.5 px-2.5 rounded-xl bg-[#110f0a] border border-[#D4AF37]/35 text-[16px] text-white outline-none focus:border-[#D4AF37]" />
-              <button type="button" onclick="detectGPS()" id="gpsBtn" aria-label="تحديد موقعي للدليفري (GPS)" class="h-[38px] max-w-[136px] py-1.5 px-2.5 rounded-xl border border-dashed border-[#D4AF37]/70 bg-[#272011] text-[#D4AF37] text-[10.5px] font-black flex items-center justify-center gap-1 hover:bg-[#322915] transition cursor-pointer shrink-0">
-                <span class="shrink-0">📍</span>
-                <span id="gpsBtnText" class="truncate">موقعي (GPS)</span>
+          <div id="deliveryAddressSection" class="space-y-1.5">
+            <div class="flex items-stretch gap-1.5">
+              <textarea id="custAddress" rows="2" oninput="clearCheckoutFieldError('custAddress')" aria-label="العنوان بالتفصيل" placeholder="اكتب عنوانك بالتفصيل (الحي، المجاورة، رقم العمارة، علامة مميزة)" class="flex-1 min-w-0 py-2 px-3 rounded-xl bg-[#110f0a] border border-[#D4AF37]/35 text-[16px] text-white leading-snug resize-none outline-none focus:border-[#D4AF37]"></textarea>
+              <button type="button" onclick="detectGPS()" id="gpsBtn" aria-label="تحديد موقعي للدليفري (GPS)" class="px-2.5 py-2 rounded-xl border border-dashed border-[#D4AF37]/70 bg-[#272011] text-[#D4AF37] text-[10.5px] font-black flex flex-col items-center justify-center gap-0.5 hover:bg-[#322915] transition cursor-pointer shrink-0 min-w-[78px]">
+                <span class="text-sm leading-none shrink-0">📍</span>
+                <span id="gpsBtnText" class="text-center leading-tight">موقعي<br/>(GPS)</span>
               </button>
             </div>
             <p id="errCustAddress" class="sc-field-err-msg hidden"></p>
           </div>
 
           <!-- خيار وقت الاستلام المفضل عند اختيار الاستلام من الفرع -->
-          <div id="pickupTimeSection" class="hidden p-1.5 rounded-xl bg-[#16130d] border border-emerald-500/35 space-y-1">
+          <div id="pickupTimeSection" class="hidden p-2 rounded-xl bg-[#16130d] border border-emerald-500/35 space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <label for="custPickupTime" class="text-[10.5px] font-black text-emerald-300">🕒 وقت الاستلام المفضل من الفرع</label>
-              <span class="text-[9.5px] font-bold text-[#D4AF37]">رسوم التوصيل: 0 ج.م</span>
+              <label for="custPickupTime" class="text-[11px] font-black text-emerald-300">🕒 وقت الاستلام المفضل من الفرع</label>
+              <span class="text-[10px] font-bold text-[#D4AF37]">رسوم التوصيل: 0 ج.م</span>
             </div>
-            <select id="custPickupTime" class="w-full py-1.5 px-2.5 rounded-xl bg-[#100e09] border border-[#D4AF37]/40 text-[16px] font-bold text-white outline-none focus:border-[#D4AF37]">
+            <select id="custPickupTime" class="w-full py-2 px-2.5 rounded-xl bg-[#100e09] border border-[#D4AF37]/40 text-[16px] font-bold text-white outline-none focus:border-[#D4AF37]">
               <option value="في أقرب وقت (خلال 20 دقيقة)">في أقرب وقت (خلال 20 دقيقة)</option>
               <option value="بعد 30 دقيقة">بعد 30 دقيقة</option>
               <option value="بعد ساعة">بعد ساعة</option>
@@ -2137,15 +2173,16 @@
             </select>
           </div>
 
-          <div class="p-1.5 rounded-xl bg-[#181510] border border-[#D4AF37]/30 space-y-1">
+          <!-- طريقة الدفع -->
+          <div class="p-2 rounded-xl bg-[#181510] border border-[#D4AF37]/30 space-y-1.5">
             <div class="grid grid-cols-3 gap-1">
-              <button type="button" id="payBtnCash" onclick="setPaymentMethod('cash')" class="py-1.5 px-1 rounded-lg border border-[#D4AF37] bg-[#362d17] text-[#D4AF37] font-black text-[9.5px] sm:text-[10px] leading-tight cursor-pointer">
+              <button type="button" id="payBtnCash" onclick="setPaymentMethod('cash')" class="py-2 px-1 rounded-lg border border-[#D4AF37] bg-[#362d17] text-[#D4AF37] font-black text-[10px] leading-tight cursor-pointer">
                 💵 الدفع عند الاستلام
               </button>
-              <button type="button" id="payBtnVodafone" onclick="setPaymentMethod('vodafone')" class="py-1.5 px-1 rounded-lg border border-stone-800 bg-[#110f0a] text-stone-300 font-black text-[9.5px] sm:text-[10px] leading-tight cursor-pointer">
+              <button type="button" id="payBtnVodafone" onclick="setPaymentMethod('vodafone')" class="py-2 px-1 rounded-lg border border-stone-800 bg-[#110f0a] text-stone-300 font-black text-[10px] leading-tight cursor-pointer">
                 📱 فودافون كاش
               </button>
-              <button type="button" id="payBtnInstapay" onclick="setPaymentMethod('instapay')" class="py-1.5 px-1 rounded-lg border border-stone-800 bg-[#110f0a] text-stone-300 font-black text-[9.5px] sm:text-[10px] leading-tight cursor-pointer">
+              <button type="button" id="payBtnInstapay" onclick="setPaymentMethod('instapay')" class="py-2 px-1 rounded-lg border border-stone-800 bg-[#110f0a] text-stone-300 font-black text-[10px] leading-tight cursor-pointer">
                 🏦 إنستا باي (InstaPay)
               </button>
             </div>
@@ -2168,16 +2205,16 @@
             </div>
           </div>
 
-          <!-- كود الخصم ونقاط الولاء مدمجان في بطاقة واحدة مضغوطة -->
-          <div class="p-1.5 rounded-xl bg-[#181510] border border-[#D4AF37]/30 space-y-1">
-            <div class="flex items-center gap-1">
+          <!-- كود الخصم ونقاط الولاء -->
+          <div class="p-2 rounded-xl bg-[#181510] border border-[#D4AF37]/30 space-y-1.5">
+            <div class="flex items-center gap-1.5">
               <input id="promoCodeInput" type="text" dir="ltr" maxlength="32" placeholder="كود الخصم (مثال: SWEET20)" class="flex-1 min-w-0 py-1.5 px-2.5 rounded-lg bg-[#110f0a] border border-[#D4AF37]/30 text-[16px] text-white text-left uppercase outline-none focus:border-[#D4AF37]" />
-              <button type="button" id="applyPromoBtn" onclick="applyPromoCode()" class="px-2.5 py-1.5 rounded-lg bg-[#2b2210] hover:bg-[#3a2e16] border border-[#D4AF37]/55 text-[#f3d266] text-[10px] font-black cursor-pointer transition shrink-0">🎁 تطبيق</button>
-              <button type="button" id="clearPromoBtn" onclick="clearPromoCode()" class="hidden px-2 py-1.5 rounded-lg bg-red-950/60 border border-red-500/40 text-red-200 text-[10px] font-black cursor-pointer shrink-0">✕</button>
+              <button type="button" id="applyPromoBtn" onclick="applyPromoCode()" class="px-2.5 py-2 rounded-lg bg-[#2b2210] hover:bg-[#3a2e16] border border-[#D4AF37]/55 text-[#f3d266] text-[10.5px] font-black cursor-pointer transition shrink-0">🎁 تطبيق</button>
+              <button type="button" id="clearPromoBtn" onclick="clearPromoCode()" class="hidden px-2.5 py-2 rounded-lg bg-red-950/60 border border-red-500/40 text-red-200 text-[10.5px] font-black cursor-pointer shrink-0">✕</button>
             </div>
             <div id="promoStatusMsg" class="hidden text-[10px] font-bold px-1"></div>
 
-            <div id="loyaltyBox" style="display: none;" class="hidden pt-1 border-t border-[#D4AF37]/20 flex items-center justify-between gap-1.5 flex-wrap">
+            <div id="loyaltyBox" style="display: none;" class="hidden pt-1.5 border-t border-[#D4AF37]/20 flex items-center justify-between gap-1.5 flex-wrap">
               <div class="flex items-center gap-1 min-w-0 flex-1">
                 <span class="text-xs shrink-0">👑</span>
                 <span id="loyaltyBalanceInfo" class="text-[10px] font-bold text-[#f4e4b8] truncate">نقاط الولاء: أدخل رقمك واستعلم</span>
@@ -2192,11 +2229,19 @@
               </div>
             </div>
           </div>
+
+          <!-- ترشيح «دلّع طلبك» بشكل مضغوط وغير مزدحم -->
+          <div id="cartUpsellWrap" class="hidden rounded-xl bg-[#15120c] border border-[#D4AF37]/30">
+            <div class="shrink-0 flex items-center justify-between gap-1">
+              <span class="text-[10px] font-black text-[#D4AF37] whitespace-nowrap">✨ دلّع طلبك:</span>
+            </div>
+            <div id="cartUpsellList" class="w-full min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          </div>
         </div>
       </div>
 
-      <!-- شريط الإجمالي وزر الإرسال مثبت بالأسفل في سطرين فقط -->
-      <div class="sticky bottom-0 z-10 shrink-0 bg-[#0F0F0F]/95 space-y-1 pt-1 border-t border-[#D4AF37]/25">
+      <!-- 3) فوتر سفلي ثابت يعرض ملخص الحساب وزر الإرسال -->
+      <div class="shrink-0 bg-[#0F0F0F] space-y-1.5 pt-2 border-t border-[#D4AF37]/30">
         <div id="summaryDiscountRow" class="hidden px-2.5 py-1 rounded-lg bg-emerald-950/50 border border-emerald-500/35 flex items-center justify-between text-[10px] font-black text-emerald-300">
           <span id="summaryDiscountLabel">🎁 خصم كود العرض</span>
           <span id="summaryDiscountAmount">-0 ج.م</span>
@@ -2205,7 +2250,7 @@
           <span id="summaryLoyaltyDiscountLabel">💎 خصم نقاط الولاء</span>
           <span id="summaryLoyaltyDiscountAmount" class="text-emerald-300">-0 ج.م</span>
         </div>
-        <div class="px-2.5 py-1.5 rounded-xl bg-[#15120c] border border-[#D4AF37]/30 flex items-center justify-between gap-1.5 text-[11px]">
+        <div class="px-3 py-2 rounded-xl bg-[#15120c] border border-[#D4AF37]/35 flex items-center justify-between gap-1.5 text-[11.5px]">
           <div class="text-stone-300 flex items-center gap-1.5 min-w-0 truncate">
             <span>الأصناف: <b><span id="summarySubtotal">0</span> ج</b></span>
             <span class="text-stone-600">|</span>
@@ -2218,7 +2263,7 @@
 
         <div id="errCartEmpty" class="hidden px-2.5 py-1 rounded-lg bg-red-950/70 border border-red-500/50 text-red-200 text-[10px] font-black text-center"></div>
 
-        <button type="button" id="cartSubmitBtn" onclick="submitOrderWhatsApp()" class="w-full bg-[#D4AF37] hover:bg-[#f2c94c] text-[#0F0F0F] font-black py-1.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+        <button type="button" id="cartSubmitBtn" onclick="submitOrderWhatsApp()" class="w-full bg-[#D4AF37] hover:bg-[#f2c94c] text-[#0F0F0F] font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition">
           <span id="cartSubmitIcon">✅</span>
           <span id="cartSubmitText">تأكيد وإرسال الطلب عبر واتساب</span>
         </button>
@@ -3448,7 +3493,7 @@
           ? 'rgba(239, 68, 68, 0.55)'
           : (isBusy ? 'rgba(251, 191, 36, 0.65)' : 'rgba(212, 175, 55, 0.35)');
       }
-      if (typeof renderZonesDropdown === 'function' && document.getElementById('custZone')) {
+      if (typeof renderZonesDropdown === 'function') {
         renderZonesDropdown();
       }
 
@@ -5010,28 +5055,104 @@
     let scRenderedCount = 0;
     const SC_BATCH_SIZE = 16;
 
+    function roundWeightKg(w) {
+      const n = Number(w);
+      if (!Number.isFinite(n) || n <= 0) return 0;
+      return Math.round(n * 100) / 100;
+    }
+
     function getCardActiveWeight(item) {
       const w = selectedWeights[item.id];
-      return (w && w > 0) ? w : 1;
+      return (w && w > 0) ? roundWeightKg(w) : 1;
     }
 
     function getItemCartKeyForCard(item) {
       const mode = getItemUnitMode(item);
       if (mode === 'weight') {
-        const w = getCardActiveWeight(item);
-        return `${item.id}_${w}`;
+        return `${item.id}_weight`;
       }
       return `${item.id}_${mode}`;
     }
 
+    function getCartWeightForItem(itemId) {
+      if (!Array.isArray(cart)) return 0;
+      let totalW = 0;
+      cart.forEach(c => {
+        if (c && Number(c.itemId) === Number(itemId) && c.unitMode === 'weight') {
+          totalW += (Number(c.weightFactor) || 0) * (Number(c.qty) || 1);
+        }
+      });
+      return roundWeightKg(totalW);
+    }
+
     function getItemCartQtyForCard(item) {
+      const mode = getItemUnitMode(item);
+      if (mode === 'weight') {
+        return getCartWeightForItem(item.id);
+      }
       const key = getItemCartKeyForCard(item);
       const existing = cart.find(c => c.key === key);
       return existing ? existing.qty : 0;
     }
 
+    function mergeWeightItemInCart(item, deltaKg) {
+      const cleanDelta = Math.round((Number(deltaKg) || 0) * 100) / 100;
+      if (!item || !cleanDelta) return false;
+      const activeKey = typeof resolveBranchKey === 'function' ? resolveBranchKey(window.CURRENT_BRANCH) : window.CURRENT_BRANCH;
+      if (!isItemAvailable(item)) return false;
+      if (cleanDelta > 0) {
+        if (typeof getItemBranchFlag === 'function' && !getItemBranchFlag(item, activeKey)) {
+          showToast('⚠️ هذا الصنف غير متاح في الفرع المختار حالياً', true);
+          return false;
+        }
+        if (typeof isDrinksAllowedForBranch === 'function' && typeof isDrinkItem === 'function' && !isDrinksAllowedForBranch(activeKey) && isDrinkItem(item)) {
+          showToast('⚠️ المشروبات متاحة حصرياً في فرع 18', true);
+          return false;
+        }
+      }
+      const canonicalKey = `${item.id}_weight`;
+      const rawPriceNum = Number(item.price);
+      const itemBasePrice = (Number.isFinite(rawPriceNum) && rawPriceNum > 0) ? rawPriceNum : 0;
+
+      // دمج أي صفوف قديمة لنفس الصنف في صف واحد موحد
+      let currentWeight = 0;
+      for (let i = cart.length - 1; i >= 0; i--) {
+        const c = cart[i];
+        if (c && Number(c.itemId) === Number(item.id) && c.unitMode === 'weight') {
+          currentWeight += (Number(c.weightFactor) || 0) * (Number(c.qty) || 1);
+          cart.splice(i, 1);
+        }
+      }
+      currentWeight = roundWeightKg(currentWeight);
+      const nextWeight = roundWeightKg(currentWeight + cleanDelta);
+
+      if (nextWeight > 0) {
+        const exactPrice = calcWeightLineTotal(itemBasePrice, nextWeight);
+        cart.push({
+          key: canonicalKey,
+          itemId: item.id,
+          name: item.name,
+          unitType: 'weight',
+          unitMode: 'weight',
+          weightFactor: nextWeight,
+          weightLabel: formatQuantityArabic(nextWeight, 'weight'),
+          baseKiloPrice: itemBasePrice,
+          unitPrice: exactPrice,
+          qty: 1
+        });
+      }
+      return true;
+    }
+
     function selectCardWeight(itemId, weight) {
-      selectedWeights[itemId] = Math.max(0.05, Math.round((Number(weight) || 1) * 1000) / 1000);
+      const cleanW = Math.max(0.25, roundWeightKg(weight) || 1);
+      selectedWeights[itemId] = cleanW;
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
+      if (item && getItemUnitMode(item) === 'weight') {
+        mergeWeightItemInCart(item, cleanW);
+        updateCartBadge(true);
+        persistCartToStorage();
+      }
       updateSingleProductCard(itemId);
       updateSpotlightCardControl(itemId);
     }
@@ -5049,6 +5170,25 @@
       const activeKey = typeof resolveBranchKey === 'function' ? resolveBranchKey(window.CURRENT_BRANCH) : window.CURRENT_BRANCH;
       const item = RAW.find(i => Number(i.id) === Number(itemId));
       if (!item || !isItemAvailable(item)) return;
+      const mode = getItemUnitMode(item);
+
+      if (mode === 'weight') {
+        const inCartW = getCartWeightForItem(item.id);
+        let weightStep = stepDelta;
+        if (inCartW <= 0 && stepDelta === 1) {
+          weightStep = getCardActiveWeight(item);
+        } else if (Math.abs(stepDelta) === 1) {
+          weightStep = stepDelta > 0 ? 0.25 : -0.25;
+        }
+        const ok = mergeWeightItemInCart(item, weightStep);
+        if (!ok) return;
+        updateCartBadge(weightStep > 0);
+        persistCartToStorage();
+        updateSingleProductCard(itemId);
+        updateSpotlightCardControl(itemId);
+        return;
+      }
+
       if (stepDelta > 0) {
         if (typeof getItemBranchFlag === 'function' && !getItemBranchFlag(item, activeKey)) {
           showToast('⚠️ هذا الصنف غير متاح في الفرع المختار حالياً', true);
@@ -5059,7 +5199,6 @@
           return;
         }
       }
-      const mode = getItemUnitMode(item);
       const key = getItemCartKeyForCard(item);
       const idx = cart.findIndex(c => c.key === key);
       const rawPriceNum = Number(item.price);
@@ -5068,21 +5207,6 @@
       if (stepDelta > 0) {
         if (idx !== -1) {
           cart[idx].qty = (Number(cart[idx].qty) || 0) + stepDelta;
-        } else if (mode === 'weight') {
-          const w = getCardActiveWeight(item);
-          const exactPrice = calcWeightLineTotal(itemBasePrice, w);
-          cart.push({
-            key,
-            itemId: item.id,
-            name: item.name,
-            unitType: 'weight',
-            unitMode: 'weight',
-            weightFactor: w,
-            weightLabel: formatQuantityArabic(w, 'weight'),
-            baseKiloPrice: itemBasePrice,
-            unitPrice: exactPrice,
-            qty: stepDelta
-          });
         } else {
           cart.push({
             key,
@@ -5110,21 +5234,33 @@
     window.cardStepCartQty = cardStepCartQty;
 
     function buildCardActionControlHtml(item, unavailable, compactSpotlight) {
-      const sizeCls = compactSpotlight ? 'w-[76px] h-9' : 'w-[82px] sm:w-[90px] h-9 sm:h-10';
+      const mode = getItemUnitMode(item);
+      const isWeight = mode === 'weight';
+      const baseAddCls = compactSpotlight ? 'w-[76px] h-9' : 'w-[82px] sm:w-[90px] h-9 sm:h-10';
       if (unavailable) {
-        return `<button type="button" disabled class="${sizeCls} rounded-xl bg-[#2a2a2a] text-stone-400 text-xs font-black flex items-center justify-center opacity-50 cursor-not-allowed shrink-0">نفد</button>`;
+        return `<button type="button" disabled class="${baseAddCls} rounded-xl bg-[#2a2a2a] text-stone-400 text-xs font-black flex items-center justify-center opacity-50 cursor-not-allowed shrink-0">نفد</button>`;
       }
-      const qtyInCart = getItemCartQtyForCard(item);
-      if (qtyInCart > 0) {
+      const qtyOrWeight = getItemCartQtyForCard(item);
+      if (qtyOrWeight > 0) {
+        if (isWeight) {
+          const stepCls = compactSpotlight ? 'w-[90px] h-9' : 'w-[96px] sm:w-[104px] h-9 sm:h-10';
+          return `
+            <div class="${stepCls} grid grid-cols-[26px_1fr_26px] items-center bg-[#1A1A1A] border border-[#D4AF37] rounded-xl overflow-hidden shrink-0" style="font-variant-numeric:tabular-nums;">
+              <button type="button" aria-label="إنقاص ربع كيلو" onclick="cardStepCartQty(${item.id}, -0.25)" class="h-full flex items-center justify-center text-sm font-black text-[#D4AF37] hover:bg-[#D4AF37]/15 cursor-pointer transition active:scale-90">−</button>
+              <span class="h-full flex items-center justify-center text-[10px] sm:text-[10.5px] font-black text-[#D4AF37] select-none whitespace-nowrap px-0.5">${qtyOrWeight} كجم</span>
+              <button type="button" aria-label="زيادة ربع كيلو" onclick="cardStepCartQty(${item.id}, 0.25)" class="h-full flex items-center justify-center text-sm font-black bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 cursor-pointer transition active:scale-90">+</button>
+            </div>
+          `;
+        }
         return `
-          <div class="${sizeCls} grid grid-cols-3 items-center bg-[#1A1A1A] border border-[#D4AF37] rounded-xl overflow-hidden shrink-0" style="font-variant-numeric:tabular-nums;">
+          <div class="${baseAddCls} grid grid-cols-3 items-center bg-[#1A1A1A] border border-[#D4AF37] rounded-xl overflow-hidden shrink-0" style="font-variant-numeric:tabular-nums;">
             <button type="button" aria-label="إنقاص الكمية" onclick="cardStepCartQty(${item.id}, -1)" class="h-full flex items-center justify-center text-sm font-black text-[#D4AF37] hover:bg-[#D4AF37]/15 cursor-pointer transition active:scale-90">−</button>
-            <span class="h-full flex items-center justify-center text-xs font-black text-[#D4AF37] select-none">${qtyInCart}</span>
+            <span class="h-full flex items-center justify-center text-xs font-black text-[#D4AF37] select-none">${qtyOrWeight}</span>
             <button type="button" aria-label="زيادة الكمية" onclick="cardStepCartQty(${item.id}, 1)" class="h-full flex items-center justify-center text-sm font-black bg-[#D4AF37] text-[#0F0F0F] hover:brightness-110 cursor-pointer transition active:scale-90">+</button>
           </div>
         `;
       }
-      return `<button type="button" onclick="cardStepCartQty(${item.id}, 1)" class="${sizeCls} rounded-xl bg-[#D4AF37] text-[#0F0F0F] text-xs font-black flex items-center justify-center gap-0.5 hover:brightness-110 cursor-pointer transition active:scale-95 shrink-0">+ أضف</button>`;
+      return `<button type="button" onclick="quickDirectAddToCart(${item.id})" class="${baseAddCls} rounded-xl bg-[#D4AF37] text-[#0F0F0F] text-xs font-black flex items-center justify-center gap-0.5 hover:brightness-110 cursor-pointer transition active:scale-95 shrink-0">+ أضف</button>`;
     }
 
     function buildProductControlsInnerHtml(item, unavailable) {
@@ -5173,6 +5309,17 @@
     }
 
     function quickDirectAddToCart(itemId) {
+      const item = RAW.find(i => Number(i.id) === Number(itemId));
+      if (item && getItemUnitMode(item) === 'weight') {
+        const w = getCardActiveWeight(item);
+        const ok = mergeWeightItemInCart(item, w);
+        if (!ok) return;
+        updateCartBadge(true);
+        persistCartToStorage();
+        updateSingleProductCard(itemId);
+        updateSpotlightCardControl(itemId);
+        return;
+      }
       cardStepCartQty(itemId, 1);
     }
     window.quickDirectAddToCart = quickDirectAddToCart;
@@ -5563,27 +5710,8 @@
         return;
       }
 
-      const key = `${item.id}_${w}`;
-      const exactPrice = calcWeightLineTotal(itemBasePrice, w);
-      const existing = cart.find(c => c.key === key);
-      if (existing) {
-        existing.qty = (Number(existing.qty) || 0) + 1;
-      } else {
-        const weightLabel = formatQuantityArabic(w, 'weight');
-        cart.push({
-          key,
-          itemId: item.id,
-          name: item.name,
-          unitType: 'weight',
-          unitMode: 'weight',
-          weightFactor: w,
-          weightLabel,
-          baseKiloPrice: itemBasePrice,
-          unitPrice: exactPrice,
-          qty: 1
-        });
-      }
-      selectedWeights[item.id] = 0;
+      mergeWeightItemInCart(item, w);
+      selectedWeights[item.id] = roundWeightKg(w) || 1;
       updateSingleProductCard(itemId);
       if (typeof updateSpotlightCardControl === 'function') updateSpotlightCardControl(itemId);
       updateCartBadge(true);
@@ -5595,9 +5723,25 @@
       if (!safeDelta) return;
       const idx = cart.findIndex(c => c.key === key);
       if (idx === -1) return;
-      const targetItemId = cart[idx].itemId;
-      cart[idx].qty = (Number(cart[idx].qty) || 0) + safeDelta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      const targetItem = cart[idx];
+      const targetItemId = targetItem.itemId;
+      if (targetItem.unitMode === 'weight') {
+        const curWeight = roundWeightKg((Number(targetItem.weightFactor) || 1) * (Number(targetItem.qty) || 1));
+        const stepKg = Math.abs(safeDelta) === 1 ? (safeDelta > 0 ? 0.25 : -0.25) : safeDelta;
+        const nextWeight = roundWeightKg(curWeight + stepKg);
+        if (nextWeight <= 0) {
+          cart.splice(idx, 1);
+        } else {
+          const baseKilo = Number(targetItem.baseKiloPrice) || 0;
+          targetItem.qty = 1;
+          targetItem.weightFactor = nextWeight;
+          targetItem.weightLabel = formatQuantityArabic(nextWeight, 'weight');
+          if (baseKilo > 0) targetItem.unitPrice = calcWeightLineTotal(baseKilo, nextWeight);
+        }
+      } else {
+        targetItem.qty = (Number(targetItem.qty) || 0) + safeDelta;
+        if (targetItem.qty <= 0) cart.splice(idx, 1);
+      }
       updateCartBadge();
       persistCartToStorage();
       renderCart();
@@ -5752,8 +5896,14 @@
           c.unitType = liveMode;
           c.weightFactor = 1;
           c.weightLabel = getUnitArabicWord(liveMode);
-          c.key = `${liveItem.id}_${liveMode}`;
+          c.key = liveMode === 'weight' ? `${liveItem.id}_weight` : `${liveItem.id}_${liveMode}`;
           priceUpdatedNames.push(liveItem.name || c.name);
+        } else if (liveMode === 'weight') {
+          const totalW = roundWeightKg((Number(c.weightFactor) || 1) * (Number(c.qty) || 1)) || 0.25;
+          c.weightFactor = totalW;
+          c.qty = 1;
+          c.key = `${liveItem.id}_weight`;
+          c.weightLabel = formatQuantityArabic(totalW, 'weight');
         }
         const livePrice = Number(liveItem.price);
         if (Number.isFinite(livePrice) && livePrice > 0) {
@@ -5771,10 +5921,21 @@
         if (liveItem.name && String(liveItem.name).trim() && liveItem.name !== c.name) {
           c.name = String(liveItem.name).trim();
         }
+        if (liveMode === 'weight') {
+          const existingCanonical = kept.find(k => Number(k.itemId) === Number(liveItem.id) && k.unitMode === 'weight');
+          if (existingCanonical) {
+            const combinedW = roundWeightKg((Number(existingCanonical.weightFactor) || 0) + (Number(c.weightFactor) || 0));
+            existingCanonical.weightFactor = combinedW;
+            existingCanonical.qty = 1;
+            existingCanonical.weightLabel = formatQuantityArabic(combinedW, 'weight');
+            existingCanonical.unitPrice = calcWeightLineTotal(existingCanonical.baseKiloPrice, combinedW);
+            return;
+          }
+        }
         kept.push(c);
       });
 
-      const hasChanges = removedNames.length > 0 || priceUpdatedNames.length > 0;
+      const hasChanges = removedNames.length > 0 || priceUpdatedNames.length > 0 || kept.length !== cart.length;
       if (hasChanges) {
         cart.length = 0;
         kept.forEach(item => cart.push(item));
@@ -5848,16 +6009,9 @@
 
     function saveCustomerInfoToLocal() {
       try {
-        const zones = typeof getDeliveryZonesList === 'function' ? getDeliveryZonesList() : [];
-        const selZone = (Number.isInteger(Number(selectedZoneIndex)) && Number(selectedZoneIndex) >= 0 && Number(selectedZoneIndex) < zones.length)
-          ? zones[Number(selectedZoneIndex)]
-          : null;
         const info = {
           name: document.getElementById('custName') ? document.getElementById('custName').value : '',
           phone: document.getElementById('custPhone') ? normalizeDigits(document.getElementById('custPhone').value) : '',
-          zoneIndex: selZone ? Number(selectedZoneIndex) : -1,
-          zoneId: selZone ? String(selZone.id || '') : '',
-          neighborhood: selZone ? String(selZone.name || '') : '',
           address: document.getElementById('custAddress') ? document.getElementById('custAddress').value : ''
         };
         localStorage.setItem('sc26_customer_info_v1', JSON.stringify(info));
@@ -5878,26 +6032,6 @@
         setFieldSafely('custName', info.name);
         setFieldSafely('custPhone', info.phone);
         setFieldSafely('custAddress', info.address || info.neighborhood || '');
-
-        const zones = typeof getDeliveryZonesList === 'function' ? getDeliveryZonesList() : [];
-        if (zones.length > 0) {
-          let resolvedIdx = -1;
-          if (info.zoneId) {
-            resolvedIdx = zones.findIndex(z => z && String(z.id || '') === String(info.zoneId));
-          }
-          if (resolvedIdx === -1 && info.neighborhood) {
-            resolvedIdx = zones.findIndex(z => z && String(z.name || '').trim() === String(info.neighborhood).trim());
-          }
-          if (resolvedIdx === -1 && info.zoneIndex !== undefined && info.zoneIndex !== null && info.zoneIndex !== '') {
-            const parsedIdx = Number(info.zoneIndex);
-            if (Number.isInteger(parsedIdx) && parsedIdx >= 0 && parsedIdx < zones.length) {
-              resolvedIdx = parsedIdx;
-            }
-          }
-          if (resolvedIdx >= 0) {
-            selectedZoneIndex = resolvedIdx;
-          }
-        }
       } catch (e) {}
     }
 
@@ -6134,7 +6268,12 @@
     function syncModalBodyScrollLock() {
       try {
         const locked = hasAnyOpenOverlayModal();
-        if (document.body) document.body.style.overflow = locked ? 'hidden' : '';
+        const cartEl = document.getElementById('cartModal');
+        const isCartOpen = Boolean(cartEl && !cartEl.classList.contains('hidden'));
+        if (document.body) {
+          document.body.style.overflow = locked ? 'hidden' : '';
+          document.body.classList.toggle('sc-cart-open', isCartOpen);
+        }
         if (document.documentElement) document.documentElement.style.overflow = locked ? 'hidden' : '';
       } catch (e) {}
     }
@@ -6624,69 +6763,22 @@
     }
 
     function getSelectedDeliveryZone() {
-      const zones = getDeliveryZonesList();
-      if (!zones.length) return null;
-      const idx = Number(selectedZoneIndex);
-      if (Number.isInteger(idx) && idx >= 0 && idx < zones.length) {
-        return zones[idx];
-      }
       return null;
     }
 
     function getEffectiveZoneFee() {
-      const selectedZone = getSelectedDeliveryZone();
-      if (selectedZone) {
-        const zFee = Number(selectedZone.fee);
-        if (Number.isFinite(zFee) && zFee >= 0) return Number(zFee.toFixed(2));
+      const unified = Number(STORE_SETTINGS.unifiedDeliveryFee);
+      if (Number.isFinite(unified) && unified > 0) {
+        return Number(unified.toFixed(2));
       }
-      const zones = getDeliveryZonesList();
-      if (zones.length > 0) return 0;
-      const unified = Number(STORE_SETTINGS.unifiedDeliveryFee || 0);
-      return (Number.isFinite(unified) && unified > 0) ? Number(unified.toFixed(2)) : 0;
+      return 20;
     }
 
     function renderZonesDropdown() {
-      const sel = document.getElementById('custZone');
-      if (!sel) return;
-      const zones = getDeliveryZonesList();
-      const prevVal = String(sel.value || '').trim();
-      sel.innerHTML = '';
-
-      const placeholderOpt = document.createElement('option');
-      placeholderOpt.value = '';
-      placeholderOpt.textContent = '-- اختر المنطقة السكنية للتوصيل * --';
-      sel.appendChild(placeholderOpt);
-
-      zones.forEach((z, idx) => {
-        const opt = document.createElement('option');
-        opt.value = String(idx);
-        const feeNum = Number(z.fee);
-        const feeTxt = (Number.isFinite(feeNum) && feeNum > 0) ? (feeNum + ' ج.م') : 'مجاناً';
-        opt.textContent = `${z.name} (${feeTxt})`;
-        sel.appendChild(opt);
-      });
-
-      const currIdx = Number(selectedZoneIndex);
-      if (Number.isInteger(currIdx) && currIdx >= 0 && currIdx < zones.length) {
-        sel.value = String(currIdx);
-      } else if (prevVal !== '' && !isNaN(Number(prevVal)) && Number(prevVal) >= 0 && Number(prevVal) < zones.length) {
-        selectedZoneIndex = Number(prevVal);
-        sel.value = prevVal;
-      } else {
-        selectedZoneIndex = -1;
-        sel.value = '';
-      }
+      return;
     }
 
     function handleZoneChange() {
-      const sel = document.getElementById('custZone');
-      if (sel) {
-        const valStr = String(sel.value || '').trim();
-        selectedZoneIndex = (valStr !== '' && !isNaN(Number(valStr))) ? Number(valStr) : -1;
-        if (selectedZoneIndex >= 0 && typeof clearCheckoutFieldError === 'function') {
-          clearCheckoutFieldError('custZone');
-        }
-      }
       saveCustomerInfoToLocal();
       renderCart();
     }
@@ -6708,7 +6800,6 @@
         if (addrSec) addrSec.classList.add('hidden');
         if (pickSec) pickSec.classList.remove('hidden');
         if (typeof clearCheckoutFieldError === 'function') {
-          clearCheckoutFieldError('custZone');
           clearCheckoutFieldError('custAddress');
         }
       }
@@ -6801,26 +6892,7 @@
           });
         }
       } else {
-        const w = 0.25;
-        const key = `${item.id}_${w}`;
-        const exactPrice = calcWeightLineTotal(basePrice, w);
-        const existing = cart.find(c => c.key === key);
-        if (existing) {
-          existing.qty = (Number(existing.qty) || 0) + 1;
-        } else {
-          cart.push({
-            key,
-            itemId: item.id,
-            name: item.name,
-            unitType: 'weight',
-            unitMode: 'weight',
-            weightFactor: w,
-            weightLabel: formatQuantityArabic(w, 'weight'),
-            baseKiloPrice: basePrice,
-            unitPrice: exactPrice,
-            qty: 1
-          });
-        }
+        mergeWeightItemInCart(item, 0.25);
       }
       updateCartBadge(true);
       persistCartToStorage();
@@ -6865,9 +6937,6 @@
       const parsedThresh = (rawThresh !== undefined && rawThresh !== null && rawThresh !== '' && !isNaN(Number(rawThresh))) ? Number(rawThresh) : 250;
       const threshold = parsedThresh > 0 ? parsedThresh : 250;
 
-      const zones = getDeliveryZonesList();
-      const hasZonesLoaded = zones.length > 0;
-      const selectedZone = getSelectedDeliveryZone();
       const fee = getEffectiveZoneFee();
 
       const isPickup = deliveryMethod === 'pickup';
@@ -6877,9 +6946,7 @@
         ? '0 ج.م'
         : (isFreeByThreshold
             ? '0 ج.م (توصيل مجاني)'
-            : (selectedZone && fee > 0
-                ? (fee + ' ج.م')
-                : (hasZonesLoaded ? 'اختر المنطقة السكنية' : (fee > 0 ? (fee + ' ج.م') : '0 ج.م'))));
+            : (fee > 0 ? (fee + ' ج.م') : '0 ج.م'));
 
       const promoDiscount = Math.max(0, Number(computePromoDiscount(subtotal)) || 0);
       const appliedPromoCode = (promoDiscount > 0 && APPLIED_PROMO) ? APPLIED_PROMO.code : '';
@@ -6894,8 +6961,8 @@
         parts,
         subtotal,
         threshold,
-        hasZonesLoaded,
-        selectedZone,
+        hasZonesLoaded: false,
+        selectedZone: null,
         unifiedFee: fee,
         deliveryFee,
         deliveryDisplayText,
@@ -6915,7 +6982,7 @@
     function renderCart() {
       const container = document.getElementById('cartItemsContainer');
       const pricing = computeCartPricingSummary();
-      const { subtotal, threshold, unifiedFee, deliveryFee, deliveryDisplayText, hasZonesLoaded, selectedZone } = pricing;
+      const { subtotal, threshold, unifiedFee, deliveryFee, deliveryDisplayText } = pricing;
       const pct = (pricing.isPickup || pricing.isFreeByThreshold)
         ? 100
         : Math.min(100, Math.round((subtotal / threshold) * 100));
@@ -6932,11 +6999,7 @@
           freeTextEl.textContent = '🎉 مبروك! توصيل مجاني (0 ج.م) لتجاوز ' + threshold + ' ج.م!';
         } else {
           const remainingForFree = Math.max(0, Number((threshold - subtotal).toFixed(2)) || 0);
-          if (selectedZone && unifiedFee > 0) {
-            freeTextEl.textContent = `🛵 التوصيل (${selectedZone.name}): ${unifiedFee} ج.م — أضف بـ ${remainingForFree} ج.م للتوصيل المجاني!`;
-          } else if (hasZonesLoaded) {
-            freeTextEl.textContent = `🛵 اختر المنطقة السكنية لحساب التوصيل (مجاني من ${threshold} ج.م)`;
-          } else if (unifiedFee > 0) {
+          if (unifiedFee > 0) {
             freeTextEl.textContent = `🛵 التوصيل: ${unifiedFee} ج.م — أضف بـ ${remainingForFree} ج.م للتوصيل المجاني!`;
           } else {
             freeTextEl.textContent = `🛵 توصيل مجاني للطلبات من ${threshold} ج.م!`;
@@ -6954,25 +7017,28 @@
             const safeQty = Math.max(0, Number(c.qty) || 0);
             const safeUnitPrice = Math.max(0, Number(c.unitPrice) || 0);
             const safeWeightFactor = Math.max(0, Number(c.weightFactor) || 1);
-            const safeWeightLabel = escapeHtml(formatQuantityArabic(safeWeightFactor * safeQty, 'weight'));
+            const totalItemKg = roundWeightKg(safeWeightFactor * safeQty);
+            const safeWeightLabel = escapeHtml(formatQuantityArabic(totalItemKg, 'weight'));
             const safeKey = escapeHtml(c.key);
             const lineSum = getCartItemLineTotal(c);
             const customDetailsHtml = c.customDetails
               ? `<div class="text-[9.5px] text-stone-300/90 mt-0.5 leading-snug whitespace-normal break-words">${escapeHtml(c.customDetails)}</div>`
               : '';
+            const stepMinusArg = c.unitMode === 'weight' ? -0.25 : -1;
+            const stepPlusArg = c.unitMode === 'weight' ? 0.25 : 1;
             return `
-            <div class="px-2.5 py-1.5 rounded-xl bg-[#181510] border border-[#d4af37]/25 flex items-center justify-between gap-2">
+            <div class="px-2.5 py-2 rounded-xl bg-[#181510] border border-[#d4af37]/25 flex items-center justify-between gap-2">
               <div class="text-right flex-1 min-w-0">
                 <div class="text-xs font-black text-white truncate">${safeName}</div>
                 ${customDetailsHtml}
-                <div class="text-[10px] font-bold text-[#d4af37] truncate">
+                <div class="text-[10.5px] font-bold text-[#d4af37] truncate">
                   ${c.unitMode === 'weight' ? `${safeWeightLabel} = ${lineSum} ج.م` : `${safeQty} ${unitWord} × ${safeUnitPrice} ج.م = ${lineSum} ج.م`}
                 </div>
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" data-key="${safeKey}" onclick="changeCartQty(this.dataset.key, -1)" class="w-6 h-6 rounded-lg border border-[#d4af37] text-[#e3b938] text-xs font-black cursor-pointer">−</button>
-                <span class="text-[11px] font-black text-white px-1">${c.unitMode === 'weight' ? (Number((safeWeightFactor * safeQty).toFixed(2)) || 0) + ' كجم' : safeQty + ' ' + unitWord}</span>
-                <button type="button" data-key="${safeKey}" onclick="changeCartQty(this.dataset.key, 1)" class="w-6 h-6 rounded-lg border border-[#d4af37] text-[#e3b938] text-xs font-black cursor-pointer">+</button>
+              <div class="flex items-center gap-1 shrink-0" style="font-variant-numeric:tabular-nums;">
+                <button type="button" aria-label="${c.unitMode === 'weight' ? 'إنقاص ربع كيلو' : 'إنقاص الكمية'}" data-key="${safeKey}" onclick="changeCartQty(this.dataset.key, ${stepMinusArg})" class="w-7 h-7 rounded-lg border border-[#d4af37] text-[#e3b938] text-sm font-black cursor-pointer flex items-center justify-center">−</button>
+                <span class="text-[11px] font-black text-white px-1 min-w-[50px] text-center whitespace-nowrap">${c.unitMode === 'weight' ? totalItemKg + ' كجم' : safeQty + ' ' + unitWord}</span>
+                <button type="button" aria-label="${c.unitMode === 'weight' ? 'زيادة ربع كيلو' : 'زيادة الكمية'}" data-key="${safeKey}" onclick="changeCartQty(this.dataset.key, ${stepPlusArg})" class="w-7 h-7 rounded-lg border border-[#d4af37] text-[#e3b938] text-sm font-black cursor-pointer flex items-center justify-center">+</button>
               </div>
             </div>
           `;
@@ -7127,7 +7193,6 @@
     const CHECKOUT_ERR_MAP = {
       custName: 'errCustName',
       custPhone: 'errCustPhone',
-      custZone: 'errCustZone',
       custAddress: 'errCustAddress'
     };
 
@@ -7206,13 +7271,6 @@
         const name = sanitizeText(document.getElementById('custName')?.value || '');
         const phone = normalizeEgyptPhone(sanitizeText(document.getElementById('custPhone')?.value || ''));
         const addr = sanitizeText(document.getElementById('custAddress')?.value || '');
-        const zoneSelEl = document.getElementById('custZone');
-        if (zoneSelEl && deliveryMethod === 'delivery') {
-          const selVal = String(zoneSelEl.value || '').trim();
-          selectedZoneIndex = (selVal !== '' && !isNaN(Number(selVal))) ? Number(selVal) : -1;
-        }
-
-        const preCheckPricing = computeCartPricingSummary();
 
         let firstInvalidId = '';
         if (!name || name.length < 2) {
@@ -7224,12 +7282,8 @@
           if (!firstInvalidId) firstInvalidId = 'custPhone';
         }
         if (deliveryMethod === 'delivery') {
-          if (preCheckPricing.hasZonesLoaded && (!preCheckPricing.selectedZone || (!preCheckPricing.isFreeByThreshold && preCheckPricing.deliveryFee <= 0))) {
-            showCheckoutFieldError('custZone', 'اختر المنطقة السكنية لحساب رسوم التوصيل المطلوبة');
-            if (!firstInvalidId) firstInvalidId = 'custZone';
-          }
           if (!addr || addr.length < 4) {
-            showCheckoutFieldError('custAddress', 'اكتب عنوانك بالتفصيل (الحي، المجاورة، الشارع، العمارة)');
+            showCheckoutFieldError('custAddress', 'اكتب عنوانك بالتفصيل (الحي، المجاورة، رقم العمارة، علامة مميزة)');
             if (!firstInvalidId) firstInvalidId = 'custAddress';
           }
         }
@@ -7277,14 +7331,6 @@
         }
 
         const pricing = computeCartPricingSummary();
-        if (deliveryMethod === 'delivery' && pricing.hasZonesLoaded) {
-          if (!pricing.selectedZone || (!pricing.isFreeByThreshold && pricing.deliveryFee <= 0)) {
-            showCheckoutFieldError('custZone', 'يرجى اختيار منطقة توصيل صالحة برسوم توصيل محددة');
-            showToast('⚠️ يرجى اختيار المنطقة السكنية لحساب التوصيل قبل التأكيد.', true);
-            return;
-          }
-        }
-
         const subtotal = pricing.subtotal;
         const deliveryFee = pricing.deliveryFee;
         const deliveryDisplayText = pricing.deliveryDisplayText;
@@ -7299,7 +7345,7 @@
           const safeQty = Math.max(0, Number(c.qty) || 0);
           const safeWeightFactor = Math.max(0, Number(c.weightFactor) || 1);
           const qtyLabel = c.unitMode === 'weight'
-            ? `${Number((safeWeightFactor * safeQty).toFixed(2)) || 0} كجم`
+            ? `${roundWeightKg(safeWeightFactor * safeQty) || 0} كجم`
             : `${safeQty} ${unitWord}`;
           const itemSubtotal = getCartItemLineTotal(c);
           const detailLine = c.customDetails ? `\n   ↳ ${c.customDetails}` : '';
@@ -7325,13 +7371,12 @@
         const nowObj = new Date();
         const orderDateStr = nowObj.toLocaleDateString('ar-EG');
         const orderTimeStr = nowObj.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-        const selectedZoneObj = pricing.selectedZone;
         const activeZoneTitle = deliveryMethod === 'delivery'
-          ? (selectedZoneObj && selectedZoneObj.name ? String(selectedZoneObj.name).trim() : 'العاشر من رمضان')
+          ? addr
           : ('استلام من ' + activeBranchName);
         const deliveryGpsUrl = deliveryMethod === 'delivery' ? (gpsCoords || '') : '';
         const locationLine = deliveryMethod === 'delivery'
-          ? `${activeZoneTitle} — ${addr}`
+          ? addr
           : `🏪 استلام من ${activeBranchName} (مجاناً) | 🕒 الموعد المفضل: ${pickupTimeVal}`;
 
         const msg = [
@@ -8322,23 +8367,8 @@
         });
       } else {
         const parsedW = Number(customWeight);
-        const w = (Number.isFinite(parsedW) && parsedW > 0) ? Number((Math.round(parsedW * 100) / 100).toFixed(2)) : 0.5;
-        const key = `${item.id}_${w}`;
-        const exactPrice = calcWeightLineTotal(itemBasePrice, w);
-        const existing = cart.find(c => c.key === key);
-        if (existing) existing.qty = (Number(existing.qty) || 0) + 1;
-        else cart.push({
-          key,
-          itemId: item.id,
-          name: item.name,
-          unitType: 'weight',
-          unitMode: 'weight',
-          weightFactor: w,
-          weightLabel: formatQuantityArabic(w, 'weight'),
-          baseKiloPrice: itemBasePrice,
-          unitPrice: exactPrice,
-          qty: 1
-        });
+        const w = (Number.isFinite(parsedW) && parsedW > 0) ? roundWeightKg(parsedW) : 0.5;
+        mergeWeightItemInCart(item, w);
       }
       updateCartBadge(true);
       persistCartToStorage();
@@ -9994,7 +10024,7 @@
         const unitPrice = Number(raw.unitPrice);
         if (!Number.isFinite(qty) || qty <= 0 || !Number.isFinite(unitPrice) || unitPrice < 0) return null;
         const weightFactorNum = Number(raw.weightFactor);
-        const weightFactor = (Number.isFinite(weightFactorNum) && weightFactorNum > 0) ? weightFactorNum : 1;
+        const weightFactor = (Number.isFinite(weightFactorNum) && weightFactorNum > 0) ? (Math.round(weightFactorNum * 100) / 100) : 1;
         const baseKiloNum = Number(raw.baseKiloPrice);
         const baseKiloPrice = (Number.isFinite(baseKiloNum) && baseKiloNum >= 0) ? baseKiloNum : unitPrice;
         return {
