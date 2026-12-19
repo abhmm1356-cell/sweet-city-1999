@@ -966,7 +966,7 @@
     }
     .sc-primary-actions-grid {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
+      grid-template-columns: 1fr;
       gap: 4px;
       width: 100%;
     }
@@ -1909,7 +1909,7 @@
             </span>
             <span class="assistant-title whitespace-normal leading-tight text-right relative z-[1]">اسأل شيف سويت سيتي</span>
           </button>
-          <button type="button" onclick="openOrdersModal()" class="sc-primary-cta-btn sc-orders-hero-btn">
+          <button type="button" onclick="openOrdersModal()" aria-hidden="true" tabindex="-1" style="display:none;" class="hidden sc-primary-cta-btn sc-orders-hero-btn">
             <span>🛒</span>
             <span>طلباتي (<span id="uiPastOrdersCount">0</span>)</span>
           </button>
@@ -2272,7 +2272,7 @@
   </div>
 
   <!-- نافذة الطلبات السابقة -->
-  <div id="ordersModal" onclick="if(event.target===this) closeOrdersModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-4">
+  <div id="ordersModal" aria-hidden="true" style="display:none;" onclick="if(event.target===this) closeOrdersModal()" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-4">
     <div class="card-surface w-full max-w-md rounded-3xl p-5 max-h-[85vh] overflow-y-auto border-2 border-[#d4af37]">
       <div class="flex items-center justify-between pb-3 border-b border-[#d4af37]/25">
         <h3 class="text-base font-black text-[#d4af37]">🕒 طلباتي السابقة</h3>
@@ -4084,43 +4084,48 @@
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         return null;
       }
-      const controller = typeof AbortController === 'function' ? new AbortController() : null;
-      const timeoutId = controller ? setTimeout(() => { try { controller.abort(); } catch (e) {} }, 12000) : null;
-      try {
-        const sep = targetUrl.includes('?') ? '&' : '?';
-        const requestUrl = targetUrl + sep + '_t=' + Date.now();
-        let res = null;
+      const attemptOnce = async () => {
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => { try { controller.abort(); } catch (e) {} }, 12000) : null;
         try {
-          res = await fetch(requestUrl, {
+          const sep = targetUrl.includes('?') ? '&' : '?';
+          const requestUrl = targetUrl + sep + 't=' + Date.now();
+          const res = await fetch(requestUrl, {
             method: 'GET',
+            cache: 'no-store',
             redirect: 'follow',
             ...(controller ? { signal: controller.signal } : {})
           });
-        } catch (primaryErr) {
-          if (primaryErr && primaryErr.name === 'AbortError') return null;
-          try {
-            res = await fetch(requestUrl, { method: 'GET', redirect: 'follow' });
-          } catch (retryErr) {
+          if (!res || !res.ok) {
             return null;
           }
-        }
-        if (!res || !res.ok) {
+          const raw = await res.text();
+          let parsed = null;
+          try {
+            parsed = JSON.parse(raw);
+          } catch (parseErr) {
+            console.warn('[SweetCity Sync] Non-JSON response from API_URL:', parseErr, raw ? raw.slice(0, 240) : '');
+            return null;
+          }
+          return extractAppsScriptPayload(parsed);
+        } catch (e) {
           return null;
+        } finally {
+          if (timeoutId) clearTimeout(timeoutId);
         }
-        const raw = await res.text();
-        let parsed = null;
-        try {
-          parsed = JSON.parse(raw);
-        } catch (parseErr) {
-          console.warn('[SweetCity Sync] Non-JSON response from API_URL:', parseErr, raw ? raw.slice(0, 240) : '');
-          return null;
-        }
-        return extractAppsScriptPayload(parsed);
-      } catch (e) {
+      };
+
+      const firstAttempt = await attemptOnce();
+      if (firstAttempt) return firstAttempt;
+
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         return null;
-      } finally {
-        if (timeoutId) clearTimeout(timeoutId);
       }
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return null;
+      }
+      return attemptOnce();
     }
 
     async function fetchAppsScriptPost(targetUrl, payload, signal) {
@@ -4568,8 +4573,8 @@
         try {
           const match = activeSheetId.match(/\/d\/([a-zA-Z0-9-_]+)/);
           const cleanId = match ? match[1] : activeSheetId;
-          const gvizUrl = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:json&sheet=Products&_t=${Date.now()}`;
-          const res = await fetch(gvizUrl, { method: 'GET', redirect: 'follow', ...(controller ? { signal: controller.signal } : {}) });
+          const gvizUrl = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:json&sheet=Products&t=${Date.now()}`;
+          const res = await fetch(gvizUrl, { method: 'GET', cache: 'no-store', redirect: 'follow', ...(controller ? { signal: controller.signal } : {}) });
           const text = await res.text();
           const jsonStart = text.indexOf('{');
           const jsonEnd = text.lastIndexOf('}');
@@ -7708,17 +7713,23 @@
 
     // تم تعطيل القارئ الآلي الروبوتي للمتصفح والاعتماد كلياً على الصوت البشري المصري من السيرفر الحي
 
+    window._chefAudio = window._chefAudio || new Audio();
+
     function getChefAudioPlayer() {
-      if (!scChefAudioPlayer) {
-        scChefAudioPlayer = new Audio();
+      if (!window._chefAudio) {
+        window._chefAudio = new Audio();
+      }
+      scChefAudioPlayer = window._chefAudio;
+      if (!scChefAudioPlayer.__scInited) {
         scChefAudioPlayer.preload = 'auto';
         scChefAudioPlayer.playsInline = true;
         try {
           scChefAudioPlayer.setAttribute('playsinline', '');
           scChefAudioPlayer.setAttribute('webkit-playsinline', '');
         } catch (e) {}
+        scChefAudioPlayer.__scInited = true;
       }
-      return scChefAudioPlayer;
+      return window._chefAudio;
     }
 
     function setChefHeaderSpeechActive(isSpeaking) {
@@ -7802,7 +7813,7 @@
             unlockPromise.then(() => {
               scChefAudioUnlocking = false;
               scChefAudioUnlocked = true;
-              if (!scIsChefPlayingAudio) {
+              if (!scIsChefPlayingAudio && player.src === silentWav) {
                 try {
                   player.pause();
                   player.currentTime = 0;
@@ -7811,7 +7822,7 @@
               }
             }).catch(() => {
               scChefAudioUnlocking = false;
-              player.muted = false;
+              if (player.src === silentWav) player.muted = false;
               scChefAudioUnlocked = false;
             });
           } else {
@@ -7829,13 +7840,14 @@
       scIsChefPlayingAudio = false;
       scChefAudioUnlocking = false;
       setChefHeaderSpeechActive(false);
-      if (scChefAudioPlayer) {
+      const player = window._chefAudio || scChefAudioPlayer;
+      if (player) {
         try {
-          scChefAudioPlayer.onended = null;
-          scChefAudioPlayer.onerror = null;
-          scChefAudioPlayer.pause();
-          scChefAudioPlayer.currentTime = 0;
-          scChefAudioPlayer.muted = false;
+          player.onended = null;
+          player.onerror = null;
+          player.pause();
+          player.currentTime = 0;
+          player.muted = false;
         } catch (e) {}
       }
     }
@@ -9238,6 +9250,9 @@
       const inputEl = document.getElementById('aiQuestionInput');
       const q = (presetText || (inputEl ? inputEl.value : '') || '').trim();
       if (!q) return;
+      if (aiAutoSpeakEnabled) {
+        unlockChefAudioPlayback();
+      }
       if (inputEl) inputEl.value = '';
       if (aiTypingTimer) { clearTimeout(aiTypingTimer); aiTypingTimer = null; }
       if (scAiAbortController) {
@@ -9246,8 +9261,6 @@
       }
       if (!aiAutoSpeakEnabled) {
         stopChefSpeaking();
-      } else {
-        unlockChefAudioPlayback();
       }
 
       aiHistoryViewOpen = false;
@@ -9277,6 +9290,7 @@
     }
 
     function openOrdersModal() {
+      return;
       const list = document.getElementById('pastOrdersList');
       const past = getPersonalOrders();
       if (list) {
